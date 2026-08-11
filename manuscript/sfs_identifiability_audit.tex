@@ -1,0 +1,494 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=BrickRed,pdftitle={The SFS Identifiability Audit},pdfauthor={Technical research artefact},pdfsubject={Population-genetic demographic identifiability from the site-frequency spectrum}}
+\setlist{nosep,leftmargin=1.6em}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\captionsetup{font=small,labelfont=bf}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\SFS}{\operatorname{SFS}}
+
+\title{\textbf{The SFS Identifiability Audit}\\[0.3em]
+\large What a finite site-frequency spectrum can identify about population-size history}
+\author{Technical research artefact, version 0.2.0}
+\date{11 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small\textbf{Status.} Anonymous, unrefereed, producer-replayed candidate. The package has been replayed deterministically by its producer, with mutation and negative controls and an independent same-producer reimplementation of the coalescence-to-SFS bridge. It has \emph{not} received independent reproduction by an unaffiliated group, specialist proof review, a systematic priority review, formal verification, or an empirical data audit.}}
+\end{center}
+
+\begin{abstract}
+The site-frequency spectrum (SFS) compresses a genomic sample into allele-count frequencies and is widely used to reconstruct population-size history. Exact non-identifiability and restricted-class identifiability are both known: unrestricted histories can share an expected spectrum, while sufficiently controlled piecewise families can become identifiable. This note turns that boundary into a constructive audit. In coalescent time, a sample of $n$ haplotypes supplies $n-1$ Laplace-transform values of the transformed population-size history. We prove that, over a broad positive function class and with absolute scale fixed, a bounded linear historical functional is point-identified by the exact finite-$n$ expected SFS if and only if its weight belongs to the span of those $n-1$ exponential kernels. We also give an explicit finite-exponential construction of distinct positive histories with exactly the same expected SFS for every finite $n$. The constructive replacement is to report (i) the realised resolution kernel of any linear estimate, (ii) sharp bounds indexed by a declared complexity class, and (iii) sensitivity to model family, data processing and linked genomic summaries. Reproducible examples show a severe bottleneck and a genuinely continuous piecewise-linear history constrained to remain above half the baseline with normalised expected SFS total-variation distance $4.70\times10^{-8}$, and show how a certified interval-average identified set for a declared 60-cell grid class expands from $[0.953,1.047]$ to $[0.050,2.104]$ as an allowed total-variation budget increases; a declared grid ladder reports how these discretised bounds grow under refinement towards the continuous bounded-variation class. Every bound carries a high-precision dual certificate. The result is a bounded conclusion: a finite SFS supports resolution-limited historical averages and class-conditional reconstructions, not an unrestricted high-resolution demographic narrative.
+\end{abstract}
+
+\section{Decision question and corpus boundary}
+
+The practical question is not whether demography affects the SFS. It does. The question is which historical claims the data identify without silently importing a low-dimensional model family.
+
+This note treats a single, panmictic population evolving under the neutral Kingman coalescent and the infinite-sites mutation model. It focuses on the expected unfolded SFS of a finite sample. The folded SFS, population structure, selection, recurrent mutation, recombination-aware summaries and discrete-generation effects change the forward model and can add or remove information. They do not rescue an unrestricted curve from a finite-dimensional summary without additional restrictions.
+
+The literature boundary was frozen on 10 August 2026. The core mathematical corpus comprises Myers, Fefferman and Patterson's exact counterexample; Bhaskar and Song's restricted-family identifiability theorem; finite-data lower bounds and indistinguishability results; and the geometry of expected-SFS model manifolds \cite{myers2008,bhaskar2014,terhorst2015,baharian2018,rosen2018}. The applied stress test covers the disputed inference of a severe bottleneck in human ancestry around 900 thousand years ago \cite{hu2023,deng2025,cousins2025,terhorst2025,zhou2026}.
+
+\subsection*{Claim ladder}
+
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth}X>{\raggedright\arraybackslash}p{0.24\textwidth}}
+\toprule
+Status & Claim & Boundary \\
+\midrule
+Established & Distinct unrestricted histories can generate the same exact expected spectrum. & Neutral single-population setting; unrestricted history class. \\
+Established & Piecewise-constant, piecewise-exponential and related controlled families can be identifiable when sample size is sufficiently large. & Exact expected SFS; identifiability relative to the chosen family. \\
+Established & Finite genomic data make bottleneck reconstruction severely ill-conditioned, and expected-SFS optimisation has intrinsic boundary and sensitivity pathologies. & Rates and pathologies depend on the stated class and loss. \\
+Proved here & The finite-SFS point-identified linear functionals are exactly the span of its Laplace kernels, over a broad positive class. & Transformed coalescent time; absolute scale fixed; finite horizon or known tail. \\
+Proved here & A rational Laplace transform gives explicit positive null pairs for every finite sample size. & Bibliographic priority is not claimed. \\
+Proposed here & Resolution kernels plus class-indexed sharp bounds form a practical reporting standard. & Requires a declared covariance model and admissible class. \\
+\bottomrule
+\end{tabularx}
+
+\section{The established identifiability boundary}
+
+Let $\eta(t)>0$ denote effective population size backwards in ordinary time. Define cumulative coalescent intensity
+\begin{equation}
+R_\eta(t)=\int_0^t \frac{du}{\eta(u)}, \qquad \tau=R_\eta(t),
+\end{equation}
+and the transformed history
+\begin{equation}
+h(\tau)=\eta\!\left(R_\eta^{-1}(\tau)\right)=\frac{dt}{d\tau}.
+\end{equation}
+For $m$ ancestral lineages, write $a_m=\binom{m}{2}$. The expected time until the first coalescence is
+\begin{equation}\label{eq:cm}
+c_m=\E[T_{m,m}]=\int_0^\infty h(\tau)e^{-a_m\tau}\,d\tau=\calL h(a_m),
+\qquad m=2,\ldots,n.
+\end{equation}
+The expected unfolded SFS is an invertible linear transformation of $(c_2,\ldots,c_n)$; explicit coefficient expressions for the expected spectrum under time-varying size go back to Polanski and Kimmel \cite{polanski2003}, and the Laplace structure is exposed by Bhaskar and Song \cite{bhaskar2014,rosen2018}. The accompanying package certifies the invertibility exactly: the transform matrix, assembled in exact rational arithmetic from Tavar\'e's ancestral-process coefficients \cite{tavare1984} and classical block-size fractions \cite{fu1995}, has non-zero exact determinant at $n=15$ and $n=30$, with floating-point condition numbers $1.33\times10^{3}$ and $2.98\times10^{7}$ respectively. A normalised spectrum determines the vector only up to a common scale. Thus a finite expected SFS samples the Laplace transform of $h$ at $n-1$ fixed points. It does not observe $h$ as a curve.
+
+Myers et al. constructed distinct smooth population histories with the same population frequency spectrum, giving an exact negative answer under unrestricted histories \cite{myers2008}. Bhaskar and Song recovered injectivity by bounding the sign-change complexity of the admissible family. For at most $K$ pieces, their sufficient sample-size bounds include $n\geq2K$ for piecewise-constant histories, $n\geq4K-1$ for piecewise-exponential histories and $n\geq6K-2$ for piecewise-generalised-exponential histories \cite{bhaskar2014}. These are structural identifiability results for perfect expected data. They do not establish stable recovery from a finite genome.
+
+Terhorst and Song proved a minimax lower bound of order $1/\log s$ for estimating bottleneck histories from $s$ independent segregating sites, much slower than the inverse-polynomial rates familiar from regular statistical problems \cite{terhorst2015}. Kim, Mossel, R\'acz and Ross bounded the amount of exact coalescence-time information needed to recover population-size history, a complementary information-theoretic boundary \cite{kim2015}. Baharian and Gravel constructed well-behaved histories that remain practically indistinguishable at realistic finite sequence lengths and stressed that narrow confidence intervals within a small parametric family can conceal model-class uncertainty \cite{baharian2018}. Rosen et al. showed that runaway parameters and sensitivity can arise from the nonconvex geometry of expected-SFS manifolds, rather than from one defective optimiser \cite{rosen2018}.
+
+\subsection*{Closest methodological antecedents}
+
+The constructive programme of this note is a synthesis, and its nearest neighbours must be named. CubSFS treats demographic recovery from the SFS as a regularised non-parametric inverse problem, balancing fit against a cubic-spline roughness penalty chosen by cross-validation \cite{waltoft2018}. \emph{mushi} performs non-parametric coalescent inference of demography and mutation-spectrum history using trend-filtering and total-variation regularisation, and makes information-loss statements precise through the spectral structure of the same linear operator used here \cite{dewitt2021}. Regularised non-parametric SFS inversion and total-variation control are therefore established prior art. What this package adds is not a new estimator: it is the exact if-and-only-if characterisation of the point-identified linear functionals, an explicit machine-verified null family, and a reporting standard in which the identified set and the realised averaging kernel—rather than one regularised curve—are the primary outputs. The classical distinction is Backus--Gilbert: a regularised method returns a curve; the audit returns what the data constrain about declared functionals.
+
+\section{An exact characterisation of finite-SFS linear estimands}
+
+Fix a horizon $T>0$ and define the data kernels
+\begin{equation}
+k_m(\tau)=e^{-a_m\tau},\qquad m=2,\ldots,n,
+\end{equation}
+and their span in $L^2[0,T]$,
+\begin{equation}
+V_n=\Span\{k_2,\ldots,k_n\}.
+\end{equation}
+For a bounded weight $w$, define a historical functional
+\begin{equation}
+F_w(h)=\int_0^T w(\tau)h(\tau)\,d\tau.
+\end{equation}
+Examples include an average over a time window, a smoothed population size near a target time, or any declared weighted exposure to past coalescent time.
+
+\begin{theorem}[Finite-SFS functional identification]\label{thm:functional}
+Assume absolute scale is fixed and the admissible class contains an $L^\infty$ neighbourhood, on $[0,T]$, of a history bounded away from zero, with a common known tail after $T$. Then $F_w$ is point-identified by the exact finite-$n$ expected SFS for every history in that class if and only if $w\in V_n$ almost everywhere.
+\end{theorem}
+
+\begin{proof}
+If $w=\sum_{m=2}^n q_m k_m$, then by \cref{eq:cm}
+\[
+F_w(h)=\sum_{m=2}^n q_m\int_0^T h(\tau)k_m(\tau)\,d\tau,
+\]
+which is a known linear combination of the observed Laplace values after subtracting the common tail.
+
+Conversely, suppose $w\notin V_n$. Let $P_{V_n}w$ be the $L^2$ projection and set $g=w-P_{V_n}w$ on $[0,T]$, extending $g$ by zero afterwards. Because $w$ is bounded and $V_n$ is finite-dimensional with continuous basis functions, $g$ is bounded. It is orthogonal to every $k_m$, so adding $g$ changes none of the observed Laplace values. Choose a strictly positive baseline $h_0$ and sufficiently small $\varepsilon>0$ so that
+\[
+h_\pm=h_0\pm\varepsilon g
+\]
+remain positive. They have the same finite-$n$ expected SFS, while
+\[
+F_w(h_+)-F_w(h_-)=2\varepsilon\langle w,g\rangle
+=2\varepsilon\lVert g\rVert_2^2>0.
+\]
+Hence $F_w$ is not point-identified. \qedhere
+\end{proof}
+
+\begin{corollary}
+A generic interval average is not point-identified over an unrestricted broad class, because its step-function weight is not a finite sum of analytic exponentials. A pointwise historical curve is less well identified still. The finite SFS identifies only finite-kernel averages unless a model family supplies additional structure.
+\end{corollary}
+
+\begin{remark}[Unknown scale]
+When only a normalised SFS is used, the coalescence vector is known up to common scale. Absolute linear functionals then require mutation-rate or scale information. Scale-free ratios of identified linear functionals may remain identifiable. Uncertainty in mutation rate and generation time must be propagated separately when results are converted to years and population counts.
+\end{remark}
+
+The theorem is elementary linear inverse-problem geometry once the Bhaskar--Song Laplace representation is exposed. It is included because it changes the reporting target: the primary estimand should be a declared kernel-weighted historical average, not an unqualified curve.
+
+\section{An explicit analytic null family for every finite sample}
+
+The existence proof above uses an orthogonal projection. A closed-form smooth null direction is also available.
+
+\begin{proposition}[Rational-Laplace null construction]\label{prop:null}
+For any finite $n\geq3$, let $a_m=\binom{m}{2}$ and choose distinct $b_1,\ldots,b_n>0$. Define
+\begin{equation}
+G_n(s)=\frac{\prod_{m=2}^n(s-a_m)}{\prod_{j=1}^{n}(s+b_j)}.
+\end{equation}
+Writing its partial-fraction expansion as $G_n(s)=\sum_{j=1}^n r_j/(s+b_j)$ gives
+\begin{equation}
+r_j=\frac{\prod_{m=2}^n(-b_j-a_m)}{\prod_{\ell\neq j}(b_\ell-b_j)}.
+\end{equation}
+Then
+\begin{equation}
+g_n(\tau)=\sum_{j=1}^n r_j e^{-b_j\tau}
+\end{equation}
+has $\calL g_n(a_m)=0$ for every $m=2,\ldots,n$. After normalisation, $h_\pm(\tau)=1\pm\varepsilon g_n(\tau)$ are distinct positive valid histories with the same exact finite-$n$ expected SFS for sufficiently small $\varepsilon>0$.
+\end{proposition}
+
+\begin{proof}
+The inverse Laplace transform of each term $r_j/(s+b_j)$ is $r_je^{-b_j\tau}$. The numerator of $G_n$ vanishes at each $a_m$, so all observed moments of $g_n$ vanish. The exponential sum is continuous, bounded and tends to zero. Scaling it to unit supremum norm and choosing $0<\varepsilon<1$ makes both histories positive. Since both tend to one, $t_\pm(\tau)=\int_0^\tau h_\pm(u)du$ diverges and can be inverted to define valid ordinary-time histories. Equality of $(c_2,\ldots,c_n)$ gives equality of the expected SFS. \qedhere
+\end{proof}
+
+The $n-1$ positive zeros of $G_n$ force at least $n-1$ sign changes in $g_n$ by the generalised Descartes rule used by Bhaskar and Song. An $n$-term exponential sum has at most $n-1$ zeros unless it is identically zero. The construction therefore sits exactly on the complexity boundary that restricted-family results exclude. It does not contradict those results.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.83\textwidth]{../figures/exact_null_pair.png}
+\caption{A numerical instance of \cref{prop:null} for $n=12$, $b_j=j$ and $\varepsilon=0.8$. The two positive transformed histories have 11 sign changes in their difference and identical exact Laplace values at $a_2,\ldots,a_{12}$. The high-precision maximum residual was $3.04\times10^{-96}$. Positivity is certified globally on $[0,\infty)$, not only on the plotting grid: substituting $x=e^{-\tau}$ makes the perturbation a degree-12 polynomial whose supremum on $[0,1]$ is bounded by Bernstein coefficient hulls on 512 subintervals, giving $\sup|g|\leq1.00010$ and a positivity margin of $0.1999$ at $\varepsilon=0.8$.}
+\label{fig:null}
+\end{figure}
+
+\section{Constructive replacement: resolution and partial identification}
+
+\subsection{Resolution-kernel reporting}
+
+Suppose $\widehat c$ estimates $(c_2,\ldots,c_n)$ with covariance matrix $\Sigma_c$. For target weight $w$, choose coefficients $q$ and report
+\begin{equation}
+\widehat F=q^\top\widehat c,\qquad
+K_q(\tau)=\sum_{m=2}^n q_m e^{-a_m\tau}.
+\end{equation}
+The estimator targets $\int K_qh$, not $\int wh$, unless the two kernels coincide. A transparent regularised choice solves
+\begin{equation}
+\min_q\left\{\int_0^T\left[K_q(\tau)-w(\tau)\right]^2d\tau
++\lambda q^\top\Sigma_cq\right\}.
+\end{equation}
+Writing
+\begin{align}
+H_{ij}&=\int_0^T e^{-(a_i+a_j)\tau}d\tau,\\
+b_i&=\int_0^T w(\tau)e^{-a_i\tau}d\tau,
+\end{align}
+gives $q_\lambda=(H+\lambda\Sigma_c)^{-1}b$. The report should show $K_q$, its negative side-lobes, its departure from $w$, and $q^\top\Sigma_cq$. This separates temporal resolution from sampling variance.
+
+The kernels displayed below are \emph{identity-covariance didactic examples}: they use $\Sigma_c=I$ and a single ridge value $\lambda=10^{-6}$, so their coefficient norms are noise-amplification proxies rather than sampling variances. The replay reports a full ridge ladder $\lambda\in\{10^{-8},10^{-6},10^{-4},10^{-2}\}$ for both windows in \texttt{results/resolution\_summary.csv}. An empirical audit must replace the identity with a genomic-block or model-based covariance estimate.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\textwidth]{../figures/recent_resolution_kernel.png}
+\caption{Identity-covariance didactic example: ridge projection ($\lambda=10^{-6}$, $\Sigma_c=I$) for an average over $\tau\in[0.02,0.08]$ with $n=30$. The finite-SFS estimator observes the solid averaging kernel, including side-lobes, rather than the dashed target window.}
+\label{fig:recentkernel}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\textwidth]{../figures/ancient_resolution_kernel.png}
+\caption{The corresponding identity-covariance kernel for $\tau\in[0.8,1.2]$ ($\lambda=10^{-6}$). Ancient localisation is broad and contaminated by earlier times. A narrow historical label would overstate the data's temporal resolution.}
+\label{fig:ancientkernel}
+\end{figure}
+
+This is a direct application of classical resolution-kernel logic to the SFS inverse problem \cite{backus1968}. The contribution here is the audit target and reproducible implementation, not a claim that regularised linear inversion is new.
+
+\subsection{Sharp bounds over a declared class}
+
+Resolution kernels answer what a chosen linear estimator averages. Partial identification answers how far a target feature can vary while preserving fit and declared biological constraints.
+
+On a coalescent-time grid $0=\tau_0<\cdots<\tau_J=T$, let $h_j$ be constant on cell $j$. The exact moment operator is
+\begin{equation}
+A_{mj}=\int_{\tau_{j-1}}^{\tau_j}e^{-a_m\tau}d\tau
+=\frac{e^{-a_m\tau_{j-1}}-e^{-a_m\tau_j}}{a_m}.
+\end{equation}
+For a target $\ell^\top h$, solve
+\begin{equation}
+\min/\max\ \ell^\top h
+\end{equation}
+subject to an SFS confidence set, positivity or box constraints, and a declared complexity restriction such as $\TV(h)\leq V$. Exact moment equality plus total variation produces a linear programme. An ellipsoidal covariance confidence set produces a second-order cone programme. The resulting interval is sharp only relative to the grid, error model and constraints, which must accompany the number.
+
+\subsubsection*{Numerical certification}
+
+The exponential moment rows are nearly dependent on fine grids: the row-scaled equality matrix has condition number $3.8\times10^{14}$ at 30 cells, where imposing all raw equalities at solver tolerance falsely reports infeasibility. The implementation therefore rank-reveals the equality system by singular value decomposition at a declared relative tolerance of $10^{-9}$, imposes the retained right-singular directions as an orthonormal equality block, and reports the retained rank, the compatibility of every dropped direction with the target moments (at most $5.6\times10^{-10}$ in all reported runs), and the reference history as an explicit feasible witness whose objective must lie inside the returned interval. Dropping near-null equality directions relaxes the feasible set, so each reported interval \emph{contains} the sharp interval of the fully constrained grid problem; the direction of error is conservative for the substantive claim that identified sets are wide. Every endpoint is solved by two different algorithms (HiGHS dual simplex and interior point, agreeing to $10^{-13}$ or better) and carries a solver-independent Lagrangian dual certificate evaluated in 50-digit arithmetic; the certified duality gaps are below $3\times10^{-12}$ in every reported run. The bounds below are therefore \emph{certified discretised bounds for the declared grid class}, not floating-point solver outputs taken on trust.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\textwidth]{../figures/complexity_sensitivity.png}
+\caption{Certified discretised bounds for the mean of $h$ over $\tau\in[0.8,1.2]$, using the exact $n=15$ moments of a constant history, the declared 60-cell grid class, $0.05\leq h_j\leq20$, and a total-variation budget $V$. The data are unchanged. Only the admitted complexity changes.}
+\label{fig:complexity}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Selected certified bounds from \cref{fig:complexity} (60-cell class, retained rank 13 of 14). Version 0.1.0 of this package reported narrower intervals at the same budgets (for example $[0.971,1.015]$ at $V=0.5$); those figures were artefacts of imposing noise-level equality directions and are superseded.}
+\begin{tabular}{rrrr}
+\toprule
+$V$ & Lower & Upper & Width \\
+\midrule
+0.5 & 0.9528 & 1.0472 & 0.0944 \\
+2 & 0.8112 & 1.1888 & 0.3775 \\
+5 & 0.5281 & 1.4719 & 0.9438 \\
+10 & 0.0627 & 1.6971 & 1.6344 \\
+80 & 0.0500 & 2.1002 & 2.0502 \\
+200 & 0.0500 & 2.1041 & 2.0541 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Declared grid ladder at $V=200$ and $V=0.5$. Nested grids nest the piecewise-constant classes, so the certified intervals grow monotonically towards the continuous bounded-variation limit; the 60-cell rung is the declared headline class. Retained equality rank shown as retained/nominal.}
+\begin{tabular}{rrrrrr}
+\toprule
+$V$ & Cells & Lower & Upper & Rank & Dual gap \\
+\midrule
+200 & 30 & 0.0500 & 1.9395 & 11/14 & $<10^{-14}$ \\
+200 & 60 & 0.0500 & 2.1041 & 13/14 & $<10^{-14}$ \\
+200 & 90 & 0.0500 & 2.1515 & 14/14 & $<10^{-15}$ \\
+200 & 120 & 0.0500 & 2.2202 & 14/14 & $<10^{-14}$ \\
+200 & 180 & 0.0500 & 2.2999 & 14/14 & $<10^{-14}$ \\
+0.5 & 30 & 0.9570 & 1.0430 & 11/14 & $<10^{-13}$ \\
+0.5 & 60 & 0.9528 & 1.0472 & 13/14 & $<10^{-12}$ \\
+0.5 & 90 & 0.9523 & 1.0477 & 14/14 & $<10^{-13}$ \\
+0.5 & 120 & 0.9512 & 1.0488 & 14/14 & $<10^{-12}$ \\
+0.5 & 180 & 0.9506 & 1.0494 & 14/14 & $<10^{-11}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproducible demonstrations}
+
+\subsection{Sanity check and the independent semantic bridge}
+
+The primary implementation integrates the transient pure-death generator with a matrix exponential. For a unit constant transformed history it reproduces the classical expected branch-length spectrum $2/i$ for derived count $i=1,\ldots,n-1$; at $n=30$ the maximum absolute numerical error was $8.88\times10^{-16}$.
+
+A same-generator numerical integration cannot validate the encoding itself: a wrong generator orientation, branch-count mapping, frequency indexing or tail treatment would be shared by both integration paths. The package therefore contains a genuinely independent implementation of the coalescence-to-SFS bridge that shares no code with the primary one. It combines Tavar\'e's closed-form alternating exponential representation of the ancestral lineage-count process \cite{tavare1984} with the classical block-size fractions \cite{fu1995}, assembles every coefficient in exact rational arithmetic (two exact identities—the ancestral-process partition of unity and the constant-history spectrum $2/b$—are asserted as rational equalities before the matrix is used), verifies the block-size formula against a first-principles exact enumeration of Kingman merge sequences for $n\leq8$, and evaluates through 60-digit arithmetic. The two routes agree on non-constant histories, including the severe bottleneck below, to maximum absolute disagreement $3.3\times10^{-16}$.
+
+Eight shipped mutation and negative controls confirm the acceptance logic is live: a transposed generator, an altered coalescence rate, a perturbed branch-count entry, a frequency-index offset, an omitted tail, a corrupted extremal history and a corrupted null-pair residue are each detected by margins at least $10^{8}$ times the clean-pipeline disagreement, and a zero-complexity-budget negative control collapses the identified set to a point as required.
+
+\subsection{A severe bottleneck and a continuous near-equivalent history}
+
+The second demonstration uses $n=30$ haplotypes and a 160-cell grid over $\tau\in[0,2]$, with a unit tail afterwards. One history falls from 1 to 0.1 on $[0.7,0.9]$. The alternative is a \emph{genuinely continuous} piecewise-linear history on the 161 grid nodes, evaluated through exact segment integrals of the linear interpolant rather than through a step approximation, and fitted by constrained penalised least squares with a declared curvature-penalty ladder (all four ridge values are reported in the replay; the selected value is $10^{-9}$). The alternative never falls below 0.504 and never exceeds 1.164. Both spectra are additionally reproduced through the independent Tavar\'e-route bridge to maximum absolute error $7.8\times10^{-16}$. The comparison is intentionally dimensionless; it does not calibrate a species, mutation rate or generation time.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.84\textwidth]{../figures/near_equivalent_bottleneck.png}
+\caption{The severe bottleneck and the continuous piecewise-linear alternative. The alternative is constrained to remain above half the baseline, so it contains no event of comparable severity.}
+\label{fig:bottleneck}
+\end{figure}
+
+Their normalised expected spectra have total-variation distance $4.70\times10^{-8}$ and maximum relative bin difference $1.13\times10^{-6}$. The conditional multinomial Kullback--Leibler divergence is $2.01\times10^{-14}$ nats per independent segregating site. The reciprocal, roughly $5.0\times10^{13}$ independent segregating sites, is the number at which the \emph{expected log-likelihood ratio equals one} under the stated model and independence assumption; it is not a power calculation, a confidence threshold or a genome-length requirement. Linkage would reduce the effective information further.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\textwidth]{../figures/near_equivalent_sfs.png}
+\caption{Normalised expected spectra for the histories in \cref{fig:bottleneck}. Their visible overlap is quantified in the text and in \texttt{results/verification\_receipt.json}.}
+\label{fig:sfscompare}
+\end{figure}
+
+This is a constructed stress test, not a claim that all severe bottlenecks are undetectable. It shows that a good SFS fit and a narrow conditional confidence interval do not by themselves distinguish event severity from continuous alternatives.
+
+\section{The SFS Identifiability Audit}
+
+A claim-grade demographic statement should pass the following sequence.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}}
+\toprule
+Stage & Required operation & Required output \\
+\midrule
+\endfirsthead
+\toprule
+Stage & Required operation & Required output \\
+\midrule
+\endhead
+1. Freeze the claim & Preserve the exact historical wording and the decision it could affect. Define population, sample, time scale, units and comparison. & A claim record that distinguishes nadir, timing, duration, growth factor and broad directional change. \\
+2. Freeze the data object & State folded/unfolded/joint SFS, haplotype count, callable length, segregating sites, frequency classes removed, ancestral-state procedure and linkage blocks. & Machine-readable data receipt and genomic-block covariance estimate. \\
+3. Declare the forward model & State genealogy, neutrality, mutation, recombination, structure, selection and sequencing-error assumptions. & Assumption ledger; no conversion from coalescence rate to census size without an explicit bridge. \\
+4. Map structural identifiability & Count model dimensions and pieces; verify that the sample-size condition applies; compute Jacobian rank and profiles within the family. & Label the result \emph{class-identified}, not SFS-identified, unless the target is a finite-kernel functional. \\
+5. Audit temporal resolution & Construct a target functional and calculate its realised resolution kernel with covariance-aware regularisation. & Kernel plot, side-lobe mass, kernel mismatch and sampling variance. \\
+6. Adversarial partial identification & Minimise and maximise each substantive feature over nested model families, complexity budgets and nuisance ranges while preserving fit. & A sensitivity curve and sharp class-indexed interval, including adversarial histories. \\
+7. Audit processing and missingness & Repeat across ancestral polarisation, singleton/doubleton treatment, genotype likelihoods, masks, mutation/recombination maps and selected-region filters. & Missingness table showing which choices move the conclusion. \\
+8. Seek external information & Test held-out linkage disequilibrium, two-locus spectra, haplotype lengths, ancestral recombination graph summaries, ancient DNA, fossils or documented census history where relevant. & Predictive checks not used to fit the SFS model. Two-locus statistics can separate demographic features that a one-locus SFS confounds \cite{ragsdale2017}. \\
+9. Report the bounded claim & State the strongest feature that survives all declared classes, nuisance ranges and external checks. & One of the five evidence labels below, plus unresolved alternatives and a falsifier. \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Five reporting labels}
+
+\begin{enumerate}
+\item \textbf{SFS-identified}: a finite-kernel functional, with scale assumptions stated.
+\item \textbf{Partially identified}: a sharp interval over a declared admissible class.
+\item \textbf{Class-identified}: unique only inside a specified model family, prior or penalty.
+\item \textbf{Externally corroborated}: supported by linked or genuinely independent evidence.
+\item \textbf{Narrative-only}: a detailed event label that fails family or processing sensitivity.
+\end{enumerate}
+
+Within-family bootstrap or posterior intervals quantify sampling uncertainty conditional on the model. They do not quantify whether another family gives a different history with comparable predictive fit. The audit must display both.
+
+\section{Missingness and misspecification audit}
+
+The following omissions can dominate the formal sampling error:
+
+\begin{itemize}
+\item \textbf{Ancestral-state error.} Mispolarisation moves variants between low- and high-frequency classes and can create nonmonotone tails.
+\item \textbf{Genotype and rare-variant uncertainty.} Calling thresholds, low coverage and singleton filters change the classes most informative about recent history.
+\item \textbf{Callable length and ascertainment.} Mutation counts require the correct opportunity set; SNP panels and reduced-representation data can distort the spectrum.
+\item \textbf{Linkage.} Treating sites as independent understates uncertainty. Use genomic blocks for covariance and retain linked summaries for validation.
+\item \textbf{Mutation and recombination heterogeneity.} Both alter temporal calibration and the effective weighting of genomic regions.
+\item \textbf{Linked selection.} Background selection and sweeps change coalescent rates and can mimic size changes.
+\item \textbf{Population structure and admixture.} The inverse coalescence rate need not equal population size in a structured population.
+\item \textbf{Discrete generations and large samples.} The Kingman approximation can distort rare variants when sample size is not small relative to population size.
+\item \textbf{Optimisation geometry.} Multiple optima, boundary solutions and runaway epochs require global restarts, profiles and forward-prediction checks.
+\item \textbf{Scale conversion.} Mutation-rate and generation-time ranges must propagate into population counts and calendar dates.
+\end{itemize}
+
+A strong audit treats each item as a rival mechanism or data-generating perturbation, rather than a caveat appended after a preferred narrative has been selected.
+
+\section{Literature stress test: the proposed 900 kya human bottleneck}
+
+This section is a synthesis of the published dispute, used to test whether the audit questions are the decisive ones. No underlying genomic data were reanalysed here, no likelihood was re-run, and no matched model-family comparison was independently executed; a populated empirical audit would be a separate release.
+
+Hu et al. used FitCoal and genomic data from 3,154 present-day individuals to infer a severe ancestral bottleneck between roughly 930 and 813 thousand years ago, with an effective size near 1,280 breeding individuals \cite{hu2023}. The claim is precisely the kind of high-resolution ancient event for which family and processing sensitivity matter.
+
+Deng, Nielsen and Song constructed a smooth model without an extreme bottleneck whose expected SFS closely resembles the severe-bottleneck spectrum. In their simulation test, FitCoal inferred a sharp severe bottleneck even when supplied the exact expected SFS from the smooth ground truth, while sequence-based Relate and MSMC2 recovered the mild trajectory more closely \cite{deng2025}. Cousins and Durvasula reported that mushi histories without a severe bottleneck fit several processed SFS datasets better than the FitCoal histories across a range of penalties, while also identifying sensitivity to polarisation and high-frequency variants \cite{cousins2025}. PHLASH, which uses recombining sequence information and posterior averaging rather than an SFS alone, found little evidence for a reduction of the claimed severity across 159 human populations \cite{terhorst2025}.
+
+Zhou et al. subsequently defended FitCoal. They reported benchmarking against 10 billion coalescent simulations, argued that FitCoal recovered the bottleneck more accurately than mushi under their simulated conditions, and linked the inferred timing to fossil and palaeoclimate evidence \cite{zhou2026}. This rebuttal means that the empirical event should be described as actively disputed rather than dismissed as settled artefact.
+
+The audit does not decide the palaeoanthropological question from first principles. It identifies the decisive tests:
+
+\begin{enumerate}
+\item compare the severe model against smooth and structured alternatives under the same callable mask, polarisation scheme and likelihood;
+\item report out-of-family predictive fit to linkage, haplotypes and inferred genealogies;
+\item run blind simulation challenges in which all methods face histories drawn outside their preferred parameterisation;
+\item bound bottleneck depth, duration and timing over a shared nested complexity ladder;
+\item propagate mutation-rate, generation-time and ancestral-structure uncertainty;
+\item preregister a criterion by which the severe-event interpretation would fail.
+\end{enumerate}
+
+Fossil consistency can corroborate a genomic reconstruction, but post hoc chronological overlap cannot make an SFS-only event point-identified. Conversely, a general non-identifiability theorem does not prove that this specific event is false. The strongest current statement is that its severity and shape remain model-sensitive and require linked and external validation.
+
+\section{Implications for practice}
+
+The programme changes four defaults.
+
+First, analysts should define the estimand before fitting a curve. A statement such as ``the average transformed size over a broad ancient interval was below half its recent level'' can be bounded and given a resolution kernel. A plot with dozens of sharp epochs cannot acquire that interpretation merely because an optimiser returns it.
+
+Second, model selection should compare families, not only parameter values within one family. Piecewise-constant, smooth trend-filtered, spline, Gaussian-process, structured and linked-sequence models encode different counterfactual histories. Cross-validation within one family does not measure this uncertainty. Recent Bayesian StairwayPlot work illustrates how different smoothness priors can favour different trajectory types even under the same likelihood \cite{hoehna2025}.
+
+Third, sample size and sequence length play different roles. More sampled haplotypes add SFS frequency classes and can make a restricted family structurally identifiable. More effectively independent sites estimate those classes more precisely. Neither guarantees stable recovery of an unrestricted curve. A 2026 preprint further derives recent-event detection limits inside a piecewise-constant family, reinforcing the need to state the family before quoting resolution \cite{omarjee2026}.
+
+Fourth, use the whole genome when the scientific claim requires it. The joint SFS adds dimensions across populations; two-locus and linkage statistics add temporal information; sequentially Markovian coalescent and ancestral-recombination-graph methods use arrangement along the genome. These methods have their own assumptions, but they address information discarded by the one-locus SFS \cite{gutenkunst2009,ragsdale2017,terhorst2025}.
+
+\section{Limitations and novelty boundary}
+
+The theorem concerns linear functionals of transformed population size under a single-population Kingman model. Ordinary-time quantities are nonlinear in $h$ because time itself depends on $h$. They can still be bounded by optimisation, but they do not inherit the linear theorem directly.
+
+The numerical bounds are conditional on a finite grid, common tail, box constraints and total-variation budget. They are certified for the declared discrete class and contain the corresponding sharp discrete sets; the grid ladder shows how they grow towards the continuous bounded-variation class. They demonstrate class sensitivity; they are not universal biological bounds. The near-equivalent bottleneck is a dimensionless constructed example. Its Kullback--Leibler calculation conditions on independent segregating sites and therefore favours distinguishability.
+
+The rational null construction and functional theorem are derived and checked here, but this package does not establish bibliographic priority. The resolution method draws on standard inverse-problem theory \cite{backus1968}, regularised non-parametric SFS inversion is established prior art \cite{waltoft2018,dewitt2021}, and the linear programmes draw on standard partial-identification tools. A specialist novelty review should precede any claim of methodological originality.
+
+\section{Bounded conclusion}
+
+The strongest warranted conclusion is exact and useful. A finite expected SFS does not encode an unrestricted demographic curve. It provides finitely many Laplace-transform values of population size in coalescent time. Over a broad class, those values point-identify exactly the linear functionals formed from the corresponding exponential kernels. Restricted demographic families can add uniqueness, but that uniqueness belongs jointly to the spectrum and the family.
+
+Demographic studies should therefore report historical resolution rather than graphical detail. The minimum adequate output is a realised resolution kernel, a model-family and complexity sensitivity curve, sharp bounds for the substantive historical features, a missingness audit, and predictive validation with information not used to fit the SFS. Detailed bottleneck and expansion narratives that survive those tests become defensible. Those that do not should be labelled class-identified or narrative-only.
+
+\section*{Reproducibility}
+
+The accompanying package contains the source code, data tables, figures, tests, a pinned environment (\texttt{requirements.lock}) and a machine-readable verification receipt. Running
+\begin{verbatim}
+PYTHONPATH=src python examples/run_all.py
+PYTHONPATH=src pytest -q
+\end{verbatim}
+reproduces the reported results. Twenty-three deterministic tests pass in the supplied environment, including the independent-bridge cross-validation and the eight mutation and negative controls.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{backus1968}
+Backus, G., \& Gilbert, F. (1968). The resolving power of gross Earth data. \emph{Geophysical Journal of the Royal Astronomical Society, 16}(2), 169--205. \url{https://doi.org/10.1111/j.1365-246X.1968.tb00216.x}
+
+\bibitem{baharian2018}
+Baharian, S., \& Gravel, S. (2018). On the decidability of population size histories from finite allele frequency spectra. \emph{Theoretical Population Biology, 120}, 42--51. \url{https://doi.org/10.1016/j.tpb.2017.12.008}
+
+\bibitem{bhaskar2014}
+Bhaskar, A., \& Song, Y. S. (2014). Descartes' rule of signs and the identifiability of population demographic models from genomic variation data. \emph{The Annals of Statistics, 42}(6), 2469--2493. \url{https://doi.org/10.1214/14-AOS1264}
+
+\bibitem{cousins2025}
+Cousins, M. J., \& Durvasula, A. (2025). Insufficient evidence for a severe bottleneck in humans during the Early to Middle Pleistocene Transition. \emph{Molecular Biology and Evolution, 42}(2), msaf041. \url{https://doi.org/10.1093/molbev/msaf041}
+
+\bibitem{deng2025}
+Deng, Y., Nielsen, R., \& Song, Y. S. (2025). A previously reported bottleneck in human ancestry 900 kya is likely a statistical artifact. \emph{Genetics, 229}(1), iyae192. \url{https://doi.org/10.1093/genetics/iyae192}
+
+\bibitem{dewitt2021}
+DeWitt, W. S., Harris, K. D., Ragsdale, A. P., \& Harris, K. (2021). Nonparametric coalescent inference of mutation spectrum history and demography. \emph{Proceedings of the National Academy of Sciences, 118}(21), e2013798118. \url{https://doi.org/10.1073/pnas.2013798118}
+
+\bibitem{fu1995}
+Fu, Y.-X. (1995). Statistical properties of segregating sites. \emph{Theoretical Population Biology, 48}(2), 172--197. \url{https://doi.org/10.1006/tpbi.1995.1025}
+
+\bibitem{gutenkunst2009}
+Gutenkunst, R. N., Hernandez, R. D., Williamson, S. H., \& Bustamante, C. D. (2009). Inferring the joint demographic history of multiple populations from multidimensional SNP frequency data. \emph{PLoS Genetics, 5}(10), e1000695. \url{https://doi.org/10.1371/journal.pgen.1000695}
+
+\bibitem{hoehna2025}
+H\"ohna, S., \& Catal\'an, A. (2025). Bayesian StairwayPlot for inferring single population demographic histories from site frequency spectra. \emph{Molecular Ecology Resources, 25}, e14087. \url{https://doi.org/10.1111/1755-0998.14087}
+
+\bibitem{hu2023}
+Hu, W., Hao, Z., Du, P., Di Vincenzo, F., Manzi, G., Cui, J., Fu, Y.-X., Pan, Y.-H., \& Li, H. (2023). Genomic inference of a severe human bottleneck during the Early to Middle Pleistocene transition. \emph{Science, 381}(6661), 979--984. \url{https://doi.org/10.1126/science.abq7487}
+
+\bibitem{kim2015}
+Kim, J., Mossel, E., R\'acz, M. Z., \& Ross, N. (2015). Can one hear the shape of a population history? \emph{Theoretical Population Biology, 100}, 26--38. \url{https://doi.org/10.1016/j.tpb.2014.12.002}
+
+\bibitem{myers2008}
+Myers, S., Fefferman, C., \& Patterson, N. (2008). Can one learn history from the allelic spectrum? \emph{Theoretical Population Biology, 73}(3), 342--348. \url{https://doi.org/10.1016/j.tpb.2008.01.001}
+
+\bibitem{omarjee2026}
+Omarjee, A., Lambert, A., \& Achaz, G. (2026). Blockbuster meets the theoretical limit of genome-wide SFS-based inference of recent demography. \emph{bioRxiv preprint}. \url{https://doi.org/10.64898/2026.03.16.712122}
+
+\bibitem{polanski2003}
+Polanski, A., \& Kimmel, M. (2003). New explicit expressions for relative frequencies of single-nucleotide polymorphisms with application to statistical inference on population growth. \emph{Genetics, 165}(1), 427--436. \url{https://doi.org/10.1093/genetics/165.1.427}
+
+\bibitem{ragsdale2017}
+Ragsdale, A. P., \& Gutenkunst, R. N. (2017). Inferring demographic history using two-locus statistics. \emph{Genetics, 206}(2), 1037--1048. \url{https://doi.org/10.1534/genetics.117.201251}
+
+\bibitem{rosen2018}
+Rosen, Z., Bhaskar, A., Roch, S., \& Song, Y. S. (2018). Geometry of the sample frequency spectrum and the perils of demographic inference. \emph{Genetics, 210}(2), 665--682. \url{https://doi.org/10.1534/genetics.118.300733}
+
+\bibitem{tavare1984}
+Tavar\'e, S. (1984). Line-of-descent and genealogical processes, and their applications in population genetics models. \emph{Theoretical Population Biology, 26}(2), 119--164. \url{https://doi.org/10.1016/0040-5809(84)90027-3}
+
+\bibitem{terhorst2015}
+Terhorst, J., \& Song, Y. S. (2015). Fundamental limits on the accuracy of demographic inference based on the sample frequency spectrum. \emph{Proceedings of the National Academy of Sciences, 112}(25), 7677--7682. \url{https://doi.org/10.1073/pnas.1503717112}
+
+\bibitem{terhorst2025}
+Terhorst, J. (2025). Accelerated Bayesian inference of population size history from recombining sequence data. \emph{Nature Genetics, 57}, 2570--2577. \url{https://doi.org/10.1038/s41588-025-02323-x}
+
+\bibitem{waltoft2018}
+Waltoft, B. L., \& Hobolth, A. (2018). Non-parametric estimation of population size changes from the site frequency spectrum. \emph{Statistical Applications in Genetics and Molecular Biology, 17}(3), 20170061. \url{https://doi.org/10.1515/sagmb-2017-0061}
+
+\bibitem{zhou2026}
+Zhou, Y., et al. (2026). Severe bottleneck of ancient \emph{Homo} populations: Insights from computational modeling and relevant fossil evidence. \emph{Molecular Biology and Evolution, 43}(7), msag157. \url{https://doi.org/10.1093/molbev/msag157}
+
+\end{thebibliography}
+
+\end{document}

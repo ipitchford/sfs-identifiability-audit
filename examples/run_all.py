@@ -1,0 +1,636 @@
+#!/usr/bin/env python3
+"""Reproduce all figures, tables and deterministic checks in the package."""
+
+from __future__ import annotations
+
+import json
+import platform
+import subprocess
+import sys
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import mpmath
+import numpy as np
+import pandas as pd
+import scipy
+from scipy.optimize import lsq_linear
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from sfs_identifiability.bounds import interval_bounds_with_tv
+from sfs_identifiability.independent_forward import (
+    IndependentForward,
+    exact_invertibility_certificate,
+)
+from sfs_identifiability.null_pairs import analytic_null_pair
+from sfs_identifiability.operators import (
+    direct_sfs_grid_operator,
+    normalise_sfs,
+    piecewise_linear_sfs_operator,
+)
+from sfs_identifiability.resolution import interval_projection_kernel
+
+FIGURES = ROOT / "figures"
+RESULTS = ROOT / "results"
+FIGURES.mkdir(exist_ok=True)
+RESULTS.mkdir(exist_ok=True)
+
+PURPLE = "#6A3D9A"
+TEAL = "#1B9E77"
+ORANGE = "#D95F02"
+OCHRE = "#B58900"
+INK = "#273043"
+GREY = "#6B7280"
+
+
+def save_figure(path: Path) -> None:
+    plt.tight_layout()
+    plt.savefig(path, dpi=220, bbox_inches="tight")
+    plt.close()
+
+
+def exact_null_demo() -> dict[str, object]:
+    result = analytic_null_pair(n=12, tau=np.linspace(0.0, 5.0, 5001), precision=100)
+    frame = pd.DataFrame(
+        {
+            "coalescent_time_tau": result.tau,
+            "normalised_null_perturbation": result.perturbation,
+            "history_plus": result.history_plus,
+            "history_minus": result.history_minus,
+        }
+    )
+    frame.to_csv(RESULTS / "exact_null_pair.csv", index=False)
+
+    plt.figure(figsize=(7.2, 4.5))
+    plt.plot(result.tau, result.history_plus, color=PURPLE, linewidth=1.8, label=r"$h_+(\tau)$")
+    plt.plot(result.tau, result.history_minus, color=TEAL, linewidth=1.8, label=r"$h_-(\tau)$")
+    plt.axhline(1.0, color=GREY, linewidth=0.8, linestyle="--")
+    plt.xlim(0.0, 4.0)
+    plt.ylim(0.1, 1.9)
+    plt.xlabel(r"Coalescent time $\tau$")
+    plt.ylabel(r"Transformed population size $h(\tau)=dt/d\tau$")
+    plt.title("Distinct positive histories with the same exact finite SFS")
+    plt.legend(frameon=False)
+    save_figure(FIGURES / "exact_null_pair.png")
+
+    return {
+        "sample_size_haplotypes": result.sample_size,
+        "sign_changes": result.sign_changes,
+        "epsilon": result.epsilon,
+        "minimum_history_plus": float(np.min(result.history_plus)),
+        "minimum_history_minus": float(np.min(result.history_minus)),
+        "max_high_precision_moment_residual": result.max_scaled_moment_residual,
+        "global_perturbation_sup_bound": result.global_perturbation_bound,
+        "global_positivity_margin": result.positivity_margin,
+        "global_positivity_certified": result.positivity_certified,
+        "positivity_certificate_method": (
+            "Bernstein coefficient hull of the degree-12 polynomial in "
+            "x = exp(-tau) on 512 subintervals of [0, 1]"
+        ),
+    }
+
+
+def constant_history_sanity_check() -> dict[str, float]:
+    n = 30
+    edges = np.linspace(0.0, 2.0, 161)
+    operator, tail = direct_sfs_grid_operator(n, edges)
+    calculated = operator @ np.ones(len(edges) - 1) + tail
+    expected = 2.0 / np.arange(1, n)
+    error = np.abs(calculated - expected)
+    pd.DataFrame(
+        {
+            "derived_count": np.arange(1, n),
+            "calculated_branch_sfs": calculated,
+            "classical_2_over_i": expected,
+            "absolute_error": error,
+        }
+    ).to_csv(RESULTS / "constant_history_sanity_check.csv", index=False)
+    return {
+        "sample_size_haplotypes": n,
+        "maximum_absolute_error": float(np.max(error)),
+    }
+
+
+def independent_bridge_check() -> dict[str, object]:
+    """Cross-validate the generator route against the Tavare-formula route.
+
+    The independent implementation shares no code with operators.py: it uses
+    Tavare's closed-form ancestral-process coefficients and exact rational
+    block-size fractions, evaluated in 60-digit arithmetic. Agreement on
+    non-constant histories validates the semantic bridge (generator
+    orientation, branch-count mapping, frequency indexing and tail), which a
+    same-generator numerical integration cannot do.
+    """
+    records: dict[str, float] = {}
+    for n, label, edges, history in [
+        (
+            12,
+            "bottleneck_n12",
+            np.linspace(0.0, 1.5, 61),
+            None,
+        ),
+        (
+            30,
+            "severe_bottleneck_n30",
+            np.linspace(0.0, 2.0, 161),
+            None,
+        ),
+    ]:
+        centres = 0.5 * (edges[:-1] + edges[1:])
+        if n == 12:
+            history = np.where((centres > 0.5) & (centres < 0.8), 0.15, 1.1)
+        else:
+            history = np.ones(len(centres))
+            history[(centres >= 0.7) & (centres < 0.9)] = 0.1
+        operator, tail = direct_sfs_grid_operator(n, edges)
+        primary = operator @ history + tail
+        forward = IndependentForward.build(n)
+        independent = forward.expected_sfs_piecewise_constant(edges, history)
+        records[f"max_abs_disagreement_{label}"] = float(
+            np.max(np.abs(primary - independent))
+        )
+
+    invertible, determinant, condition = exact_invertibility_certificate(30)
+    records["moment_to_sfs_transform_exactly_invertible_n30"] = bool(invertible)
+    records["moment_to_sfs_transform_float_condition_n30"] = float(condition)
+    inv15, _, cond15 = exact_invertibility_certificate(15)
+    records["moment_to_sfs_transform_exactly_invertible_n15"] = bool(inv15)
+    records["moment_to_sfs_transform_float_condition_n15"] = float(cond15)
+    return records
+
+
+def near_equivalent_bottleneck_demo() -> dict[str, object]:
+    n = 30
+    edges = np.linspace(0.0, 2.0, 161)
+    centres = 0.5 * (edges[:-1] + edges[1:])
+    operator, tail = direct_sfs_grid_operator(n, edges)
+
+    severe = np.ones(len(centres))
+    severe[(centres >= 0.7) & (centres < 0.9)] = 0.1
+    target_sfs = operator @ severe + tail
+
+    # The alternative is a genuinely continuous piecewise-linear history on the
+    # grid nodes, evaluated through exact segment integrals, not a
+    # gradually varying step function. The curvature penalty is applied to the
+    # node values; a declared ridge ladder is reported in full.
+    nodes = edges
+    linear_operator, linear_tail = piecewise_linear_sfs_operator(n, nodes)
+    second_difference = np.diff(np.eye(len(nodes)), n=2, axis=0)
+    ridge_ladder = [1e-9, 2.7e-9, 1e-8, 1e-7]
+    ladder_records = []
+    best = None
+    for ridge in ridge_ladder:
+        augmented_operator = np.vstack(
+            [linear_operator, np.sqrt(ridge) * second_difference]
+        )
+        augmented_target = np.concatenate(
+            [target_sfs - linear_tail, np.zeros(second_difference.shape[0])]
+        )
+        fit = lsq_linear(
+            augmented_operator,
+            augmented_target,
+            bounds=(0.5, 2.0),
+            lsmr_tol=1e-14,
+            max_iter=10000,
+        )
+        if not fit.success:
+            raise RuntimeError(f"continuous alternative fit failed: {fit.message}")
+        candidate = fit.x
+        candidate_sfs = linear_operator @ candidate + linear_tail
+        p = normalise_sfs(target_sfs)
+        q = normalise_sfs(candidate_sfs)
+        tv = float(0.5 * np.sum(np.abs(p - q)))
+        record = {
+            "ridge": ridge,
+            "normalised_sfs_total_variation_distance": tv,
+            "max_relative_bin_difference": float(
+                np.max(np.abs(candidate_sfs - target_sfs) / target_sfs)
+            ),
+        }
+        ladder_records.append(record)
+        if best is None or tv < best["tv"]:
+            best = {
+                "ridge": ridge,
+                "values": candidate,
+                "sfs": candidate_sfs,
+                "tv": tv,
+            }
+
+    smooth_values = best["values"]
+    alternative_sfs = best["sfs"]
+    ridge = best["ridge"]
+
+    p = normalise_sfs(target_sfs)
+    q = normalise_sfs(alternative_sfs)
+    kl_pq = float(np.sum(p * np.log(p / q)))
+    kl_qp = float(np.sum(q * np.log(q / p)))
+    total_variation_sfs = float(0.5 * np.sum(np.abs(p - q)))
+    max_relative_bin_difference = float(
+        np.max(np.abs(alternative_sfs - target_sfs) / target_sfs)
+    )
+
+    forward = IndependentForward.build(n)
+    severe_independent = forward.expected_sfs_piecewise_constant(edges, severe)
+    smooth_independent = forward.expected_sfs_piecewise_linear(nodes, smooth_values)
+    severe_bridge_error = float(np.max(np.abs(severe_independent - target_sfs)))
+    smooth_bridge_error = float(
+        np.max(np.abs(smooth_independent - alternative_sfs))
+    )
+
+    pd.DataFrame(ladder_records).to_csv(
+        RESULTS / "near_equivalent_ridge_ladder.csv", index=False
+    )
+    pd.DataFrame(
+        {
+            "coalescent_time_tau_node": nodes,
+            "continuous_piecewise_linear_alternative": smooth_values,
+        }
+    ).to_csv(RESULTS / "near_equivalent_alternative_nodes.csv", index=False)
+    pd.DataFrame(
+        {
+            "coalescent_time_tau": centres,
+            "severe_bottleneck_history": severe,
+        }
+    ).to_csv(RESULTS / "near_equivalent_bottleneck_histories.csv", index=False)
+
+    pd.DataFrame(
+        {
+            "derived_count": np.arange(1, n),
+            "severe_expected_branch_sfs": target_sfs,
+            "continuous_alternative_expected_branch_sfs": alternative_sfs,
+            "severe_normalised_sfs": p,
+            "continuous_alternative_normalised_sfs": q,
+            "relative_difference": (alternative_sfs - target_sfs) / target_sfs,
+        }
+    ).to_csv(RESULTS / "near_equivalent_bottleneck_sfs.csv", index=False)
+
+    plt.figure(figsize=(7.2, 4.5))
+    plt.step(
+        centres,
+        severe,
+        where="mid",
+        color=ORANGE,
+        linewidth=2.0,
+        label="90% bottleneck (piecewise constant)",
+    )
+    plt.plot(
+        nodes,
+        smooth_values,
+        color=PURPLE,
+        linewidth=2.0,
+        label="continuous piecewise-linear alternative ($\\geq 0.5$)",
+    )
+    plt.xlabel(r"Coalescent time $\tau$")
+    plt.ylabel(r"Transformed population size $h(\tau)$")
+    plt.title("Very different histories with nearly identical expected SFS")
+    plt.ylim(0.0, 1.55)
+    plt.legend(frameon=False)
+    save_figure(FIGURES / "near_equivalent_bottleneck.png")
+
+    plt.figure(figsize=(7.2, 4.5))
+    plt.semilogy(
+        np.arange(1, n),
+        p,
+        marker="o",
+        markersize=3.2,
+        linewidth=1.4,
+        color=ORANGE,
+        label="90% bottleneck",
+    )
+    plt.semilogy(
+        np.arange(1, n),
+        q,
+        marker="x",
+        markersize=3.2,
+        linewidth=1.2,
+        color=PURPLE,
+        label="continuous alternative",
+    )
+    plt.xlabel("Derived allele count")
+    plt.ylabel("Normalised expected SFS")
+    plt.title("The expected spectra are visually indistinguishable")
+    plt.legend(frameon=False)
+    save_figure(FIGURES / "near_equivalent_sfs.png")
+
+    return {
+        "sample_size_haplotypes": n,
+        "alternative_representation": (
+            "continuous piecewise-linear history on the 161 grid nodes, "
+            "evaluated through exact segment integrals"
+        ),
+        "severe_minimum": float(np.min(severe)),
+        "alternative_minimum": float(np.min(smooth_values)),
+        "alternative_maximum": float(np.max(smooth_values)),
+        "alternative_total_variation": float(
+            np.sum(np.abs(np.diff(smooth_values)))
+        ),
+        "max_relative_sfs_bin_difference": max_relative_bin_difference,
+        "normalised_sfs_total_variation_distance": total_variation_sfs,
+        "kl_severe_to_alternative_nats_per_independent_segregating_site": kl_pq,
+        "kl_alternative_to_severe_nats_per_independent_segregating_site": kl_qp,
+        "independent_segregating_sites_per_expected_log_likelihood_ratio_one": (
+            float(1.0 / kl_pq)
+        ),
+        "kl_interpretation": (
+            "reciprocal KL is the number of independent segregating sites at "
+            "which the expected log-likelihood ratio equals one under the "
+            "stated model; it is not a power calculation or a genome-length "
+            "requirement"
+        ),
+        "ridge_selected": ridge,
+        "ridge_ladder": ladder_records,
+        "independent_bridge_max_error_severe": severe_bridge_error,
+        "independent_bridge_max_error_alternative": smooth_bridge_error,
+    }
+
+
+def resolution_demo() -> dict[str, object]:
+    ridge_ladder = [1e-8, 1e-6, 1e-4, 1e-2]
+    headline_ridge = 1e-6
+    rows: list[dict[str, float | str]] = []
+    for label, interval in [("recent", (0.02, 0.08)), ("ancient", (0.8, 1.2))]:
+        for ridge in ridge_ladder:
+            result = interval_projection_kernel(
+                30,
+                interval,
+                horizon=2.0,
+                ridge=ridge,
+            )
+            rows.append(
+                {
+                    "label": label,
+                    "interval_left": interval[0],
+                    "interval_right": interval[1],
+                    "ridge": ridge,
+                    "squared_kernel_error": result.squared_kernel_error,
+                    "coefficient_norm": result.coefficient_norm,
+                    "kernel_integral": result.kernel_integral,
+                    "negative_mass": result.negative_mass,
+                    "covariance_convention": "identity (didactic)",
+                }
+            )
+            if ridge == headline_ridge:
+                pd.DataFrame(
+                    {
+                        "coalescent_time_tau": result.tau,
+                        "target_weight": result.target,
+                        "realised_resolution_kernel": result.kernel,
+                    }
+                ).to_csv(RESULTS / f"{label}_resolution_kernel.csv", index=False)
+
+                plt.figure(figsize=(7.2, 4.5))
+                plt.plot(
+                    result.tau,
+                    result.target,
+                    color=GREY,
+                    linewidth=1.4,
+                    linestyle="--",
+                    label="target interval average",
+                )
+                plt.plot(
+                    result.tau,
+                    result.kernel,
+                    color=TEAL if label == "recent" else PURPLE,
+                    linewidth=2.0,
+                    label="finite-SFS resolution kernel",
+                )
+                plt.axhline(0.0, color=INK, linewidth=0.6)
+                plt.xlabel(r"Coalescent time $\tau$")
+                plt.ylabel("Weight")
+                plt.title(
+                    f"{label.capitalize()} interval, identity-covariance "
+                    f"didactic example (ridge $10^{{-6}}$)"
+                )
+                plt.legend(frameon=False)
+                save_figure(FIGURES / f"{label}_resolution_kernel.png")
+
+    pd.DataFrame(rows).to_csv(RESULTS / "resolution_summary.csv", index=False)
+    headline = {
+        row["label"]: row for row in rows if row["ridge"] == headline_ridge
+    }
+    return {
+        "covariance_convention": (
+            "identity penalty; didactic illustration only. An empirical audit "
+            "must replace identity with a genomic-block or model-based "
+            "covariance estimate."
+        ),
+        "ridge_ladder": rows,
+        "headline": headline,
+    }
+
+
+def complexity_sensitivity_demo() -> dict[str, object]:
+    n = 15
+    edges = np.linspace(0.0, 2.0, 61)
+    reference = np.ones(60)
+    interval = (0.8, 1.2)
+    budgets = [0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 40.0, 80.0, 200.0]
+    records = []
+    extremal_to_save = {2.0, 10.0, 80.0}
+    for budget in budgets:
+        result = interval_bounds_with_tv(
+            n,
+            edges,
+            reference,
+            interval,
+            tv_budget=budget,
+            lower_bound=0.05,
+            upper_bound=20.0,
+        )
+        records.append(
+            {
+                "tv_budget": budget,
+                "lower_bound_on_interval_average": result.lower,
+                "upper_bound_on_interval_average": result.upper,
+                "certified_outer_lower": result.certified_lower,
+                "certified_outer_upper": result.certified_upper,
+                "identified_set_width": result.upper - result.lower,
+                "dual_gap_lower": result.dual_gap_lower,
+                "dual_gap_upper": result.dual_gap_upper,
+                "retained_rank": result.retained_rank,
+                "nominal_rank": result.nominal_rank,
+                "solver_agreement_lower": result.solver_agreement_lower,
+                "solver_agreement_upper": result.solver_agreement_upper,
+                "moment_residual_lower": result.equality_residual_lower,
+                "moment_residual_upper": result.equality_residual_upper,
+            }
+        )
+        if budget in extremal_to_save:
+            centres = 0.5 * (edges[:-1] + edges[1:])
+            pd.DataFrame(
+                {
+                    "coalescent_time_tau": centres,
+                    "lower_extremal_history": result.lower_history,
+                    "upper_extremal_history": result.upper_history,
+                }
+            ).to_csv(
+                RESULTS / f"tv_{budget:g}_extremal_histories.csv", index=False
+            )
+
+    frame = pd.DataFrame(records)
+    frame.to_csv(RESULTS / "complexity_sensitivity.csv", index=False)
+
+    x = frame["tv_budget"].to_numpy()
+    lower = frame["lower_bound_on_interval_average"].to_numpy()
+    upper = frame["upper_bound_on_interval_average"].to_numpy()
+    plt.figure(figsize=(7.2, 4.5))
+    plt.fill_between(x, lower, upper, color=PURPLE, alpha=0.18, label="certified identified set (60-cell class)")
+    plt.plot(x, lower, color=PURPLE, linewidth=1.7)
+    plt.plot(x, upper, color=ORANGE, linewidth=1.7)
+    plt.axhline(1.0, color=TEAL, linewidth=1.4, linestyle="--", label="reference average")
+    plt.xscale("log")
+    plt.xlabel("Allowed total variation of the history")
+    plt.ylabel(r"Mean $h(\tau)$ over $\tau\in[0.8,1.2]$")
+    plt.title("Historical claims widen as the admissible model class expands")
+    plt.legend(frameon=False)
+    save_figure(FIGURES / "complexity_sensitivity.png")
+
+    return {
+        "sample_size_haplotypes": n,
+        "grid_cells": len(reference),
+        "target_interval": list(interval),
+        "records": records,
+    }
+
+
+def grid_ladder_demo() -> dict[str, object]:
+    """Declared grid ladder: the discrete class expands under refinement.
+
+    Each rung is sharp for its own grid class and, because nested grids nest
+    the piecewise-constant classes, the intervals grow monotonically towards
+    the continuous bounded-variation limit. The 60-cell rung is the headline
+    reported in the manuscript; it is an inner approximation of the continuous
+    class and an outer bound for its own discrete class.
+    """
+    n = 15
+    interval = (0.8, 1.2)
+    records = []
+    for budget in (0.5, 200.0):
+        for cells in (30, 60, 90, 120, 180):
+            edges = np.linspace(0.0, 2.0, cells + 1)
+            result = interval_bounds_with_tv(
+                n,
+                edges,
+                np.ones(cells),
+                interval,
+                tv_budget=budget,
+            )
+            records.append(
+                {
+                    "tv_budget": budget,
+                    "grid_cells": cells,
+                    "lower": result.lower,
+                    "upper": result.upper,
+                    "certified_outer_lower": result.certified_lower,
+                    "certified_outer_upper": result.certified_upper,
+                    "retained_rank": result.retained_rank,
+                    "nominal_rank": result.nominal_rank,
+                    "rank_tolerance": result.rank_tolerance,
+                    "dropped_direction_compatibility": result.dropped_compatibility,
+                    "dual_gap_lower": result.dual_gap_lower,
+                    "dual_gap_upper": result.dual_gap_upper,
+                    "solver_agreement_lower": result.solver_agreement_lower,
+                    "solver_agreement_upper": result.solver_agreement_upper,
+                }
+            )
+    frame = pd.DataFrame(records)
+    frame.to_csv(RESULTS / "grid_ladder.csv", index=False)
+    return {"records": records}
+
+
+def mutation_controls_check() -> dict[str, object]:
+    """Run the mutation and negative control suite and record the outcome."""
+    completed = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "pytest",
+            str(ROOT / "tests" / "test_mutation_controls.py"),
+            "-q",
+            "--no-header",
+        ],
+        capture_output=True,
+        text=True,
+        env={"PYTHONPATH": str(SRC), "PATH": "/usr/bin:/bin", "HOME": str(Path.home())},
+        check=False,
+    )
+    summary = completed.stdout.strip().splitlines()[-1] if completed.stdout else ""
+    if completed.returncode != 0 or "passed" not in summary:
+        raise RuntimeError(
+            f"mutation-control suite did not pass: {summary or completed.stderr[-500:]}"
+        )
+    # Keep only the deterministic pass count; wall-clock timing must not enter
+    # the tracked receipt.
+    passed_count = summary.split(" passed")[0].strip()
+    return {
+        "command": "python -m pytest tests/test_mutation_controls.py",
+        "controls_passed": int(passed_count),
+        "controls": [
+            "transposed generator detected",
+            "altered coalescence rate detected",
+            "perturbed branch counts detected",
+            "frequency-index offset detected",
+            "omitted tail detected",
+            "corrupted bound history detected",
+            "zero-budget negative control collapses interval",
+            "corrupted null-pair residue detected",
+        ],
+    }
+
+
+def main() -> None:
+    receipt = {
+        "package": "sfs-identifiability-audit",
+        "version": "0.2.0",
+        "date": "2026-08-11",
+        "scope": {
+            "population_model": "single panmictic population",
+            "genealogy": "neutral Kingman coalescent",
+            "mutation_model": "infinite sites for the standard unfolded SFS",
+            "time_scale": "dimensionless coalescent time",
+            "tail_assumption_in_grid_examples": "unit transformed size after final grid edge",
+        },
+        "status": {
+            "assurance_level": "anonymous, unrefereed, producer-replayed candidate",
+            "absent": [
+                "independent reproduction by an unaffiliated group",
+                "specialist proof review",
+                "systematic priority review",
+                "formal verification",
+                "empirical data audit",
+            ],
+        },
+        "software": {
+            "python": platform.python_version(),
+            "numpy": np.__version__,
+            "scipy": scipy.__version__,
+            "pandas": pd.__version__,
+            "matplotlib": matplotlib.__version__,
+            "mpmath": mpmath.__version__,
+            "platform": platform.platform(),
+        },
+        "checks": {},
+    }
+    receipt["checks"]["constant_history_sfs"] = constant_history_sanity_check()
+    receipt["checks"]["independent_semantic_bridge"] = independent_bridge_check()
+    receipt["checks"]["analytic_null_pair"] = exact_null_demo()
+    receipt["checks"]["near_equivalent_bottleneck"] = near_equivalent_bottleneck_demo()
+    receipt["checks"]["resolution_kernels"] = resolution_demo()
+    receipt["checks"]["complexity_sensitivity"] = complexity_sensitivity_demo()
+    receipt["checks"]["grid_ladder"] = grid_ladder_demo()
+    receipt["checks"]["mutation_and_negative_controls"] = mutation_controls_check()
+
+    (RESULTS / "verification_receipt.json").write_text(
+        json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(receipt["checks"], indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

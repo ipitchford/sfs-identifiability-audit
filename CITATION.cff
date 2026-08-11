@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this technical research artefact by title and version. The entire package (code, manuscript, figures, data) is dedicated to the public domain under CC0 1.0; no copyright is claimed."
+title: "The SFS Identifiability Audit: What a finite site-frequency spectrum can identify about population-size history"
+version: 0.2.0
+date-released: 2026-08-11
+type: software
+license: CC0-1.0
+authors:
+  - name: "Anonymous (AI-assisted technical research artefact)"
+abstract: "A theorem-led audit framework, exact null construction with a global positivity certificate, an independently reimplemented coalescence-to-SFS bridge with mutation controls, resolution kernels, certified complexity-indexed bounds, and reproducible simulations for demographic inference from the site-frequency spectrum."
