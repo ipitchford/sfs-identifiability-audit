@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "package": "sfs-identifiability-audit",
+  "version": "0.2.1",
+  "status": "unrefereed-candidate",
+  "creator": "Ian Pitchford",
+  "claims": [
+    {
+      "id": "finite-sfs-functional-characterisation",
+      "statement": "Under the manuscript's stated single-population neutral Kingman assumptions, fixed absolute scale and common-tail conditions, a bounded linear historical functional is point-identified by an exact finite expected unfolded SFS exactly when its weight lies in the span of the observed exponential kernels.",
+      "evidence": ["manuscript/sfs_identifiability_audit.tex"],
+      "assurance": "candidate-written-proof",
+      "limits": ["not formally verified", "not specialist-reviewed", "priority not established"]
+    },
+    {
+      "id": "same-producer-semantic-bridge",
+      "statement": "A separately implemented Tavaré-formula route agrees numerically with the primary generator route on declared tests.",
+      "evidence": ["src/sfs_identifiability/independent_forward.py", "tests/test_independent_forward.py", "tests/test_mutation_controls.py", "results/verification_receipt.json"],
+      "assurance": "producer-side-implementation-diversity",
+      "limits": ["same coordinated producer workflow", "not an independent rerun", "not an independent reimplementation"]
+    },
+    {
+      "id": "stage-two-audit-boundary",
+      "statement": "The associated stage-two audit reports setting-conditional certified intervals under a data-informed error-model ladder frozen before any real-data interval endpoint was computed.",
+      "evidence": ["https://doi.org/10.5281/zenodo.21893667", "https://doi.org/10.5281/zenodo.21893989"],
+      "assurance": "producer-side-preregistered-after-model-selection",
+      "limits": ["model family selected using stage-one diagnostics on the same spectra", "not a model-free biological adjudication"]
+    }
+  ]
+}

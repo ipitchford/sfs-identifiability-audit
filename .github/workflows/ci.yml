@@ -1,0 +1,25 @@
+name: candidate-package
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  replay:
+    strategy:
+      matrix:
+        python-version: ["3.13", "3.14"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements.lock
+      - run: pip install -e .
+      - run: python tools/package_manifest.py
+      - run: python examples/run_all.py
+      - run: PYTHONPATH=src python -m pytest -q
+      - run: PYTHONPATH=src python -O examples/run_all.py
+      - run: python -O tools/check_receipt.py

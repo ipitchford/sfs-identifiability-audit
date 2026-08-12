@@ -1,10 +1,16 @@
 cff-version: 1.2.0
 message: "Please cite this technical research artefact by title and version. The entire package (code, manuscript, figures, data) is dedicated to the public domain under CC0 1.0; no copyright is claimed."
 title: "The SFS Identifiability Audit: What a finite site-frequency spectrum can identify about population-size history"
-version: 0.2.0
-date-released: 2026-08-11
+version: 0.2.1
+date-released: 2026-08-12
 type: software
 license: CC0-1.0
 authors:
-  - name: "Anonymous (AI-assisted technical research artefact)"
-abstract: "A theorem-led audit framework, exact null construction with a global positivity certificate, an independently reimplemented coalescence-to-SFS bridge with mutation controls, resolution kernels, certified complexity-indexed bounds, and reproducible simulations for demographic inference from the site-frequency spectrum."
+  - family-names: "Pitchford"
+    given-names: "Ian"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.21907269"
+    description: "Version 0.2.1 Zenodo DOI"
+repository-code: "https://github.com/ipitchford/sfs-identifiability-audit"
+abstract: "A theorem-led audit framework, exact null construction with a global positivity certificate, same-producer implementation diversity for the coalescence-to-SFS bridge, resolution kernels, certified complexity-indexed bounds, and reproducible simulations for demographic inference from the site-frequency spectrum. Version 0.2.1 corrects assurance terminology and provenance without changing the theorem or numerical outputs."

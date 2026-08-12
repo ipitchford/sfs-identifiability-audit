@@ -1,0 +1,39 @@
+{
+  "title": "The SFS Identifiability Audit: what a finite site-frequency spectrum can identify about population-size history (unrefereed candidate)",
+  "description": "Version 0.2.1 is a terminology and provenance correction to the unrefereed candidate. The theorem and numerical outputs are unchanged. A separately implemented Tavaré-formula route supplies same-producer implementation diversity, not independent reproduction or independent reimplementation. The associated stage-two audit remains conditional on a disclosed data-informed error-model ladder. No unaffiliated rerun, specialist review, editorial peer review or formal verification has been established.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Pitchford, Ian"
+    }
+  ],
+  "version": "0.2.1",
+  "publication_date": "2026-08-12",
+  "access_right": "open",
+  "license": "cc-zero",
+  "keywords": [
+    "site-frequency spectrum",
+    "identifiability",
+    "population genetics",
+    "partial identification",
+    "unrefereed candidate"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ipitchford/sfs-identifiability-audit/tree/v0.2.1-candidate",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.21894012",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.21893989",
+      "relation": "isSupplementedBy",
+      "scheme": "doi"
+    }
+  ]
+}

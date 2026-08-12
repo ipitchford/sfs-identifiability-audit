@@ -334,14 +334,6 @@
         }
       ]
     },
-    "independent_semantic_bridge": {
-      "max_abs_disagreement_bottleneck_n12": 3.3306690738754696e-16,
-      "max_abs_disagreement_severe_bottleneck_n30": 3.3306690738754696e-16,
-      "moment_to_sfs_transform_exactly_invertible_n15": true,
-      "moment_to_sfs_transform_exactly_invertible_n30": true,
-      "moment_to_sfs_transform_float_condition_n15": 1334.412951057534,
-      "moment_to_sfs_transform_float_condition_n30": 29826859.56147547
-    },
     "mutation_and_negative_controls": {
       "command": "python -m pytest tests/test_mutation_controls.py",
       "controls": [
@@ -511,9 +503,17 @@
           "squared_kernel_error": 1.7489354389486533
         }
       ]
+    },
+    "same_producer_semantic_bridge": {
+      "max_abs_disagreement_bottleneck_n12": 3.3306690738754696e-16,
+      "max_abs_disagreement_severe_bottleneck_n30": 3.3306690738754696e-16,
+      "moment_to_sfs_transform_exactly_invertible_n15": true,
+      "moment_to_sfs_transform_exactly_invertible_n30": true,
+      "moment_to_sfs_transform_float_condition_n15": 1334.412951057534,
+      "moment_to_sfs_transform_float_condition_n30": 29826859.56147547
     }
   },
-  "date": "2026-08-11",
+  "date": "2026-08-12",
   "package": "sfs-identifiability-audit",
   "scope": {
     "genealogy": "neutral Kingman coalescent",
@@ -539,7 +539,9 @@
       "formal verification",
       "empirical data audit"
     ],
-    "assurance_level": "anonymous, unrefereed, producer-replayed candidate"
+    "ai_contribution": "agent collective under human direction; provenance contribution, not external review or independent reproduction",
+    "assurance_level": "unrefereed, producer-replayed candidate",
+    "creator": "Ian Pitchford"
   },
-  "version": "0.2.0"
+  "version": "0.2.1"
 }

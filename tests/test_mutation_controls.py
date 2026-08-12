@@ -2,7 +2,7 @@
 
 A green replay only demonstrates live acceptance logic if deliberately wrong
 inputs turn it red. Every control here corrupts one load-bearing component of
-the primary implementation and asserts that the independent cross-checks
+the primary implementation and asserts that the second-route cross-checks
 detect the corruption by a wide margin. The thresholds are far above the
 10^-12 agreement of the uncorrupted pipeline, so these tests cannot pass by
 accident.

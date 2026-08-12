@@ -1,15 +1,50 @@
 {
-  "file_count": 43,
+  "file_count": 56,
   "files": [
     {
-      "bytes": 823,
-      "path": "CITATION.cff",
-      "sha256": "4b7ba08920017eafa66b08065bb5ea4906bb4d0db2aedd3909323f5eb48795c0"
+      "bytes": 653,
+      "path": ".github/workflows/ci.yml",
+      "sha256": "97499727ce59aab3e0aacdeaf78c17f19eba671c70c46f70c302979c9daf30bb"
     },
     {
-      "bytes": 3840,
+      "bytes": 220,
+      "path": ".gitignore",
+      "sha256": "c3294afe6e6d2806e68c1aadb6f30e561cfc82a3f522bb795c4faa12a8619679"
+    },
+    {
+      "bytes": 1512,
+      "path": ".zenodo.json",
+      "sha256": "84bb25f98f7a5a847364afff5532060d9a9ed5ac7bc057f5b02c12be5f86d7eb"
+    },
+    {
+      "bytes": 1416,
+      "path": "AI_INDEX.md",
+      "sha256": "4e2b2ad1414784200f78a3f01e63042734a0193773bcc6cd0ea7eb71c2061d22"
+    },
+    {
+      "bytes": 1870,
+      "path": "ASSURANCE.md",
+      "sha256": "8a6ef6027ea306586d3d6d494527002bb3685239fa5b9f6f27bdefa9b8f763ab"
+    },
+    {
+      "bytes": 1099,
+      "path": "CITATION.cff",
+      "sha256": "5259b137c28c753e03721a1657088fd3bef4e6976bdd0b4fdbd40b2055d7890e"
+    },
+    {
+      "bytes": 1904,
+      "path": "CLAIMS.json",
+      "sha256": "bce43f28021d849d5c951bc764251997d5dbefa7d3c0647d4754af0e2c2098b5"
+    },
+    {
+      "bytes": 1869,
+      "path": "CORRECTIONS.md",
+      "sha256": "1cd6e664328ae2fc392acf36ca9f9252317959711e0efa5c91c1cb43ffd7b3b7"
+    },
+    {
+      "bytes": 4540,
       "path": "EXECUTIVE_SUMMARY.md",
-      "sha256": "49a326e46a64f00fb6a302be1c28a269b480e6b81a3aa4e3ba6166fc462cf086"
+      "sha256": "252b166fb353dbe2ec755d2d11e7042b5452990ccc3672515e619af59b687630"
     },
     {
       "bytes": 7048,
@@ -17,14 +52,34 @@
       "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
     },
     {
-      "bytes": 3897,
-      "path": "README.md",
-      "sha256": "e932a8ec31619ddfc4152113cba51d0cf5c5a68eb1f3af43ab9e5b3027e3c04b"
+      "bytes": 1195,
+      "path": "PROVENANCE.md",
+      "sha256": "c0fcd4cd51d245f1cb7cf39c38ca3c9e8fc77ae13b97cc96c5f642b5a34ccdf6"
     },
     {
-      "bytes": 24106,
+      "bytes": 5221,
+      "path": "README.md",
+      "sha256": "77c987023d071142ae29f3496dbd66ab8c56bb10da366206505e6065f4b2ab70"
+    },
+    {
+      "bytes": 959,
+      "path": "RELEASE_NOTES.md",
+      "sha256": "7cd4dec61e919f1d0a88fd81045b47bcdafed80a8cb89cd219aa524983eff731"
+    },
+    {
+      "bytes": 1412,
+      "path": "REPLAY_RECEIPT.md",
+      "sha256": "82bb480980066c8648a464f8a5a9e25e25fd4b7fc112e69189de347c7b0e6961"
+    },
+    {
+      "bytes": 1190,
+      "path": "STATUS.md",
+      "sha256": "c820749c9014ccb6eb1e3100a2ba4abfb58e52870df6d6718392dd3157e57944"
+    },
+    {
+      "bytes": 24437,
       "path": "examples/run_all.py",
-      "sha256": "b63b95a8baaba6d826543811d6d3c869a88cf6835675a72066efe18b165fab10"
+      "sha256": "135d8d7ac097b35f64444bc3ad350de571a59f81c3617f45e634845ebc017bcb"
     },
     {
       "bytes": 80185,
@@ -57,19 +112,19 @@
       "sha256": "b78b0b147aeb175b6fa8accdce2e2b3efd4387cf7ca14d9d947777e60de5d851"
     },
     {
-      "bytes": 793594,
+      "bytes": 794497,
       "path": "manuscript/sfs_identifiability_audit.pdf",
-      "sha256": "5326765690aae1c5eaf32d1892e0b56c8ee89922eceaf50b480c4cab27a5349a"
+      "sha256": "4b47716cd024e607e23ad6ee4c24b4828e3fffc68e1cf947d79f8a48be32d260"
     },
     {
-      "bytes": 46702,
+      "bytes": 47680,
       "path": "manuscript/sfs_identifiability_audit.tex",
-      "sha256": "c41c324932daf29d7a36ba5173013e4902866a22e95e7c6cb52f1febc90ff6db"
+      "sha256": "aad50bf63034e987ecd7fb7df8580133f81805ff59ce4be964b96ebce4bcddba"
     },
     {
       "bytes": 473,
       "path": "pyproject.toml",
-      "sha256": "2bf86bede29079c2452185fa22bc919c916df3d6218e992c1b2987639418ebe9"
+      "sha256": "ac795bff8698096af7c58ab26caf7c7bc64bece93bcc4fd9a5e0d2cdd4ce4512"
     },
     {
       "bytes": 293,
@@ -137,9 +192,9 @@
       "sha256": "bac653ebf9cdfe15f25831beac28a6da5ce638bdf56d2d593f8db44b96d757bf"
     },
     {
-      "bytes": 3827,
+      "bytes": 4294,
       "path": "results/producer_self_review.md",
-      "sha256": "cd143d8828d1aa6341edde6cff3adc7b6dd4ffafa7daa699cbfdff74ba7a86a6"
+      "sha256": "f95fd0e3164df2fb8bc39e33a3abc00a1738f0e260d13b2f414cff967b9808ad"
     },
     {
       "bytes": 132669,
@@ -167,9 +222,9 @@
       "sha256": "dbae58e0eaadf88b4838d84d520a320f2bdde2348cb0da384d65bb4ea8b99132"
     },
     {
-      "bytes": 21970,
+      "bytes": 22132,
       "path": "results/verification_receipt.json",
-      "sha256": "a76750bf3ab30f215ba90acd86df5907f65023a15cb8a3e9dd938aca692e1e6f"
+      "sha256": "cef9ccfd3f37ce6d88252316488dbceb991ed34e1d1d356c165ce55d03babf09"
     },
     {
       "bytes": 891,
@@ -182,9 +237,9 @@
       "sha256": "4e36e23ec4b61d90ad04e0e93d2b0baeec3213d910b9ea0a3287f429444edabf"
     },
     {
-      "bytes": 12859,
+      "bytes": 13169,
       "path": "src/sfs_identifiability/independent_forward.py",
-      "sha256": "20031805c88682eb7322e8248657e70353f20e85bab17b3bc38e02502979f01c"
+      "sha256": "527cf144cb8a8bcd5e6c4f90452cc56c0eafedc457600ca94bb98f762cf2875c"
     },
     {
       "bytes": 6120,
@@ -207,16 +262,26 @@
       "sha256": "63aaf9395f905899c43079d7214fbe5b3f32b2af7382d37a3aa361d2d405a363"
     },
     {
-      "bytes": 5214,
+      "bytes": 5215,
       "path": "tests/test_mutation_controls.py",
-      "sha256": "7521b1413f7e534074bd3f3d212b95a1d464447a91bdab37772b53e2b5fb728e"
+      "sha256": "7d7c2653bfa1690843bf31b4b7a5ea003f8b70a76a85489b3da92a460575d998"
     },
     {
       "bytes": 3299,
       "path": "tests/test_operators.py",
       "sha256": "a62903e527fcc23a02207075436a13e2e95202ffc91a18e01f37f59b2a519964"
+    },
+    {
+      "bytes": 2996,
+      "path": "tools/check_receipt.py",
+      "sha256": "8cb0c8a12c1629dd23a8a3df481de666edf33b54be0497e3c09663c70059222e"
+    },
+    {
+      "bytes": 2893,
+      "path": "tools/package_manifest.py",
+      "sha256": "ae49b132377482297ee62da5e49bf647e92f1541a23d84502394ab0343d49379"
     }
   ],
   "package": "sfs-identifiability-audit",
-  "version": "0.2.0"
+  "version": "0.2.1"
 }

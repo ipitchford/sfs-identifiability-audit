@@ -11,7 +11,7 @@
 \usepackage{caption}
 \usepackage{hyperref}
 \usepackage[nameinlink,noabbrev]{cleveref}
-\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=BrickRed,pdftitle={The SFS Identifiability Audit},pdfauthor={Technical research artefact},pdfsubject={Population-genetic demographic identifiability from the site-frequency spectrum}}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=BrickRed,pdftitle={The SFS Identifiability Audit},pdfauthor={Ian Pitchford},pdfsubject={Population-genetic demographic identifiability from the site-frequency spectrum}}
 \setlist{nosep,leftmargin=1.6em}
 \setlength{\parskip}{0.55em}
 \setlength{\parindent}{0pt}
@@ -30,14 +30,18 @@
 
 \title{\textbf{The SFS Identifiability Audit}\\[0.3em]
 \large What a finite site-frequency spectrum can identify about population-size history}
-\author{Technical research artefact, version 0.2.0}
-\date{11 August 2026}
+\author{Ian Pitchford\\\small AI-assisted technical research artefact, version 0.2.1}
+\date{12 August 2026}
 
 \begin{document}
 \maketitle
 
 \begin{center}
-\fbox{\parbox{0.92\textwidth}{\small\textbf{Status.} Anonymous, unrefereed, producer-replayed candidate. The package has been replayed deterministically by its producer, with mutation and negative controls and an independent same-producer reimplementation of the coalescence-to-SFS bridge. It has \emph{not} received independent reproduction by an unaffiliated group, specialist proof review, a systematic priority review, formal verification, or an empirical data audit.}}
+\fbox{\parbox{0.92\textwidth}{\small\textbf{Status.} Unrefereed, producer-replayed candidate. The package has been replayed deterministically by its producer, with mutation and negative controls and a separately written Tavar\'e-formula route to the coalescence-to-SFS bridge. Both implementations were produced in the same coordinated workflow: this is internal implementation diversity, not independent reproduction or independent reimplementation. The package has \emph{not} received an unaffiliated rerun, specialist proof review, systematic priority review, formal verification, or an empirical data audit.}}
+\end{center}
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small\textbf{Version 0.2.1 correction.} This patch changes assurance terminology, creator metadata and communication wording only. The theorem and numerical outputs are unchanged. Version 0.2.0 referred to two external model reviews, but no auditable public review records were deposited; version 0.2.1 treats them as unarchived model critiques. The linked stage-two audit used an error-model ladder informed by stage-one diagnostics on the same spectra, although no real-data interval endpoint had been computed before the A2 freeze.}}
 \end{center}
 
 \begin{abstract}
@@ -279,11 +283,11 @@ $V$ & Cells & Lower & Upper & Rank & Dual gap \\
 
 \section{Reproducible demonstrations}
 
-\subsection{Sanity check and the independent semantic bridge}
+\subsection{Sanity check and the same-producer semantic-bridge cross-check}
 
 The primary implementation integrates the transient pure-death generator with a matrix exponential. For a unit constant transformed history it reproduces the classical expected branch-length spectrum $2/i$ for derived count $i=1,\ldots,n-1$; at $n=30$ the maximum absolute numerical error was $8.88\times10^{-16}$.
 
-A same-generator numerical integration cannot validate the encoding itself: a wrong generator orientation, branch-count mapping, frequency indexing or tail treatment would be shared by both integration paths. The package therefore contains a genuinely independent implementation of the coalescence-to-SFS bridge that shares no code with the primary one. It combines Tavar\'e's closed-form alternating exponential representation of the ancestral lineage-count process \cite{tavare1984} with the classical block-size fractions \cite{fu1995}, assembles every coefficient in exact rational arithmetic (two exact identities—the ancestral-process partition of unity and the constant-history spectrum $2/b$—are asserted as rational equalities before the matrix is used), verifies the block-size formula against a first-principles exact enumeration of Kingman merge sequences for $n\leq8$, and evaluates through 60-digit arithmetic. The two routes agree on non-constant histories, including the severe bottleneck below, to maximum absolute disagreement $3.3\times10^{-16}$.
+A same-generator numerical integration cannot cross-check the encoding itself: a wrong generator orientation, branch-count mapping, frequency indexing or tail treatment would be shared by both integration paths. The package therefore contains a separately written implementation of the coalescence-to-SFS bridge that shares no code with the primary one. It combines Tavar\'e's closed-form alternating exponential representation of the ancestral lineage-count process \cite{tavare1984} with the classical block-size fractions \cite{fu1995}, assembles every coefficient in exact rational arithmetic (two exact identities—the ancestral-process partition of unity and the constant-history spectrum $2/b$—are asserted as rational equalities before the matrix is used), verifies the block-size formula against a first-principles exact enumeration of Kingman merge sequences for $n\leq8$, and evaluates through 60-digit arithmetic. The two routes agree on non-constant histories, including the severe bottleneck below, to maximum absolute disagreement $3.3\times10^{-16}$. Both routes were produced in the same coordinated workflow, so the agreement is producer-side implementation diversity rather than an unaffiliated rerun or reimplementation.
 
 Eight shipped mutation and negative controls confirm the acceptance logic is live: a transposed generator, an altered coalescence rate, a perturbed branch-count entry, a frequency-index offset, an omitted tail, a corrupted extremal history and a corrupted null-pair residue are each detected by margins at least $10^{8}$ times the clean-pipeline disagreement, and a zero-complexity-budget negative control collapses the identified set to a point as required.
 
@@ -340,7 +344,7 @@ Stage & Required operation & Required output \\
 \item \textbf{SFS-identified}: a finite-kernel functional, with scale assumptions stated.
 \item \textbf{Partially identified}: a sharp interval over a declared admissible class.
 \item \textbf{Class-identified}: unique only inside a specified model family, prior or penalty.
-\item \textbf{Externally corroborated}: supported by linked or genuinely independent evidence.
+\item \textbf{Externally corroborated}: supported by a linked external evidence source whose actor and provenance are stated.
 \item \textbf{Narrative-only}: a detailed event label that fails family or processing sensitivity.
 \end{enumerate}
 
@@ -421,7 +425,7 @@ The accompanying package contains the source code, data tables, figures, tests, 
 PYTHONPATH=src python examples/run_all.py
 PYTHONPATH=src pytest -q
 \end{verbatim}
-reproduces the reported results. Twenty-three deterministic tests pass in the supplied environment, including the independent-bridge cross-validation and the eight mutation and negative controls.
+reproduces the reported results. Twenty-three deterministic tests pass in the supplied environment, including the same-producer bridge cross-validation and the eight mutation and negative controls.
 
 \begin{thebibliography}{99}
 \small

@@ -117,15 +117,17 @@ def constant_history_sanity_check() -> dict[str, float]:
     }
 
 
-def independent_bridge_check() -> dict[str, object]:
-    """Cross-validate the generator route against the Tavare-formula route.
+def same_producer_bridge_check() -> dict[str, object]:
+    """Cross-validate the generator route against the Tavaré-formula route.
 
-    The independent implementation shares no code with operators.py: it uses
-    Tavare's closed-form ancestral-process coefficients and exact rational
+    The second implementation shares no code with operators.py: it uses
+    Tavaré's closed-form ancestral-process coefficients and exact rational
     block-size fractions, evaluated in 60-digit arithmetic. Agreement on
-    non-constant histories validates the semantic bridge (generator
+    non-constant histories cross-checks the encoded semantic bridge (generator
     orientation, branch-count mapping, frequency indexing and tail), which a
-    same-generator numerical integration cannot do.
+    same-generator numerical integration cannot do. Both implementations were
+    produced in one coordinated workflow, so this is not an independent rerun
+    or independent reimplementation.
     """
     records: dict[str, float] = {}
     for n, label, edges, history in [
@@ -587,8 +589,8 @@ def mutation_controls_check() -> dict[str, object]:
 def main() -> None:
     receipt = {
         "package": "sfs-identifiability-audit",
-        "version": "0.2.0",
-        "date": "2026-08-11",
+        "version": "0.2.1",
+        "date": "2026-08-12",
         "scope": {
             "population_model": "single panmictic population",
             "genealogy": "neutral Kingman coalescent",
@@ -597,7 +599,9 @@ def main() -> None:
             "tail_assumption_in_grid_examples": "unit transformed size after final grid edge",
         },
         "status": {
-            "assurance_level": "anonymous, unrefereed, producer-replayed candidate",
+            "assurance_level": "unrefereed, producer-replayed candidate",
+            "creator": "Ian Pitchford",
+            "ai_contribution": "agent collective under human direction; provenance contribution, not external review or independent reproduction",
             "absent": [
                 "independent reproduction by an unaffiliated group",
                 "specialist proof review",
@@ -618,7 +622,7 @@ def main() -> None:
         "checks": {},
     }
     receipt["checks"]["constant_history_sfs"] = constant_history_sanity_check()
-    receipt["checks"]["independent_semantic_bridge"] = independent_bridge_check()
+    receipt["checks"]["same_producer_semantic_bridge"] = same_producer_bridge_check()
     receipt["checks"]["analytic_null_pair"] = exact_null_demo()
     receipt["checks"]["near_equivalent_bottleneck"] = near_equivalent_bottleneck_demo()
     receipt["checks"]["resolution_kernels"] = resolution_demo()

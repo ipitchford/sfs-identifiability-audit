@@ -1,12 +1,19 @@
 # Producer self-review of v0.1.0
 
+**Version 0.2.1 provenance correction.** The core review below is retained as
+a historical producer-side record. Version 0.2.0 described later repair inputs
+as external reviews, but no public review texts, stable identifiers, reviewer
+identities or conflict statements were deposited. They are therefore treated
+in version 0.2.1 as unarchived model critiques, not external specialist review,
+editorial peer review or independent reproduction.
+
 **Provenance.** This document was written by the producing workflow after
 the analyses were complete. It is a producer-side self-review, not an
 external or independent review, and its conclusions (including any
 statement that a theorem "is valid") are producer conclusions that have
-not received external specialist review. Retained unchanged from v0.1.0
-for the record; the v0.2.0 repairs responding to external review are
-documented in the README, manuscript and verification receipt.
+not received external specialist review. The v0.2.0 repairs responding to the
+unarchived model critiques are documented in the README, manuscript and
+verification receipt; version 0.2.1 corrects their assurance classification.
 
 ## Review question
 
