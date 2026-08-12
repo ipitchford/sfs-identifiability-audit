@@ -34,10 +34,12 @@ change-point count, prior or regularisation penalty.
 
 - A direct coalescent generator reproduces the constant-history branch SFS
   `2/i` to maximum absolute error `8.88e-16` at `n=30`.
-- A genuinely independent implementation of the coalescence-to-SFS bridge
-  (Tavare's closed-form ancestral-process coefficients plus exact rational
+- A separately implemented Tavaré-formula route to the coalescence-to-SFS
+  bridge (closed-form ancestral-process coefficients plus exact rational
   block-size fractions, sharing no code with the primary operator) agrees with
-  the generator route to `3.3e-16` on non-constant histories. The
+  the generator route to `3.3e-16` on non-constant histories. Both routes were
+  produced in the same coordinated workflow: this is internal implementation
+  diversity, not independent reproduction or reimplementation. The
   moment-to-SFS transform is certified exactly invertible (non-zero rational
   determinant) at `n=15` and `n=30`. Eight mutation and negative controls each
   fail loudly when a load-bearing component is deliberately corrupted.
@@ -67,3 +69,13 @@ object, the model-family ledger, a genomic-block covariance estimate, the
 realised temporal resolution kernel, adversarial upper and lower histories,
 complexity and processing sensitivity, linked-summary validation, and a
 bounded statement of what survives.
+
+## Status correction in version 0.2.1
+
+Version 0.2.1 changes no theorem or numerical result. It names Ian Pitchford as
+scholarly creator, records AI-agent work as provenance, classifies the second
+bridge route as same-producer implementation diversity, and treats the two
+unarchived model critiques reported by v0.2.0 as non-auditable inputs rather
+than external review. The associated stage-two audit used a disclosed
+data-informed error-model ladder; its certified findings remain conditional on
+those settings and on the deposited spectra.

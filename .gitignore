@@ -1,0 +1,15 @@
+.venv/
+.pytest_cache/
+__pycache__/
+*.egg-info/
+build/
+dist/
+release/
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.fdb_latexmk
+manuscript/*.fls
+manuscript/*.log
+manuscript/*.synctex.gz
+manuscript/*.out

@@ -1,4 +1,4 @@
-"""Independent coalescence-to-SFS bridge sharing no code with operators.py.
+"""Second coalescence-to-SFS implementation sharing no code with operators.py.
 
 The primary implementation (operators.py) builds the transient coalescent
 generator and integrates it with a matrix exponential. This module reaches the
@@ -19,6 +19,11 @@ mpmath-evaluated matrix-vector product. Two internal exact identities
 (partition of unity for the Tavare coefficients, and the classical
 constant-history spectrum 2/b recovered as an exact rational identity) are
 asserted at construction time, so a wrong formula cannot load silently.
+
+The historical module and class names are retained for API compatibility.
+"Independent" here means a distinct code/formula path only; both routes were
+produced in the same coordinated workflow, so this module does not constitute
+an independent rerun or independent reimplementation in the assurance sense.
 """
 
 from __future__ import annotations
