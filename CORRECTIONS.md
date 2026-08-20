@@ -1,5 +1,22 @@
 # Corrections and supersession
 
+## Version 0.3.3 publication candidate — 20 August 2026
+
+This candidate adds a presentation and priority correction to the frozen
+v0.3.2 internal package. It does not rewrite any public tag, DOI or historical
+review record.
+
+1. Makes the PDF build reproducible and repairs table pagination and figure
+   legibility.
+2. Replaces the wide three-gate strip with a portrait-native explanatory
+   figure and adds a decision-threshold view of the exact collision.
+3. Records direct prior-art collisions from Myers, Fefferman and Patterson
+   (2008) and Bhaskar and Song (2014), among others, and removes any implication
+   of first discovery.
+4. Recasts the priority ceiling as a target-specific sharp-window
+   formalisation, explicit witness and integrated assurance package.
+5. Adds machine-readable priority fingerprints and a reproducible search log.
+
 ## Version 0.3.2 final candidate — 20 August 2026
 
 This candidate supersedes the unpublished v0.3.1 review bytes and accepts the

@@ -117,6 +117,11 @@
       "hostile_controls_passed": 11,
       "test_cases_passed": 12
     },
+    "publication_figures": {
+      "calendar_collision": "figures/calendar_conclusion_collision.png",
+      "exact_histories": "figures/exact_same_sfs_histories.png",
+      "identification_gates": "figures/three_identification_gates.png"
+    },
     "same_producer_semantic_bridge": {
       "max_abs_disagreement_nonconstant_n12": 3.3306690738754696e-16,
       "max_abs_disagreement_nonconstant_n30": 3.3306690738754696e-16,
@@ -158,7 +163,7 @@
     "absent": [
       "independent reproduction by an unaffiliated group",
       "specialist proof review",
-      "systematic priority review",
+      "systematic bibliographic priority review",
       "formal verification",
       "empirical data audit"
     ],
@@ -167,5 +172,5 @@
     "creator": "Anonymous",
     "publisher_maintainer": "Ian Pitchford"
   },
-  "version": "0.3.2-candidate"
+  "version": "0.3.3-candidate"
 }

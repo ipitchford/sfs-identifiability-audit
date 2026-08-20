@@ -50,7 +50,7 @@ def expected_manifest() -> dict[str, object]:
         "file_count": len(records),
         "files": records,
         "package": "sfs-identifiability-audit",
-        "version": "0.3.2-candidate",
+        "version": "0.3.3-candidate",
     }
 
 

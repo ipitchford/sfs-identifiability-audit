@@ -7,7 +7,7 @@ subject: "Expected-SFS identification and calendar-time demographic targets"
 keywords: [site-frequency spectrum, identifiability, coalescent, folded SFS]
 ---
 
-**Final candidate, version 0.3.2**
+**Unrefereed candidate, version 0.3.3**
 
 **Status:** unrefereed, producer-replayed candidate; no unaffiliated reproduction, formal verification, editorial peer review or claim of global bibliographic priority
 
@@ -57,26 +57,37 @@ This statement is stronger than “SFS inference is difficult” and narrower th
 
 ### Claim ladder
 
-| Status | Claim | Boundary |
+\clearpage
+\begingroup
+\small
+
+| Status | Result | Evidence boundary |
 |---|---|---|
-| Established | Distinct unrestricted population-size histories can share the same finite expected SFS. | Neutral single-population models; finite sample; broad history class. |
-| Established | Restricted piecewise families can become identifiable when sample size is large enough. | Perfect expected SFS; identification is relative to the selected family. |
-| Established | Conventional folding retains only the even-lineage coalescence coordinates before normalisation. | Kingman, one-population expected SFS. |
-| Proved in this candidate | A target is identified exactly when it is constant on the full statistical experiment’s fibres. | General experiment and declared state class. |
-| Proved in this candidate | A sharp calendar-window mean, and a ratio of two distinct calendar-window means, is not identified by any finite linear expected-SFS summary over the declared positive history class. | Fixed scale; common known tail; exact expected vector; an \(L^\infty\) neighbourhood of a positive constant history. |
-| Proved in this candidate | First-order target information cannot increase under folding, marginalisation or any known linear compression. | Gaussian tangent experiment with fixed covariance on its support; this is not an exact nonlinear identification theorem. |
-| Verified exactly | Two positive histories have the same exact finite expected SFS but calendar ratios 0.441 and 1.794. | Explicit \(n=3\) analytic construction; dimensionless illustrative windows. |
+| Prior result | Unrestricted population histories can share an allelic spectrum. | Myers–Fefferman–Patterson; neutral panmixia and broad histories. |
+| Prior result | Restricted piecewise families can be identifiable at sufficient sample size. | Bhaskar–Song; exact expected SFS and a declared family. |
+| Prior result | Folding retains the even-lineage coordinates before normalisation. | Bhaskar–Song; one-population Kingman expected SFS. |
+| Standard criterion | A target is identified exactly when it is constant on experiment fibres. | General experiment and declared state class. |
+| Target-specific result | No finite expected SFS identifies a sharp calendar-window mean or a ratio of two distinct window means over the stated broad class. | Fixed scale, known tail and an \(L^\infty\) neighbourhood of a positive constant. |
+| Standard information result | Known linear compression cannot increase first-order target information. | Fixed-covariance Gaussian tangent experiment; not an exact nonlinear theorem. |
+| Exact construction | Two positive histories have the same finite expected SFS but ratios 0.441 and 1.794. | Explicit \(n=3\) witness with dimensionless windows. |
+
+\endgroup
 
 ### Claim-scope matrix
 
-| Scope | Status in this candidate | Boundary |
+\begingroup
+\small
+
+| Scope | What is established here | What remains outside scope |
 |---|---|---|
-| Sharp calendar-window means and ratios from a finite exact expected one-population SFS | Formally proved in the written candidate | Neutral Kingman, infinite sites, fixed scale, common known tail and the declared positive history class. |
-| Equality of complete data laws | Immediate only for the explicitly stated independent-Poisson, conditional-multinomial and fixed-common-covariance Gaussian models | No claim for linked sequences, history-dependent covariance or higher moments. |
-| Folding and other known linear compressions | Exact operator consequence; folded estimand theorem is for essentially bounded weights | Compression cannot recover a target already lost by the richer expected vector. |
-| Joint or linked observations | First-order data-processing statement and proposed augmentation | No exact infinite-dimensional joint-fibre theorem and no numerical joint example in this release. |
-| Detailed human event attributes | Separate scientific questions, not consequences of the sharp-window theorem | Timing, nadir, duration, structure and population specificity each require their own target-observation analysis. |
-| Human bottleneck verdict | Not established | Literature synthesis and study design only; no human data are reanalysed here. |
+| Sharp calendar means and ratios | Non-identification from a finite exact one-population expected SFS over the declared class. | Other target classes and restricted demographic families. |
+| Complete data laws | Equality only in the stated Poisson, conditional-multinomial and common-covariance Gaussian models. | Linked sequences, history-dependent covariance and higher moments. |
+| Folding and linear compression | Exact operator consequence; bounded-weight folded theorem. | Recovery from information absent in the unfolded expected vector. |
+| Joint or linked observations | First-order data processing and a proposed augmentation strategy. | Exact infinite-dimensional joint fibres and a numerical joint example. |
+| Human event attributes | Each attribute is a separate target–observation question. | Timing, nadir, duration, structure and population specificity. |
+| 813–930 ka bottleneck verdict | Not established. | No human genomic data are reanalysed here. |
+
+\endgroup
 
 ---
 
@@ -593,16 +604,19 @@ For the dimensionless illustrative calendar-time claim window \([0.3,0.6]\) and 
 
 | History | Claim mean | Reference mean | Calendar ratio |
 |---|---:|---:|---:|
-| \(h_+\) | 0.6978366285643925 | 1.5817432590239974 | **0.4411819836014268** |
-| \(h_-\) | 1.3422452730939636 | 0.7483626146468098 | **1.7935760643621103** |
+| \(h_+\) | 0.6978366286 | 1.5817432590 | **0.4411819836** |
+| \(h_-\) | 1.3422452731 | 0.7483626146 | **1.7935760644** |
 
-These dimensionless windows are not a rescaling of the 813–930 ka interval.
+These dimensionless windows are not a rescaling of the 813–930 ka interval. The
+machine receipt retains the full high-precision values.
 
 The same exact finite expected SFS supports opposite directional target values under the same definition. No sampling error, covariance estimate, optimiser or fitted tail is involved in this example.
 
-![Distinct histories with the same exact finite expected SFS; the displayed time coordinate and target windows are dimensionless, not a rescaling of 813–930 ka](figures/exact_same_sfs_histories.png)
+![Distinct histories with the same exact finite expected SFS; the displayed time coordinate and target windows are dimensionless, not a rescaling of 813–930 ka](figures/exact_same_sfs_histories.png){ width=96% }
 
-![Opposite calendar target values from the same exact finite expected SFS for dimensionless illustrative windows, not the 813–930 ka interval](figures/calendar_conclusion_collision.png)
+\clearpage
+
+![Opposite calendar target values from the same exact finite expected SFS for dimensionless illustrative windows, not the 813–930 ka interval](figures/calendar_conclusion_collision.png){ width=96% }
 
 ---
 
@@ -767,7 +781,7 @@ The result is the exact analogue of aggregation without sufficiency. A summary l
 
 The theorem blocks a particular inferential shortcut: chronological agreement between a fitted SFS event and a fossil or climate episode cannot retroactively identify the genomic event. External evidence can corroborate, discriminate mechanisms or supply a prior, but the bridge must be explicit and prospectively testable.
 
-![The three identification gates](figures/three_identification_gates.png)
+![The three identification gates](figures/three_identification_gates.png){ width=82% }
 
 ---
 
@@ -816,18 +830,36 @@ The severe narrative survives only if the upper bound on the calendar-window rat
 
 ---
 
-## 14. Novelty and claim ceiling
+## 14. Priority boundary and claim ceiling
 
-The global fibre criterion, constant-rank argument, Gaussian information formulas and projection construction are standard mathematical ingredients. The candidate contribution is their exact composition for SFS demographic claims:
+The formula-first priority audit materially narrows the originality claim. Myers,
+Fefferman and Patterson (2008) already distinguish calendar and genetic time,
+construct positive calendar-time histories with the same allelic spectrum,
+describe invisible bottlenecks, and interpret the data as projections onto
+exponential kernels. Bhaskar and Song (2014) supply the finite-sample Laplace
+coordinates, scale equivalence, restricted-family identifiability and folded
+parity. The global fibre criterion, constant-rank argument, Gaussian information
+formula and projection construction are standard.
 
-- projective identification for normalised spectra;
-- the history-dependent calendar coordinate;
-- an exact theorem excluding sharp calendar-window identification from any finite expected one-population SFS over the stated broad class;
-- an explicit same-SFS pair with opposite calendar conclusions;
-- a target-information calculus that orders marginal, joint and folded observations under covariance;
-- a concrete empirical protocol separating structural, coordinate and finite-data failures.
+This candidate is therefore offered as a **target-specific formalisation and
+finite-sample synthesis**, not as the discovery of demographic
+non-identifiability or of the calendar/genetic-time mechanism. Its distinct
+objects are:
 
-No claim is made that each ingredient is new. Priority for the exact assembled theorem remains provisional pending specialist review and a systematic search under inverse-problem, coalescent-time-change and semiparametric terminology.
+- a formal sharp-calendar-window mean and ratio, with the inverse time map
+  carried through the derivative;
+- a bounded theorem showing that these targets do not factor through any finite
+  expected one-population SFS over the declared class;
+- an elementary positive \(n=3\) rational-exponential witness with opposite
+  target values; and
+- a target-information and empirical-design language joining exact fibres,
+  coordinate validity and genomic-block covariance.
+
+The bounded search found the first three ingredients separately in earlier work
+but did not find the same sharp-window statement or the same \(n=3\) witness.
+That negative result does not establish historical priority. The allowed claim is
+“not found in the bounded formula- and citation-level search documented in the
+package”; “first”, “novel” and “priority established” are forbidden.
 
 The strongest defensible conclusion is:
 
@@ -869,6 +901,10 @@ Baharian, S., & Gravel, S. (2018). On the decidability of population size histor
 Terhorst, J., & Song, Y. S. (2015). Fundamental limits on the accuracy of demographic inference based on the sample frequency spectrum. *Proceedings of the National Academy of Sciences, 112*(25), 7677–7682. https://doi.org/10.1073/pnas.1503717112
 
 Rosen, Z., Bhaskar, A., Roch, S., & Song, Y. S. (2018). Geometry of the sample frequency spectrum and the perils of demographic inference. *Genetics, 210*(2), 665–682. https://doi.org/10.1534/genetics.118.300733
+
+Kim, J., Mossel, E., Rácz, M. Z., & Ross, N. (2015). Can one hear the shape of a population history? *Theoretical Population Biology, 100*, 26–38. https://doi.org/10.1016/j.tpb.2014.12.002
+
+Johndrow, J. E., & Palacios, J. A. (2019). Exact limits of inference in coalescent models. *Theoretical Population Biology, 125*, 75–93. https://doi.org/10.1016/j.tpb.2018.11.004
 
 ### Joint, blockwise and linkage information
 

@@ -1,0 +1,70 @@
+target_id: sfs-sharp-calendar-target
+search_date: 2026-08-20
+intended_contribution_unit: theorem, construction, synthesis
+claim:
+  exact_statement: |
+    For every finite haploid sample size n and every exact finite linear
+    expected one-population SFS summary satisfying the stated neutral Kingman,
+    infinite-sites, fixed-scale and common-known-tail assumptions, a sharp mean
+    over a fixed dimensionless calendar-time window, and a ratio over two
+    distinct such windows, is not point-identified on a positive history class
+    containing an L-infinity neighbourhood of a constant history.
+  exclusions:
+    - No claim about full linked genomic laws or history-dependent covariance.
+    - No claim about identifiability inside a declared finite-dimensional family.
+    - No claim that the time-rescaling mechanism or demographic ambiguity is new.
+    - No claim of first proof or global bibliographic priority.
+source:
+  originating_reference: "Current candidate, Theorem 4 and Section 7"
+  url: ""
+normalisation:
+  indices: "lineage rates a_m = binomial(m,2), m=2,...,n"
+  scaling: "fixed mutation and absolute scale; normalised SFS treated separately"
+  basis_order: "c_2,...,c_n then unfolded SFS bins 1,...,n-1"
+  symmetries:
+    - folding reverses derived-count bins
+sequences:
+  - name: n3_lineage_rates
+    exact_values: ["1", "3"]
+    natural_scalings: []
+  - name: n3_null_coefficients
+    exact_values: ["4", "-15", "12"]
+    natural_scalings: ["g(tau)=4 exp(-tau)-15 exp(-2 tau)+12 exp(-3 tau)"]
+generating_functions:
+  - name: n3_laplace_transform
+    expression: "(s-1)(s-3)/((s+1)(s+2)(s+3))"
+    variables: [s]
+matrices:
+  - name: n3_observation_points
+    entries:
+      - ["Lh(1)", "Lh(3)"]
+aliases:
+  analysis:
+    - finite-rank inverse problem
+    - adjoint range
+    - discontinuous target weight
+    - moment problem
+  probability:
+    - time-changed Kingman coalescent
+    - first-coalescence moments
+    - observational equivalence
+  combinatorics:
+    - lineage-rate sequence binomial(m,2)
+  mathematical_physics:
+    - finite Laplace samples
+    - exponential moment annihilator
+  statistics_optimisation_ml:
+    - target identification
+    - partial identification
+    - semiparametric tangent information
+known_invariants:
+  n3_common_moments: ["1", "1/3"]
+  exact_positivity_bounds: ["h_minus >= 1/5", "h_plus >= 29/45"]
+  target_ratios: ["0.4411819836...", "1.7935760644..."]
+search_constraints:
+  primary_sources_only_for_technical_claims: true
+  databases_or_corpora:
+    - primary full texts and publisher records
+    - OpenAlex works and citation graph
+    - Crossref and PubMed metadata
+    - broad web full-text formula searches

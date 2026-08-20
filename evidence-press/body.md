@@ -37,10 +37,13 @@ perturbations, including windows beginning at time zero.
 
 ## What is classical, and what is offered here
 
-Classical work establishes unrestricted demographic ambiguity, the finite
-coalescence-moment representation, restricted-family identifiability and the
-even-coordinate loss caused by folding. This candidate combines those
-ingredients with:
+Earlier work goes further than the former release wording acknowledged. Myers,
+Fefferman and Patterson (2008) explicitly separate calendar and genetic time,
+construct positive same-spectrum histories and interpret the observable as
+exponential projections. Bhaskar and Song (2014) give the finite Laplace
+coordinates, their bridge to the expected SFS, scale equivalence and folded
+parity. This candidate therefore makes no first-discovery claim. It combines
+those ingredients into a narrower target-specific package with:
 
 - an exact target/fibre formulation;
 - the history-dependent calendar-time derivative;
@@ -49,8 +52,10 @@ ingredients with:
 - an estimand-level folded theorem for essentially bounded weights; and
 - a calibrated separation between exact fibres and first-order information.
 
-Priority for this assembled formulation remains provisional after a targeted,
-non-systematic search.
+The sharp-window formulation is classified as a bridge-level synthesis after a
+formula-first, target-specific audit, not as established global novelty. The
+search was non-systematic; its fingerprints, queries and dispositions are
+shipped in `PRIORITY_TARGET.yaml` and `PRIORITY_SEARCH.md`.
 
 ## Evidence and audit trail
 
@@ -75,12 +80,14 @@ history-dependent covariances or higher moments. It contains no reconstructible
 joint-SFS numerical example, no human-data reanalysis, no empirical block
 covariance and no verdict on the 813–930 ka bottleneck. It has not been formally
 verified, independently reimplemented, rerun by an unaffiliated group or
-subjected to a systematic priority review.
+subjected to a systematic bibliographic priority review. It has undergone a
+bounded formula-first audit whose direct collisions are disclosed above.
 
 ## Relationship to earlier work
 
-Version 0.3.2 is an additive proposed successor to the historical v0.2.1
-release. It also supersedes the unpublished v0.3.1 review bytes by completing
+Version 0.3.3 is an additive proposed successor to the historical v0.2.1
+release and frozen unpublished v0.3.2 candidate. It supersedes the unpublished
+v0.3.1 review bytes by completing
 the calendar-composition proof, bounding the folded-theorem weight, correcting
 the population-genetic source bridge, removing unsupported predecessor claims
 and hardening replay. Historical tags, DOI records and correction evidence are
@@ -113,7 +120,7 @@ PYTHONPATH=src .venv/bin/python3 -O tools/check_receipt.py
 
 The highest-value next steps are a verified population-genetics review, a
 functional-analysis/statistics review, an unaffiliated clean-archive rerun and
-a broader priority search. Empirically, the useful test is a prospectively
+a systematic citation-graph review. Empirically, the useful test is a prospectively
 frozen matched-data comparison with genomic-block covariance and declared
 linked or external augmentation. A joint-SFS numerical illustration should be
 added only with complete model, covariance and search lineage.

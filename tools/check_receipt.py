@@ -25,7 +25,7 @@ def main() -> None:
     args = parser.parse_args()
     receipt = json.loads(args.receipt.read_text(encoding="utf-8"))
     require(receipt.get("package") == "sfs-identifiability-audit", "wrong package")
-    require(receipt.get("version") == "0.3.2-candidate", "wrong package version")
+    require(receipt.get("version") == "0.3.3-candidate", "wrong package version")
     status = receipt.get("status", {})
     require(status.get("assurance_level") == "unrefereed, producer-replayed candidate", "unsafe assurance level")
     require(status.get("creator") == "Anonymous", "creator mismatch")

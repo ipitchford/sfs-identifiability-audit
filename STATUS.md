@@ -1,6 +1,6 @@
 # Publication status
 
-Version `0.3.2-candidate` is prepared as the final local candidate. It has **not**
+Version `0.3.3-candidate` is prepared as the publication candidate. It has **not**
 been tagged, pushed, deposited, merged into Evidence Press or published.
 
 - Scholarly creator: `Anonymous`.
@@ -17,7 +17,10 @@ been tagged, pushed, deposited, merged into Evidence Press or published.
   are archived adversarial reviews with no verified reviewer identity or
   domain-specialist credential.
 - Editorial peer review: not established.
-- Priority: provisional after a targeted, non-systematic literature search.
+- Priority: bounded after a formula-first, target-specific, non-systematic audit.
+  Earlier work already establishes broad demographic ambiguity, calendar-time
+  reparameterisation, exponential projection structure and finite Laplace
+  coordinates. No claim of first discovery or global novelty is made.
 - Human-demography verdict: not provided; block-level data and covariance are absent.
 
 The public v0.2.0 and v0.2.1 tags and DOI records remain historical and must not

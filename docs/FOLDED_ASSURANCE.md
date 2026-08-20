@@ -2,14 +2,18 @@
 
 ## Corpus boundary
 
-Inspected on 17 August 2026:
+Initially inspected on 17 August 2026 and extended on 20 August 2026:
 
 1. Evidence Press release and version 0.2.1 manuscript/repository.
 2. The exact coalescence-to-unfolded-SFS matrix in `independent_forward.py`.
 3. The direct generator-based forward operator in `operators.py`.
 4. Bhaskar and Song (2014), especially the folded-SFS proof and coefficient-parity lemma.
 
-A broad public-web search was used to look for an existing if-and-only-if folded *functional* characterisation. No such statement was located, but this was not a systematic bibliographic priority review. Consensus and Scite searches could not be completed because their connected monthly quotas were exhausted.
+A formula-first, target-specific search was used to look for an existing
+if-and-only-if folded *functional* characterisation. No exact statement was
+located, but Bhaskar and Song's finite Laplace coordinates and folded parity are
+direct prior art for its essential ingredients. This was not a systematic
+bibliographic review; see `PRIORITY_SEARCH.md` for queries and dispositions.
 
 ## Inspected and derived claims
 
@@ -54,7 +58,7 @@ It does not cover population structure, selection, recurrent mutation, uncertain
 - no population-genetics specialist proof review;
 - no unaffiliated rerun or independent reimplementation;
 - no formal proof;
-- no systematic priority review;
+- no systematic bibliographic priority review (a bounded formula-first audit is supplied);
 - no empirical folded-data audit;
 - no covariance-aware or mispolarisation-aware real-data implementation;
 - no numerical conditioning study of the folded even block beyond exact nonsingularity.

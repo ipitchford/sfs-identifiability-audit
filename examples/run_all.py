@@ -21,6 +21,7 @@ os.environ.setdefault(
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
 import mpmath
 import numpy as np
 import pandas as pd
@@ -62,6 +63,89 @@ def save_figure(path: Path) -> None:
     plt.tight_layout()
     plt.savefig(path, dpi=220, bbox_inches="tight")
     plt.close()
+
+
+def publication_figures(calendar: dict[str, object]) -> dict[str, str]:
+    """Regenerate the three reader-facing figures used by the manuscript."""
+    tau = np.linspace(0.0, 2.0, 1601)
+    g = 4.0 * np.exp(-tau) - 15.0 * np.exp(-2.0 * tau) + 12.0 * np.exp(-3.0 * tau)
+    h_plus = 1.0 + 0.8 * g
+    h_minus = 1.0 - 0.8 * g
+
+    with plt.rc_context(
+        {
+            "font.size": 11,
+            "axes.titlesize": 13,
+            "axes.labelsize": 11,
+            "legend.fontsize": 10,
+            "xtick.labelsize": 9.5,
+            "ytick.labelsize": 9.5,
+        }
+    ):
+        fig, ax = plt.subplots(figsize=(7.4, 4.45))
+        ax.plot(tau, h_plus, color=PURPLE, linewidth=2.4, label=r"$h_+(\tau)=1+\frac{4}{5}g(\tau)$")
+        ax.plot(tau, h_minus, color=TEAL, linewidth=2.4, label=r"$h_-(\tau)=1-\frac{4}{5}g(\tau)$")
+        ax.axhline(1.0, color=GREY, linewidth=1.0, linestyle="--", label="constant reference")
+        ax.set(xlim=(0.0, 2.0), ylim=(0.1, 1.9), xlabel=r"Transformed coalescent time $\tau$", ylabel="Relative effective size")
+        ax.set_title("Distinct positive histories; identical exact finite expected SFS")
+        ax.legend(frameon=False, loc="upper right")
+        ax.spines[["top", "right"]].set_visible(False)
+        fig.tight_layout()
+        fig.savefig(FIGURES / "exact_same_sfs_histories.png", dpi=240, bbox_inches="tight")
+        plt.close(fig)
+
+        ratios = {
+            str(item["history"]): float(item["calendar_ratio"])
+            for item in calendar["histories"]
+        }
+        fig, ax = plt.subplots(figsize=(7.4, 3.9))
+        ax.axvspan(0.0, 1.0, color=PURPLE, alpha=0.055)
+        ax.axvspan(1.0, 2.05, color=TEAL, alpha=0.055)
+        ax.axvline(1.0, color=INK, linewidth=1.3)
+        ax.hlines([1, 0], 1.0, [ratios["h_plus"], ratios["h_minus"]], colors=[PURPLE, TEAL], linewidth=3.0)
+        ax.scatter([ratios["h_plus"], ratios["h_minus"]], [1, 0], s=115, color=[PURPLE, TEAL], zorder=3)
+        ax.text(ratios["h_plus"] - 0.035, 1, f'{ratios["h_plus"]:.3f}', ha="right", va="center", weight="bold")
+        ax.text(ratios["h_minus"] + 0.035, 0, f'{ratios["h_minus"]:.3f}', ha="left", va="center", weight="bold")
+        ax.text(0.50, 1.40, "calendar-window\ndepression", ha="center", va="center", color=PURPLE, weight="bold")
+        ax.text(1.52, 1.40, "calendar-window\nexpansion", ha="center", va="center", color=TEAL, weight="bold")
+        ax.text(1.0, -0.48, "no change", ha="center", va="top", color=INK)
+        ax.set_yticks([1, 0], [r"$h_+$", r"$h_-$"])
+        ax.set_xlim(0.0, 2.05)
+        ax.set_ylim(-0.65, 1.65)
+        ax.set_xlabel("Claim-window mean / reference-window mean")
+        ax.set_title("The same exact expected SFS permits opposite target values")
+        ax.spines[["left", "right", "top"]].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+        fig.tight_layout()
+        fig.savefig(FIGURES / "calendar_conclusion_collision.png", dpi=240, bbox_inches="tight")
+        plt.close(fig)
+
+        fig, ax = plt.subplots(figsize=(7.0, 5.7))
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1)
+        ax.axis("off")
+        gates = [
+            (0.72, PURPLE, "1  Compression", "Does the target vary along an observed-summary fibre?"),
+            (0.40, TEAL, "2  Coordinate", "Is the target evaluated in its claimed physical time?"),
+            (0.08, OCHRE, "3  Covariance", "Is the surviving contrast large enough at genomic-block scale?"),
+        ]
+        for y, colour, heading, question in gates:
+            box = FancyBboxPatch((0.08, y), 0.84, 0.19, boxstyle="round,pad=0.018,rounding_size=0.018", facecolor=colour, alpha=0.12, edgecolor=colour, linewidth=1.6)
+            ax.add_patch(box)
+            ax.text(0.13, y + 0.132, heading, color=colour, fontsize=13, weight="bold", va="center")
+            ax.text(0.13, y + 0.065, question, color=INK, fontsize=11.2, va="center")
+        ax.annotate("", xy=(0.5, 0.61), xytext=(0.5, 0.70), arrowprops={"arrowstyle": "-|>", "color": INK, "lw": 1.4})
+        ax.annotate("", xy=(0.5, 0.29), xytext=(0.5, 0.38), arrowprops={"arrowstyle": "-|>", "color": INK, "lw": 1.4})
+        ax.text(0.5, 0.985, "A demographic narrative is licensed only after all three gates pass", ha="center", va="top", fontsize=12, weight="bold", color=INK)
+        fig.tight_layout()
+        fig.savefig(FIGURES / "three_identification_gates.png", dpi=240, bbox_inches="tight")
+        plt.close(fig)
+
+    return {
+        "exact_histories": "figures/exact_same_sfs_histories.png",
+        "calendar_collision": "figures/calendar_conclusion_collision.png",
+        "identification_gates": "figures/three_identification_gates.png",
+    }
 
 
 def exact_null_demo() -> dict[str, object]:
@@ -676,7 +760,7 @@ def main() -> None:
     lock_bytes = (ROOT / "requirements.lock").read_bytes()
     receipt = {
         "package": "sfs-identifiability-audit",
-        "version": "0.3.2-candidate",
+        "version": "0.3.3-candidate",
         "date": "2026-08-20",
         "scope": {
             "population_model": "single panmictic population",
@@ -693,7 +777,7 @@ def main() -> None:
             "absent": [
                 "independent reproduction by an unaffiliated group",
                 "specialist proof review",
-                "systematic priority review",
+                "systematic bibliographic priority review",
                 "formal verification",
                 "empirical data audit",
             ],
@@ -723,6 +807,9 @@ def main() -> None:
     receipt["checks"]["same_producer_semantic_bridge"] = same_producer_bridge_check()
     receipt["checks"]["analytic_null_pair"] = exact_null_demo()
     receipt["checks"]["calendar_collision"] = calendar_collision_check()
+    receipt["checks"]["publication_figures"] = publication_figures(
+        receipt["checks"]["calendar_collision"]
+    )
     receipt["checks"]["folded_sfs"] = folded_sfs_check()
     receipt["checks"]["mutation_and_negative_controls"] = mutation_controls_check()
 

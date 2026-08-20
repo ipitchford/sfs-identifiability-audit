@@ -1,5 +1,21 @@
 # Release notes
 
+## 0.3.3-candidate — publication and priority repair
+
+- Rebuilds the PDF from a recorded Pandoc/LaTeX command and repairs the split
+  claim ladder, dense scope table and undersized figures.
+- Regenerates all three publication figures from executable source with larger
+  typography and a portrait-native three-gate design.
+- Adds a formula-first target definition and priority audit. The audit records
+  direct prior-art collisions for broad demographic ambiguity, calendar/genetic
+  time, exponential projections and finite Laplace coordinates; the release
+  makes no first-discovery claim.
+- Retains the defensible target-specific contribution: a sharp calendar-window
+  theorem with its function-class boundary, an explicit positive n=3 collision,
+  folded-functional integration and a fail-closed executable package.
+- Keeps the v0.2.x public records and the frozen v0.3.2 internal candidate
+  immutable; this is an additive successor.
+
 ## 0.3.2-candidate — final post-review repair
 
 - Completes the `L-infinity` calendar-composition proof and extends the sharp

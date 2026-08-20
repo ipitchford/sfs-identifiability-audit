@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
   "package": "sfs-identifiability-audit",
-  "version": "0.3.2-candidate",
+  "version": "0.3.3-candidate",
   "status": "unrefereed-candidate",
   "creator": "Anonymous",
   "publisherMaintainer": "Ian Pitchford",
@@ -11,7 +11,7 @@
       "statement": "Under the stated single-population neutral Kingman, infinite-sites, fixed-scale and common-tail assumptions, no finite exact expected SFS identifies a sharp calendar-window mean or ratio over an admissible class containing an L-infinity neighbourhood of a positive constant history.",
       "evidence": ["manuscript/what_finite_expected_spectrum_can_identify.md#6-bounded-theorem-a-finite-expected-sfs-cannot-identify-a-sharp-calendar-window"],
       "assurance": "candidate-written-proof-plus-producer-controls",
-      "limits": ["expected summary only", "not a linked-sequence-law theorem", "not formally verified", "not specialist-reviewed", "priority provisional"]
+      "limits": ["expected summary only", "not a linked-sequence-law theorem", "not formally verified", "not specialist-reviewed", "target-specific synthesis, not a first-discovery claim"]
     },
     {
       "id": "exact-calendar-collision",
@@ -25,7 +25,7 @@
       "statement": "The unnormalised exact folded expected SFS is equivalent to the even coalescence moments; for essentially bounded weights, its point-identified linear functionals are exactly the corresponding even-kernel span.",
       "evidence": ["src/sfs_identifiability/folded.py", "tests/test_folded.py", "results/folded_verification_receipt.json"],
       "assurance": "candidate-written-proof-plus-exact-tests",
-      "limits": ["weight in L-infinity on the finite horizon", "same population-genetic assumptions", "normalised data retain only projective scale", "priority provisional"]
+      "limits": ["weight in L-infinity on the finite horizon", "same population-genetic assumptions", "normalised data retain only projective scale", "bounded formula-first priority audit, not systematic"]
     },
     {
       "id": "first-order-target-information",
