@@ -7,7 +7,7 @@
     "same_exact_folded_sfs": true,
     "same_exact_unfolded_sfs": true
   },
-  "claim_window_scaled_ordinary_time": [
+  "claim_window_dimensionless_calendar_time": [
     "0.3",
     "0.6"
   ],
@@ -64,7 +64,7 @@
     1,
     3
   ],
-  "reference_window_scaled_ordinary_time": [
+  "reference_window_dimensionless_calendar_time": [
     "0",
     "0.1"
   ],

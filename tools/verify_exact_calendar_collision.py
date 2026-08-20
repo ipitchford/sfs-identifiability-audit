@@ -162,8 +162,8 @@ def main() -> None:
         "common_first_coalescence_moments": {"c_2": "1", "c_3": "1/3"},
         "epsilon": "4/5",
         "exact_extrema_and_positivity": exact_extrema,
-        "claim_window_scaled_ordinary_time": ["0.3", "0.6"],
-        "reference_window_scaled_ordinary_time": ["0", "0.1"],
+        "claim_window_dimensionless_calendar_time": ["0.3", "0.6"],
+        "reference_window_dimensionless_calendar_time": ["0", "0.1"],
         "histories": histories,
         "checks": checks,
         "bounded_conclusion": (

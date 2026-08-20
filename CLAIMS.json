@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
   "package": "sfs-identifiability-audit",
-  "version": "0.3.1-review-candidate",
+  "version": "0.3.2-candidate",
   "status": "unrefereed-candidate",
   "creator": "Anonymous",
   "publisherMaintainer": "Ian Pitchford",
@@ -22,10 +22,10 @@
     },
     {
       "id": "folded-functional-characterisation",
-      "statement": "The unnormalised exact folded expected SFS is equivalent to the even coalescence moments; its point-identified bounded linear weights are exactly the corresponding even-kernel span.",
+      "statement": "The unnormalised exact folded expected SFS is equivalent to the even coalescence moments; for essentially bounded weights, its point-identified linear functionals are exactly the corresponding even-kernel span.",
       "evidence": ["src/sfs_identifiability/folded.py", "tests/test_folded.py", "results/folded_verification_receipt.json"],
       "assurance": "candidate-written-proof-plus-exact-tests",
-      "limits": ["same population-genetic assumptions", "normalised data retain only projective scale", "priority provisional"]
+      "limits": ["weight in L-infinity on the finite horizon", "same population-genetic assumptions", "normalised data retain only projective scale", "priority provisional"]
     },
     {
       "id": "first-order-target-information",

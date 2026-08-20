@@ -4,10 +4,13 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 import platform
 import subprocess
 import sys
+import tempfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 os.environ.setdefault(
@@ -139,13 +142,13 @@ def same_producer_bridge_check() -> dict[str, object]:
     for n, label, edges, history in [
         (
             12,
-            "bottleneck_n12",
+            "nonconstant_n12",
             np.linspace(0.0, 1.5, 61),
             None,
         ),
         (
             30,
-            "severe_bottleneck_n30",
+            "nonconstant_n30",
             np.linspace(0.0, 2.0, 161),
             None,
         ),
@@ -552,34 +555,68 @@ def grid_ladder_demo() -> dict[str, object]:
     return {"records": records}
 
 
-def mutation_controls_check() -> dict[str, object]:
-    """Run the mutation and negative control suite and record the outcome."""
-    completed = subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "pytest",
-            str(ROOT / "tests" / "test_mutation_controls.py"),
-            str(ROOT / "tests" / "test_calendar_mutation_controls.py"),
-            "-q",
-            "--no-header",
-        ],
-        capture_output=True,
-        text=True,
-        env={**os.environ, "PYTHONPATH": str(SRC)},
-        check=False,
+def run_pytest_suite(paths: list[Path], *, inherited_env: dict[str, str] | None = None) -> int:
+    """Run pytest with deterministic presentation and return its JUnit test count.
+
+    The count comes from structured JUnit XML, never from pytest's coloured
+    human-readable summary. Third-party plugin autoload is disabled so host
+    startup configuration cannot change the release gate.
+    """
+    environment = dict(os.environ if inherited_env is None else inherited_env)
+    environment.pop("FORCE_COLOR", None)
+    environment.update(
+        {
+            "NO_COLOR": "1",
+            "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+            "PYTHONPATH": str(SRC),
+        }
     )
-    summary = completed.stdout.strip().splitlines()[-1] if completed.stdout else ""
-    if completed.returncode != 0 or "passed" not in summary:
-        raise RuntimeError(
-            f"mutation-control suite did not pass: {summary or completed.stderr[-500:]}"
+    with tempfile.TemporaryDirectory(prefix="sfs-pytest-") as temporary:
+        report = Path(temporary) / "junit.xml"
+        completed = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "pytest",
+                *(str(path) for path in paths),
+                "-q",
+                "--no-header",
+                "--color=no",
+                f"--junitxml={report}",
+            ],
+            capture_output=True,
+            text=True,
+            env=environment,
+            check=False,
         )
-    # Keep only the deterministic pass count; wall-clock timing must not enter
-    # the tracked receipt.
-    passed_count = summary.split(" passed")[0].strip()
+        if completed.returncode != 0:
+            diagnostic = (completed.stdout + "\n" + completed.stderr)[-1000:]
+            raise RuntimeError(f"pytest suite did not pass:\n{diagnostic}")
+        root = ET.parse(report).getroot()
+        suites = [root] if root.tag == "testsuite" else list(root.findall("testsuite"))
+        count = sum(int(suite.attrib.get("tests", "0")) for suite in suites)
+        failures = sum(int(suite.attrib.get("failures", "0")) for suite in suites)
+        errors = sum(int(suite.attrib.get("errors", "0")) for suite in suites)
+        skipped = sum(int(suite.attrib.get("skipped", "0")) for suite in suites)
+        if count <= 0 or failures or errors or skipped:
+            raise RuntimeError(
+                "unexpected JUnit result: "
+                f"tests={count}, failures={failures}, errors={errors}, skipped={skipped}"
+            )
+        return count
+
+
+def mutation_controls_check() -> dict[str, object]:
+    """Run the mutation and negative-control suite and record the outcome."""
+    paths = [
+        ROOT / "tests" / "test_mutation_controls.py",
+        ROOT / "tests" / "test_calendar_mutation_controls.py",
+    ]
+    passed_count = run_pytest_suite(paths)
     return {
         "command": "python -m pytest tests/test_mutation_controls.py tests/test_calendar_mutation_controls.py",
-        "controls_passed": int(passed_count),
+        "test_cases_passed": passed_count,
+        "hostile_controls_passed": passed_count - 1,
         "controls": [
             "transposed generator detected",
             "altered coalescence rate detected",
@@ -636,9 +673,10 @@ def folded_sfs_check() -> dict[str, object]:
 
 
 def main() -> None:
+    lock_bytes = (ROOT / "requirements.lock").read_bytes()
     receipt = {
         "package": "sfs-identifiability-audit",
-        "version": "0.3.1-review-candidate",
+        "version": "0.3.2-candidate",
         "date": "2026-08-20",
         "scope": {
             "population_model": "single panmictic population",
@@ -661,6 +699,7 @@ def main() -> None:
             ],
         },
         "software": {
+            "interpreter": sys.executable,
             "python": platform.python_version(),
             "numpy": np.__version__,
             "scipy": scipy.__version__,
@@ -668,16 +707,21 @@ def main() -> None:
             "matplotlib": matplotlib.__version__,
             "mpmath": mpmath.__version__,
             "platform": platform.platform(),
+            "requirements_lock_sha256": hashlib.sha256(lock_bytes).hexdigest(),
+            "pytest_environment": {
+                "color": "disabled",
+                "third_party_plugin_autoload": "disabled",
+            },
+        },
+        "command_outcomes": {
+            "launcher": "completed-to-receipt-write",
+            "mutation_control_subprocess": "passed",
         },
         "checks": {},
     }
     receipt["checks"]["constant_history_sfs"] = constant_history_sanity_check()
     receipt["checks"]["same_producer_semantic_bridge"] = same_producer_bridge_check()
     receipt["checks"]["analytic_null_pair"] = exact_null_demo()
-    receipt["checks"]["near_equivalent_bottleneck"] = near_equivalent_bottleneck_demo()
-    receipt["checks"]["resolution_kernels"] = resolution_demo()
-    receipt["checks"]["complexity_sensitivity"] = complexity_sensitivity_demo()
-    receipt["checks"]["grid_ladder"] = grid_ladder_demo()
     receipt["checks"]["calendar_collision"] = calendar_collision_check()
     receipt["checks"]["folded_sfs"] = folded_sfs_check()
     receipt["checks"]["mutation_and_negative_controls"] = mutation_controls_check()

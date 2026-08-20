@@ -1,5 +1,5 @@
 {
-  "title": "What a Finite Expected Spectrum Can Identify (unrefereed review candidate)",
+  "title": "What a Finite Expected Spectrum Can Identify (unrefereed candidate)",
   "description": "A bounded theorem and replayable package for exact expected-SFS identification, sharp calendar targets and folded-SFS estimands. The result does not identify complete linked genomic laws or adjudicate the ancient human bottleneck. No unaffiliated reproduction, formal verification, specialist review or editorial peer review has been established.",
   "upload_type": "publication",
   "publication_type": "preprint",
@@ -8,7 +8,7 @@
       "name": "Anonymous"
     }
   ],
-  "version": "0.3.1-review-candidate",
+  "version": "0.3.2-candidate",
   "publication_date": "2026-08-20",
   "access_right": "open",
   "license": "cc-zero",

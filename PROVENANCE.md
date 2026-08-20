@@ -26,3 +26,10 @@ scope, theorem and assurance defects. No verified human identity, disciplinary
 credential or editorial process accompanies it, so the candidate does not
 count it as specialist or editorial peer review. The review remains
 `NOASSERTION` for third-party rights; see `LICENSES.md`.
+
+`reviews/REVIEW_2026-08-20.md` was supplied after the v0.3.1 review candidate.
+It independently recalculated the exact collision, found no fatal defect in the
+central theorem, and imposed a release hold for bounded proof, lineage and
+replay repairs. No verified author identity, disciplinary credential or
+editorial process accompanies it. It is valuable third-party review evidence,
+but is not represented as verified specialist review or editorial peer review.

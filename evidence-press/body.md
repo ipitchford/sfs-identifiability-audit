@@ -1,120 +1,128 @@
 ## Plain-English summary
 
 A finite site-frequency spectrum records only finitely many averages of a
-population history. This candidate identifies exactly which *linear questions*
-about history can be answered from the exact expected spectrum, and which
-cannot. It covers unfolded spectra, folded spectra, and an explicit collision
-in which two positive histories have the same finite expected spectrum but
-opposite answers to a calendar-time target.
+population history. This candidate shows exactly why a sharp question about a
+fixed calendar-time window can remain unanswered even when the expected
+spectrum is known without sampling error. It covers unfolded and folded
+spectra and gives two positive histories with the same expected spectrum but
+opposite calendar-target conclusions.
 
-## The central claim
+## The central claim or finding
 
-Under the neutral, single-population, variable-size Kingman coalescent and the
-regularity conditions stated in the paper, the expected unfolded spectrum is a
-finite linear transform of Laplace-type summaries of the time-changed history.
-A bounded linear target is identified on the declared history class exactly
-when its kernel lies in the span of the observation kernels. With ancestral
-state unknown, folding keeps exactly the even part of that kernel span.
+Under the stated neutral one-population Kingman, infinite-sites, fixed-scale
+and common-known-tail model, no finite exact expected SFS identifies a sharp
+calendar-window mean or a ratio of two distinct window means over the declared
+broad positive history class. The explicit three-haplotype pair has ratios
+approximately 0.441 and 1.794 for the same dimensionless windows.
 
-This is a statement about the **exact finite expected summary**. It is not, by
-itself, a statement about the complete linked-genome data law.
+This is an expected-summary theorem. It is not a general equality-of-linked-
+genome-laws theorem and it does not decide whether an ancient human bottleneck
+occurred.
 
 ## How the result works
 
-The package separates three questions that are often conflated:
+The analysis separates three gates:
 
-1. Does the expected summary change in a direction?
-2. Does a stated observation model turn that change into statistical
-   information?
-3. Is a historical target constant over every history with the same expected
-   summary?
+1. The target must be constant on every state producing the same observation.
+2. A calendar target must use each history's inverse coalescent-time map.
+3. Any surviving contrast must remain distinguishable under the declared
+   covariance and decision rule.
 
-The first two are local questions. The third is an exact fibre question. A
-zero Jacobian direction proves loss of first-order information, but does not
-alone prove an exact collision; the paper includes the scalar map
-`theta -> theta^3` as a counterexample to that inference.
+At a constant history, a sharp calendar-window mean has a step-function
+derivative weight. A finite expected SFS observes only a finite span of
+continuous exponential kernels. Projecting the step function away from that
+span produces an observation-null perturbation that changes the target. A
+variable-composition lemma makes this argument valid for essentially bounded
+perturbations, including windows beginning at time zero.
 
-## What is established
+## What is classical, and what is offered here
 
-- A finite-dimensional identification theorem for linear historical targets
-  from the exact expected unfolded spectrum.
-- A folded-spectrum extension: a target is identified precisely when its even
-  kernel belongs to the folded observation span.
-- An explicit pair of positive, piecewise-defined histories with identical
-  finite expected spectra and opposite calendar-target signs.
-- A constant-history `L-infinity` directional derivative and symmetric
-  perturbation expansion supporting the local tangent calculation.
-- A finite coalescence-moment-to-expected-SFS bridge with its population-
-  genetic assumptions made explicit.
-- Complete-law corollaries only for the three observation models actually
-  specified in the paper: independent Poisson, conditional multinomial, and
-  fixed-common-covariance Gaussian experiments.
+Classical work establishes unrestricted demographic ambiguity, the finite
+coalescence-moment representation, restricted-family identifiability and the
+even-coordinate loss caused by folding. This candidate combines those
+ingredients with:
 
-## Evidence in the package
+- an exact target/fibre formulation;
+- the history-dependent calendar-time derivative;
+- a sharp-window non-identification theorem;
+- an explicit positive same-spectrum/opposite-target pair;
+- an estimand-level folded theorem for essentially bounded weights; and
+- a calibrated separation between exact fibres and first-order information.
 
-The frozen candidate contains the paper, source, exact rational receipts,
-figures, and executable checks. Producer-side replay currently passes 119
-tests, 12 hostile mutation or negative controls, exact folded-rank checks for
-sample sizes 2 through 30, and ordinary and optimised-Python semantic receipt
-checks. A second coalescence-to-SFS implementation agrees with the primary
-route to floating-point precision. Both routes were produced in the same
-workflow, so this is implementation diversity rather than independent
-reproduction.
+Priority for this assembled formulation remains provisional after a targeted,
+non-systematic search.
 
-## What is not established
+## Evidence and audit trail
 
-The candidate has not been peer reviewed, formally verified, rerun by an
-unaffiliated group, or assessed for bibliographic priority. Passing replay and
-mutation controls establishes bounded package integrity; it does not establish
-the truth, novelty, or importance of the theorem.
+The public package is intended to contain the accessible manuscript, PDF,
+source, exact receipts and fail-closed checkers. Producer replay covers the
+exact calendar collision, folded parity and rank through sample size 30, two
+same-producer implementations of the SFS bridge, and 11 hostile controls plus
+one clean comparison. The replay runner disables terminal colour and
+third-party pytest plugin autoload and obtains test counts from JUnit XML.
 
-The package does not establish whether a particular ancient human bottleneck
-occurred. Earlier empirical material remains in the lineage record as a
-model-conditional and actively disputed application, not as a headline result
-of this successor.
+The 20 August review found no fatal defect in the central theorem, independently
+recalculated the exact three-haplotype construction, and imposed a release hold
+for bounded proof, lineage and replay repairs. The review is preserved as
+third-party material, but its author identity and specialist credentials have
+not been verified; it is not labelled peer review or verified specialist
+review.
 
-## Relationship to the earlier release
+## What the result does not establish
 
-Version 0.3.1 is proposed as an additive successor to v0.2.1. It accepts and
-repairs all seven must-fix findings in the 19 August 2026 adversarial review.
-The historical record remains available, but its scholarly author attribution,
-personal-channel video, expected-summary wording, Jacobian claim, and empirical
-claim boundary are not carried forward.
+It does not establish equality of complete linked-sequence laws,
+history-dependent covariances or higher moments. It contains no reconstructible
+joint-SFS numerical example, no human-data reanalysis, no empirical block
+covariance and no verdict on the 813–930 ka bottleneck. It has not been formally
+verified, independently reimplemented, rerun by an unaffiliated group or
+subjected to a systematic priority review.
 
-## Who should use it
+## Relationship to earlier work
 
-| Reader | Appropriate use |
-| --- | --- |
-| Population geneticist | Inspect the operator bridge, history class, and folded/unfolded conclusions. |
-| Inverse-problems researcher | Review the fibre theorem, tangent distinction, and target-space characterisation. |
-| Empirical analyst | Use the three-gate checklist before interpreting a fitted demographic curve. |
-| Reviewer | Recompute the exact receipts and attack the remaining assumption and priority boundaries. |
+Version 0.3.2 is an additive proposed successor to the historical v0.2.1
+release. It also supersedes the unpublished v0.3.1 review bytes by completing
+the calendar-composition proof, bounding the folded-theorem weight, correcting
+the population-genetic source bridge, removing unsupported predecessor claims
+and hardening replay. Historical tags, DOI records and correction evidence are
+not rewritten.
 
-## Reproduce the candidate
+## Who should care, and why
 
-From a clean extraction with Python 3, create the pinned environment and run:
+| Audience | Potential use | Required caution |
+| --- | --- | --- |
+| Population geneticists | Audit which historical target an SFS analysis actually identifies. | The theorem uses a broad one-population expected-summary class, not every applied model. |
+| Statisticians and inverse-problems researchers | Apply fibre factorisation and target-specific information to compressed observations. | First-order null directions are not automatically exact nonlinear collisions. |
+| Empirical demographic analysts | Design matched covariance and augmentation studies before interpreting a fitted curve. | No human genomic data are reanalysed in this package. |
+| Reviewers | Recompute the exact pair and attack the remaining model and priority boundaries. | Producer replay is not independent reproduction. |
+
+## How to reproduce the recorded checks
+
+From a clean extraction with Python 3:
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python3 -m pip install -r requirements.lock
+.venv/bin/python3 -m pip install -e .
 PYTHONPATH=src .venv/bin/python3 examples/run_all.py
-PYTHONPATH=src .venv/bin/python3 tools/check_receipt.py
-PYTHONPATH=src .venv/bin/python3 -m pytest -q
+PYTHONPATH=src .venv/bin/python3 -m pytest -q --color=no
 PYTHONPATH=src .venv/bin/python3 -O examples/run_all.py
 PYTHONPATH=src .venv/bin/python3 -O tools/check_receipt.py
 ```
 
-## The next useful reviews
+## The most valuable next projects
 
-The highest-value next steps are an unaffiliated clean-room rerun, a specialist
-review of the population-genetic operator bridge and function-space
-assumptions, and a systematic priority search for the exact target-space
-characterisations. A proof-assistant formalisation would add a different kind
-of assurance after those scientific reviews.
+The highest-value next steps are a verified population-genetics review, a
+functional-analysis/statistics review, an unaffiliated clean-archive rerun and
+a broader priority search. Empirically, the useful test is a prospectively
+frozen matched-data comparison with genomic-block covariance and declared
+linked or external augmentation. A joint-SFS numerical illustration should be
+added only with complete model, covariance and search lineage.
 
-## Proposed release package
+## What is in the public package
 
-The review target is `0.3.1-review-candidate`, scholarly creator `Anonymous`,
-with no video or other personal-channel media. A new version DOI, immutable
-GitHub tag, PDF URL, archive URL, and final publication date must be bound only
-after final approval.
+The proposed package contains the final candidate manuscript and PDF, current
+claim ledger, exact calendar and folded receipts, source and tests, both review
+records and responses, component-level licensing, provenance, environment lock
+and complete SHA-256 inventory. It contains no personal-channel media. A new
+immutable GitHub tag, version DOI and production URLs must be bound only after
+final publication approval.

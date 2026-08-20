@@ -1,5 +1,21 @@
 # Corrections and supersession
 
+## Version 0.3.2 final candidate — 20 August 2026
+
+This candidate supersedes the unpublished v0.3.1 review bytes and accepts the
+20 August release hold. It leaves every historical public tag and DOI intact.
+
+1. Replaces the incomplete variable-composition step in Lemma 2 with a uniform
+   inverse-map, bi-Lipschitz and `L1` approximation proof, including `a=0`.
+2. Restricts Theorem 5 to essentially bounded weights.
+3. Removes current-release claims and artefacts whose joint or empirical
+   upstream lineage was not shipped.
+4. Hardens the pytest subprocess against ANSI colour and host plugin settings.
+5. Corrects the primary-source equation bridge and makes mutation and scale
+   conventions explicit.
+6. Narrows the human-event language to the sharp means and ratios actually
+   proved, with other event attributes labelled separate targets.
+
 ## Version 0.3.1 review candidate — 20 August 2026
 
 This candidate would supersede v0.2.1 scientifically if approved and published.

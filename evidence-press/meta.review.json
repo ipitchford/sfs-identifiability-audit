@@ -6,7 +6,7 @@
   "shortTitle": "What a finite expected spectrum can identify",
   "oneLine": "Exact target-space boundaries for unfolded and folded expected site-frequency spectra, with an explicit calendar-target collision and executable certificates.",
   "datePrepared": "2026-08-20",
-  "version": "0.3.1-review-candidate",
+  "version": "0.3.2-candidate",
   "authors": [
     "Anonymous"
   ],
@@ -20,8 +20,8 @@
   "media": [],
   "claimCeiling": "Exact identification and first-order information results for declared expected-SFS operators and observation models; not a complete-law theorem without a stated likelihood, not a verdict on a human bottleneck, not peer reviewed, and not a priority claim.",
   "assurance": {
-    "producerReplay": "passed-local-review-target",
-    "mutationControls": "passed-local-review-target",
+    "producerReplay": "passed-final-local-target",
+    "mutationControls": "11-hostile-controls-plus-one-clean-comparison-passed",
     "independentRerun": "not-assessed",
     "independentReimplementation": "not-assessed",
     "specialistReview": "not-assessed",

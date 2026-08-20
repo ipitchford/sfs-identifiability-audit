@@ -2,7 +2,7 @@
 
 ## Proved here
 
-**Folded finite-functional identification.** Under the same broad positive-history, fixed-scale, finite-horizon and known-tail assumptions as the unfolded theorem, a bounded linear historical functional is point-identified by the exact finite-`n` expected folded SFS if and only if its weight lies in the span of the even-lineage kernels
+**Folded finite-functional identification.** Under the same broad positive-history, fixed-scale, finite-horizon and known-tail assumptions as the unfolded theorem, a linear historical functional with an essentially bounded weight is point-identified by the exact finite-`n` expected folded SFS if and only if its weight lies in the span of the even-lineage kernels
 
 `exp[-C(2j,2) tau]`, `j=1,...,floor(n/2)`.
 

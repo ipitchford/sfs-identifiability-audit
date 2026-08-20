@@ -85,7 +85,7 @@ V_n^{\mathrm{fold}}
 \subset L^2[0,T].
 \]
 
-For a bounded weight \(w\), let
+For an essentially bounded weight \(w\in L^\infty[0,T]\), let
 
 \[
 F_w(h)=\int_0^T w(\tau)h(\tau)\,d\tau.
@@ -198,7 +198,7 @@ The same argument covers any known linear compression \(L\) of the unfolded expe
 y=LW_nc,
 \]
 
-then the point-identified bounded linear weights are exactly
+then the point-identified essentially bounded linear weights are exactly
 
 \[
 \left\{

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sfs-identifiability-audit"
-version = "0.3.1"
+version = "0.3.2"
 description = "Expected-SFS identification, calendar-target collisions, folded estimands and auditable demographic inference"
 requires-python = ">=3.11"
 dependencies = [

@@ -14,13 +14,15 @@ claim that their linked genomic sequence laws are equal.
 
 The folded extension characterises the information that conventional folding
 retains: exactly the even coalescence moments before normalisation. A bounded
-linear transformed-time functional is identified by the exact folded expected
-SFS if and only if its weight belongs to the corresponding even-kernel span.
+linear transformed-time functional with an essentially bounded weight is
+identified by the exact folded expected SFS if and only if its weight belongs
+to the corresponding even-kernel span.
 
 The work does not decide whether the proposed 813–930 ka human bottleneck
-occurred. That question needs common processed data, empirical genomic-block
-covariance, structured alternatives and linked or external validation.
+occurred. A necessary matched genomic comparison needs common processed data,
+empirical genomic-block covariance and structured alternatives; linked,
+ancient-DNA, fossil and other external evidence may also discriminate claims.
 
-**Status:** unrefereed review candidate; scholarly creator `Anonymous`;
+**Status:** unrefereed final candidate; scholarly creator `Anonymous`;
 producer replay only; no unaffiliated reproduction, formal verification,
 verified specialist review or editorial peer review.

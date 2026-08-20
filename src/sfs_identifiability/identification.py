@@ -9,7 +9,8 @@ The module separates three objects:
   directions after the observation map and any compression.
 
 The functions are small numerical counterparts of the theorems in
-``DEFINITIVE_THESIS.md``. They do not fit demographic models.
+``manuscript/what_finite_expected_spectrum_can_identify.md`` and the claims in
+``CLAIMS.json``. They do not fit demographic models.
 """
 
 from __future__ import annotations

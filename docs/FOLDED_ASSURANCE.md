@@ -40,7 +40,8 @@ It does not cover population structure, selection, recurrent mutation, uncertain
 
 ## Controls run
 
-- 83 deterministic tests passed.
+- The final integrated package passes 120 deterministic tests; folded-specific
+  parity, rank and null controls are included in that total.
 - Exact coefficient parity checked for every `2 <= n <= 20`.
 - Exact zero odd columns and nonzero even-block determinants checked for every `2 <= n <= 30`.
 - Fold-then-forward and forward-then-fold operators agreed exactly at floating representation for a grid example.

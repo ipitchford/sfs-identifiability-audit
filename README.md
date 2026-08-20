@@ -1,6 +1,6 @@
 # What a Finite Expected Spectrum Can Identify
 
-**Version 0.3.1 review candidate — 20 August 2026.** The scholarly creator is
+**Version 0.3.2 final candidate — 20 August 2026.** The scholarly creator is
 **Anonymous**. Ian Pitchford is recorded only as research director, repository
 maintainer and publisher in `PROVENANCE.md`.
 
@@ -12,10 +12,10 @@ calendar-window target lies outside that span over the declared broad positive
 history class. The package supplies an exact positive pair with the same
 expected SFS and calendar ratios on opposite sides of one.
 
-Version 0.3.1 also integrates the folded-SFS theorem: the exact unnormalised
+Version 0.3.2 also integrates the folded-SFS theorem: the exact unnormalised
 folded expected SFS is equivalent to the even coalescence moments, so its
-identified bounded linear functionals are exactly the corresponding even-kernel
-span. An exact five-haplotype direction changes the unfolded expected spectrum
+identified linear functionals with essentially bounded weights are exactly the
+corresponding even-kernel span. An exact five-haplotype direction changes the unfolded expected spectrum
 while leaving the folded expected spectrum unchanged.
 
 The result concerns an oracle expected summary. It does not assert equality of
@@ -27,7 +27,9 @@ and it does not adjudicate the proposed 813–930 ka human bottleneck.
 - `manuscript/what_finite_expected_spectrum_can_identify.pdf` — review PDF.
 - `manuscript/what_finite_expected_spectrum_can_identify.md` — accessible source.
 - `CLAIMS.json` — claim boundaries and evidence links.
-- `reviews/REVIEW_2026-08-19.md` and `RESPONSE_TO_REVIEW.md` — frozen review and disposition.
+- `CITATION_AUDIT.md` — primary-source bridge verification and provisional-priority search record.
+- `reviews/REVIEW_2026-08-20.md` and `RESPONSE_TO_REVIEW_2026-08-20.md` — final frozen review and disposition.
+- `reviews/REVIEW_2026-08-19.md` and `RESPONSE_TO_REVIEW.md` — earlier review and repair record.
 - `ASSURANCE.md`, `STATUS.md`, `PROVENANCE.md` and `CORRECTIONS.md` — status and lineage.
 
 ## Reproduce

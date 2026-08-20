@@ -7,7 +7,8 @@ subject: "Expected-SFS identification and calendar-time demographic targets"
 keywords: [site-frequency spectrum, identifiability, coalescent, folded SFS]
 ---
 
-**Review candidate, version 0.3.1**  
+**Final candidate, version 0.3.2**
+
 **Status:** unrefereed, producer-replayed candidate; no unaffiliated reproduction, formal verification, editorial peer review or claim of global bibliographic priority
 
 ## Abstract
@@ -15,7 +16,7 @@ keywords: [site-frequency spectrum, identifiability, coalescent, folded SFS]
 A site-frequency spectrum (SFS) can return a unique demographic curve without identifying the historical claim attached to that curve. Three logically separate gates determine whether the claim is licensed.
 
 1. **Compression:** the target must be constant on every demographic state that produces the same observed summary.
-2. **Coordinate:** the target must be evaluated in the physical time coordinate named by the historical claim. A fixed transformed-coalescent-time interval is not generally a fixed calendar interval.
+2. **Coordinate:** the target must be evaluated in the calendar-time coordinate named by the historical claim. A fixed transformed-coalescent-time interval is not generally a fixed calendar interval.
 3. **Covariance:** the surviving target-changing contrast must be large enough under genomic-block dependence and the declared decision rule.
 
 This note gives a general fibre theorem, a corrected local factorisation theorem and a first-order target-information theorem for Gaussian tangent experiments. It then proves an exact population-genetic result: over the stated broad positive class of histories, no finite **expected** SFS identifies a sharp calendar-time mean or a ratio of two distinct calendar-window means. The proof applies to an exact, unfolded, scale-anchored expected SFS. It does not assert equality of linked sequence laws, history-dependent count covariances or higher moments. Folding cannot identify a target already unidentified by the richer expected unfolded spectrum.
@@ -32,7 +33,7 @@ has Laplace transform zero at both SFS lineage rates. The positive histories
 h_\pm(\tau)=1\pm\frac45g(\tau)
 \]
 
-therefore have the same exact expected unfolded SFS, and hence the same folded SFS. Yet for the same scaled ordinary-time claim window \([0.3,0.6]\) and reference window \([0,0.1]\), their calendar-time ratios are respectively
+therefore have the same exact expected unfolded SFS, and hence the same folded SFS. Yet for the same dimensionless calendar-time claim window \([0.3,0.6]\) and reference window \([0,0.1]\), their ratios are respectively
 
 \[
 0.4411819836\ldots
@@ -42,9 +43,9 @@ therefore have the same exact expected unfolded SFS, and hence the same folded S
 
 The same exact expected spectrum thus permits opposite target values: a marked depression or a marked expansion in this dimensionless illustrative example.
 
-Joint spectra and linkage-aware summaries remain constructive repairs. Marginalisation and folding are compressions of a specified observation and therefore cannot increase its first-order target information. Joint bins can restore a contrast that marginals destroy, but finite-data adequacy must be reported through calibrated decision metrics rather than a changing rank-dependent threshold. In a retained predecessor simulation, equal-prior fixed-model error at 50 assumed effective blocks is 0.31% for the unfolded joint spectrum, 7.30% after global folding and 7.97% after axiswise folding. Version 0.3.1 recalculates these decision metrics from frozen predecessor separation values; it does not regenerate the underlying synthetic histories, means or covariance.
+Joint spectra and linkage-aware summaries remain possible constructive repairs. Marginalisation and folding are compressions of a specified observation and therefore cannot increase its first-order target information. Joint bins can restore a contrast that marginals destroy, but that possibility is target- and model-specific. This release contains no reconstructible joint-SFS numerical example and makes no numerical joint-information claim.
 
-The theorem does not decide whether the proposed 813–930 ka human bottleneck occurred inside a declared finite-dimensional model family. It establishes the correct claim ceiling: a finite expected one-locus SFS cannot, by itself, identify an unrestricted high-resolution calendar narrative. The live empirical dispute must be settled by a common observation model, empirical genomic-block covariance, structured alternatives and rank-restoring linked or joint data.
+The theorem does not decide whether the proposed 813–930 ka human bottleneck occurred inside a declared finite-dimensional model family. It directly proves non-identification of sharp calendar-window means and ratios over the declared broad class. Other event attributes are separate targets. A necessary matched genomic comparison would use common processed data, an explicit observation model, empirical genomic-block covariance and structured alternatives; linked sequences, ancient DNA, fossils and other external evidence may also discriminate mechanisms.
 
 ---
 
@@ -61,12 +62,21 @@ This statement is stronger than “SFS inference is difficult” and narrower th
 | Established | Distinct unrestricted population-size histories can share the same finite expected SFS. | Neutral single-population models; finite sample; broad history class. |
 | Established | Restricted piecewise families can become identifiable when sample size is large enough. | Perfect expected SFS; identification is relative to the selected family. |
 | Established | Conventional folding retains only the even-lineage coalescence coordinates before normalisation. | Kingman, one-population expected SFS. |
-| Proved here | A target is identified exactly when it is constant on the full statistical experiment’s fibres. | General experiment and declared state class. |
-| Proved here | A sharp calendar-window mean, and a ratio of two distinct calendar-window means, is not identified by any finite linear expected-SFS summary over the declared positive history class. | Fixed scale; common known tail; exact expected vector; an \(L^\infty\) neighbourhood of a positive constant history. |
-| Proved here | First-order target information cannot increase under folding, marginalisation or any known linear compression. | Gaussian tangent experiment with fixed covariance on its support; this is not an exact nonlinear identification theorem. |
+| Proved in this candidate | A target is identified exactly when it is constant on the full statistical experiment’s fibres. | General experiment and declared state class. |
+| Proved in this candidate | A sharp calendar-window mean, and a ratio of two distinct calendar-window means, is not identified by any finite linear expected-SFS summary over the declared positive history class. | Fixed scale; common known tail; exact expected vector; an \(L^\infty\) neighbourhood of a positive constant history. |
+| Proved in this candidate | First-order target information cannot increase under folding, marginalisation or any known linear compression. | Gaussian tangent experiment with fixed covariance on its support; this is not an exact nonlinear identification theorem. |
 | Verified exactly | Two positive histories have the same exact finite expected SFS but calendar ratios 0.441 and 1.794. | Explicit \(n=3\) analytic construction; dimensionless illustrative windows. |
-| Verified synthetically | Joint bins restore a bottleneck-versus-structure contrast that exact marginals erase; folding weakens the restored information. | Two fixed synthetic models; calibrated common-covariance comparison. |
-| Conditional only | Existing folded-Yoruba witness calculations span depression and expansion under two declared covariance models. | Fixed tail, selected reference window, assumed covariance; not sharp and not empirical block covariance. |
+
+### Claim-scope matrix
+
+| Scope | Status in this candidate | Boundary |
+|---|---|---|
+| Sharp calendar-window means and ratios from a finite exact expected one-population SFS | Formally proved in the written candidate | Neutral Kingman, infinite sites, fixed scale, common known tail and the declared positive history class. |
+| Equality of complete data laws | Immediate only for the explicitly stated independent-Poisson, conditional-multinomial and fixed-common-covariance Gaussian models | No claim for linked sequences, history-dependent covariance or higher moments. |
+| Folding and other known linear compressions | Exact operator consequence; folded estimand theorem is for essentially bounded weights | Compression cannot recover a target already lost by the richer expected vector. |
+| Joint or linked observations | First-order data-processing statement and proposed augmentation | No exact infinite-dimensional joint-fibre theorem and no numerical joint example in this release. |
+| Detailed human event attributes | Separate scientific questions, not consequences of the sharp-window theorem | Timing, nadir, duration, structure and population specificity each require their own target-observation analysis. |
+| Human bottleneck verdict | Not established | Literature synthesis and study design only; no human data are reanalysed here. |
 
 ---
 
@@ -269,7 +279,7 @@ A covariance matrix should therefore be attached to a target and an observation 
 
 ## 5. Gate two: calendar time is endogenous
 
-Let \(h(\tau)>0\) be transformed relative effective size. Scaled ordinary time is
+Let \(h(\tau)>0\) be transformed relative effective size. Dimensionless calendar time is
 
 \[
 u_h(\tau)=\int_0^\tau h(s)\,ds,
@@ -278,7 +288,7 @@ u_h(\tau)=\int_0^\tau h(s)\,ds,
 
 and calendar years are \(2N_{\rm ref}g\,u\). Let \(\tau_h\) denote the inverse of \(u_h\).
 
-For an ordinary-time window \([a,b]\), the mean relative effective size is
+For a dimensionless calendar-time window \([a,b]\), the mean relative effective size is
 
 \[
 M_{[a,b]}(h)
@@ -327,7 +337,7 @@ DM_{[a,b],h_0}[g]
 
 ### Lemma 2. Directional derivative at a constant history in \(L^\infty\)
 
-Fix \(h_0=c>0\), let \(g\in L^\infty[0,T]\), and assume \(0<a<b<cT\). For sufficiently small \(\varepsilon\), set \(h_\varepsilon=c+\varepsilon g\). Then the map \(\varepsilon\mapsto M_{[a,b]}(h_\varepsilon)\) is directionally differentiable at zero and
+Fix \(h_0=c>0\), let \(g\in L^\infty[0,T]\), and assume \(0\le a<b<cT\). For sufficiently small \(\varepsilon\), set \(h_\varepsilon=c+\varepsilon g\). Then the map \(\varepsilon\mapsto M_{[a,b]}(h_\varepsilon)\) is directionally differentiable at zero and
 
 \[
 M_{[a,b]}(c+\varepsilon g)
@@ -338,13 +348,58 @@ M_{[a,b]}(c+\varepsilon g)
 
 #### Proof
 
-Let \(H(x)=\int_0^x g(s)\,ds\). Because \(g\in L^\infty\), \(H\) is Lipschitz. Uniformly on compact subintervals of \((0,cT)\), the inverse cumulative map satisfies
+Write \(u_\varepsilon(x)=cx+\varepsilon H(x)\), where
+\(H(x)=\int_0^x g(s)\,ds\), and let
+\(\phi_\varepsilon=u_\varepsilon^{-1}\). If
+\(|\varepsilon|\lVert g\rVert_\infty<c/2\), then \(u_\varepsilon\) is strictly
+increasing and bi-Lipschitz, with slopes between \(c/2\) and \(3c/2\).
+Moreover,
 
 \[
-\tau_{h_\varepsilon}(u)=\frac{u}{c}-\frac{\varepsilon}{c}H(u/c)+o(\varepsilon).
+\sup_{0\le u\le b}
+\left|\phi_\varepsilon(u)-\frac{u}{c}\right|
+\le
+\frac{|\varepsilon|}{c}\lVert H\rVert_\infty,
 \]
 
-Substitute this into the ordinary-time representation. Translations are continuous in \(L^1\), so replacing \(g(\tau_{h_\varepsilon}(u))\) by \(g(u/c)\) changes the integral by \(o(1)\). The change of variables \(u=c\tau\) yields equation (11). Consequently,
+so \(\phi_\varepsilon\to\phi_0\), \(\phi_0(u)=u/c\), uniformly on
+\([0,b]\). This includes the endpoint \(u=0\).
+
+It remains to justify composition for a merely essentially bounded \(g\).
+Choose a continuous \(q\) on a compact interval containing all
+\(\phi_\varepsilon([a,b])\), with \(\lVert g-q\rVert_1<\delta\). Uniform
+convergence gives
+
+\[
+\int_a^b|q(\phi_\varepsilon(u))-q(u/c)|\,du\longrightarrow0.
+\]
+
+For the approximation error, the change of variables
+\(u=u_\varepsilon(x)\) and the slope bounds give
+
+\[
+\int_a^b |(g-q)(\phi_\varepsilon(u))|\,du
+\le (c+|\varepsilon|\lVert g\rVert_\infty)\lVert g-q\rVert_1,
+\]
+
+while \(\int_a^b|(g-q)(u/c)|\,du\le c\lVert g-q\rVert_1\).
+Letting first \(\varepsilon\to0\) and then \(\delta\to0\) proves
+
+\[
+g(\phi_\varepsilon(\cdot))\longrightarrow g(\cdot/c)
+\quad\text{in }L^1([a,b]).
+\]
+
+Now use the calendar-time representation directly:
+
+\[
+M_{[a,b]}(h_\varepsilon)
+=c+\frac{\varepsilon}{b-a}
+\int_a^b g(\phi_\varepsilon(u))\,du.
+\]
+
+The established \(L^1\) convergence and the change of variables \(u=c\tau\)
+give equation (11). Consequently,
 
 \[
 M_{[a,b]}(c+\varepsilon g)-M_{[a,b]}(c-\varepsilon g)
@@ -352,7 +407,7 @@ M_{[a,b]}(c+\varepsilon g)-M_{[a,b]}(c-\varepsilon g)
 \tag{12}
 \]
 
-The derivative weight is therefore the sharp window indicator in \(L^1\). The ratio of means over two distinct windows is directionally differentiable by the quotient rule; at the constant history its derivative weight is the nonzero difference of the two normalised window indicators. \(\square\)
+The derivative weight is therefore the sharp window indicator in \(L^2\). The ratio of means over two distinct windows is directionally differentiable by the quotient rule; at the constant history its derivative weight is the nonzero difference of the two normalised window indicators. \(\square\)
 
 ---
 
@@ -369,11 +424,11 @@ c_m(h)=\int_0^T h(\tau)e^{-\binom m2\tau}\,d\tau+c_m^{\mathrm{tail}}.
 \tag{13}
 \]
 
-The exact expected unfolded branch-length SFS is \(\gamma=W_n c\), where the classical coalescent-to-spectrum matrix \(W_n\) is invertible. Hence its history-dependent part is a finite-rank linear operator whose adjoint range is the span of the continuous kernels \(e^{-\binom m2\tau}\). A known linear preprocessing \(L\)—including folding, bin deletion or aggregation—replaces the operator by \(LW_n\) and cannot enlarge that span.
+The exact expected unfolded branch-length spectrum is \(\gamma=W_n c\), where the classical coalescent-to-spectrum matrix \(W_n\) is invertible. Under a declared infinite-sites convention with mutation intensity \(\kappa_\mu\) per unit branch length, the expected mutation-count SFS is \(E[X]=\kappa_\mu\gamma\). Conditional on a segregating mutation, the normalised SFS composition is \(p=\gamma/(\mathbf1^\top\gamma)\). Thus \(\kappa_\mu\) and the absolute time/size scale must be fixed or independently anchored for absolute quantities; normalisation removes the common mutation factor and also discards overall scale. The history-dependent part is a finite-rank linear operator whose adjoint range is the span of the continuous kernels \(e^{-\binom m2\tau}\). A known linear preprocessing \(L\)—including folding, bin deletion or aggregation—replaces the operator by \(LW_n\) and cannot enlarge that span.
 
 #### Justification
 
-The first-coalescence representation and invertible transform are the Polanski–Kimmel/Tavaré representation used explicitly by Bhaskar and Song (2014, equations 9–11 and Lemma 1). This package constructs \(W_n\) by exact rational arithmetic and tests its parity identity, invertibility and agreement with the generator route. The bridge concerns the expected one-locus summary. It does not identify the full linked sequence experiment or any history-dependent covariance or higher moment.
+Bhaskar and Song (2014, equation (4)) express \(c_m=E[T_{m,m}]\) as the Laplace transform of the time-rescaled population-size history. Their Lemma 1 and its proof—especially equations (7) and (8)—derive the invertible route from expected branch lengths through lineage-state times to \((c_2,\ldots,c_n)\), up to the common positive scale removed by SFS normalisation. Their Lemma 13 supplies the folding parity identity used below. This package constructs \(W_n\) by exact rational arithmetic and tests parity, invertibility and agreement with the generator route. The bridge concerns the expected one-locus summary. It does not identify the full linked sequence experiment or any history-dependent covariance or higher moment.
 
 ### Proposition 2. Exact information retained by conventional folding
 
@@ -400,7 +455,7 @@ where \(A:L^2[0,T]\to\mathbb R^d\) has finite rank and
 \operatorname{ran}A^*\subset C[0,T].
 \]
 
-Proposition 1 establishes that this includes every expected finite one-population SFS under its stated model, followed by any known linear preprocessing. Let \(0<a<b<cT\).
+Proposition 1 establishes that this includes every expected finite one-population SFS under its stated model, followed by any known linear preprocessing. Let \(0\le a<b<cT\).
 
 Then the calendar-window mean \(M_{[a,b]}\) is not point-identified by either \(\xi(h)\) or its normalisation. A ratio of means over two distinct calendar windows is also not point-identified.
 
@@ -532,20 +587,22 @@ h_-\ge\frac15,
 h_+\ge\frac{29}{45}.
 \]
 
-Both are valid positive histories, and equation (15) gives the identical moment vector \((c_2,c_3)=(1,1/3)\), hence identical exact expected unfolded SFS values. Folding cannot distinguish them either. Both histories tend to one, so their cumulative ordinary-time maps diverge and define valid histories for all past times.
+Both are valid positive histories, and equation (15) gives the identical moment vector \((c_2,c_3)=(1,1/3)\), hence identical exact expected unfolded SFS values. Folding cannot distinguish them either. Both histories tend to one, so their cumulative calendar-time maps diverge and define valid histories for all past times.
 
-For the dimensionless illustrative claim window \([0.3,0.6]\) and reference window \([0,0.1]\) in scaled ordinary time, closed-form integration of \(h_\pm^2\), with high-precision inversion of equation (7), gives. These windows are not a rescaling of 813–930 ka.
+For the dimensionless illustrative calendar-time claim window \([0.3,0.6]\) and reference window \([0,0.1]\), closed-form integration of \(h_\pm^2\), with high-precision inversion of equation (7), gives:
 
 | History | Claim mean | Reference mean | Calendar ratio |
 |---|---:|---:|---:|
 | \(h_+\) | 0.6978366285643925 | 1.5817432590239974 | **0.4411819836014268** |
 | \(h_-\) | 1.3422452730939636 | 0.7483626146468098 | **1.7935760643621103** |
 
+These dimensionless windows are not a rescaling of the 813–930 ka interval.
+
 The same exact finite expected SFS supports opposite directional target values under the same definition. No sampling error, covariance estimate, optimiser or fitted tail is involved in this example.
 
-![Distinct histories with the same exact finite expected SFS](figures/exact_same_sfs_histories.png)
+![Distinct histories with the same exact finite expected SFS; the displayed time coordinate and target windows are dimensionless, not a rescaling of 813–930 ka](figures/exact_same_sfs_histories.png)
 
-![Opposite calendar target values from the same exact finite expected SFS](figures/calendar_conclusion_collision.png)
+![Opposite calendar target values from the same exact finite expected SFS for dimensionless illustrative windows, not the 813–930 ka interval](figures/calendar_conclusion_collision.png)
 
 ---
 
@@ -561,7 +618,7 @@ and removes the odd-lineage coordinates. Thus the unnormalised folded moment spa
 
 ### Theorem 5. Folded finite-functional identification
 
-Under Proposition 1's model and the same fixed-scale, common-known-tail and positive-neighbourhood assumptions as Theorem 4, a bounded linear transformed-time functional
+Under Proposition 1's model and the same fixed-scale, common-known-tail and positive-neighbourhood assumptions as Theorem 4, let \(w\in L^\infty[0,T]\). The bounded linear transformed-time functional
 
 \[
 F_w(h)=\int_0^T w(\tau)h(\tau)\,d\tau
@@ -572,12 +629,12 @@ is point-identified by the exact unnormalised folded expected SFS if and only if
 \[
 w\in\operatorname{span}\left\{e^{-\binom{2j}{2}\tau}:j=1,\ldots,r\right\}
 \quad\text{almost everywhere}.
-\tag{19}
+\tag{17}
 \]
 
 #### Proof
 
-Proposition 2 recovers exactly the even moments \(c_2,c_4,\ldots,c_{2r}\), so every weight in the displayed span is identified after the common tail is subtracted. Conversely, if \(w\) lies outside the span, let \(g=w-Pw\) be its \(L^2\) residual. The residual is bounded, orthogonal to every retained even kernel and nonzero. Sufficiently small symmetric perturbations of a positive interior history remain admissible, give the same folded expected spectrum, and change \(F_w\) by \(2\varepsilon\|g\|_2^2\). \(\square\)
+Proposition 2 recovers exactly the even moments \(c_2,c_4,\ldots,c_{2r}\), so every weight in the displayed span is identified after the common tail is subtracted. Conversely, if \(w\) lies outside the span, let \(g=w-Pw\) be its \(L^2\) residual. Because \(w\) is essentially bounded and \(Pw\) belongs to a finite span of bounded exponentials, \(g\in L^\infty\). It is orthogonal to every retained even kernel and nonzero. Sufficiently small symmetric perturbations of a positive interior history remain admissible, give the same folded expected spectrum, and change \(F_w\) by \(2\varepsilon\|g\|_2^2\). \(\square\)
 
 This theorem is a functional consequence of the parity/kernel result in Bhaskar and Song (2014), not a claim that their folded-spectrum result is new here. The exact if-and-only-if estimand formulation and its package implementation remain an unrefereed candidate contribution with provisional priority.
 
@@ -615,54 +672,21 @@ and target information satisfies
 
 Joint bins restore a target only when they respond to a target-changing direction erased by the marginals. Population labels, migration and shared-frequency classes can provide that response. A larger table of bins is not itself proof of target identification.
 
-### Retained synthetic collision
+### Evidence boundary for joint examples
 
-The predecessor construction gives two fixed two-population models. The current package retains only its frozen separation summaries and recalculates the decision metrics; it does not regenerate the underlying model construction, means or covariance:
+An earlier package reported a two-population numerical illustration, but this
+candidate does not ship the model definitions, joint means, covariance
+construction or search record needed to regenerate it. The numerical example
+is therefore excluded from the current claims, figures, receipts and ledgers.
+It may return only as a separately reconstructible extension with complete
+lineage and a clean regeneration command.
 
-- a model with a severe ancestral bottleneck; and
-- a persistent-structure model without that bottleneck.
-
-For samples of three chromosomes from each population, the two normalised marginal spectra agree to \(1.11\times10^{-16}\). Their joint spectra differ.
-
-For fixed Gaussian means with common covariance, define
-
-\[
-d^2=\delta^\top\Sigma^+\delta.
-\]
-
-The equal-prior Bayes error is
-
-\[
-P_e=\Phi(-d/2),
-\tag{17}
-\]
-
-and a one-sided level-\(\alpha\) optimal-score test has power
-
-\[
-\Phi(d-z_{1-\alpha}).
-\tag{18}
-\]
-
-These quantities replace the predecessor’s arbitrary \(d^2=9\) pass/fail rule.
-
-| Effective blocks | Unfolded joint error | Global-fold error | Axiswise-fold error |
-|---:|---:|---:|---:|
-| 50 | **0.307%** | 7.304% | 7.971% |
-| 100 | **0.0085%** | 2.040% | 2.384% |
-| 200 | 0.0000225% | 0.208% | 0.277% |
-
-At every block count,
-
-\[
-d^2_{\rm axiswise}\le d^2_{\rm global}\le d^2_{\rm unfolded},
-\]
-
-as required by data processing. Joint information restores the fixed-model contrast; folding weakens it without creating a universal binary boundary.
-
-![Bayes error under joint-spectrum compression](figures/joint_bayes_error.png)
-
-Composite demographic families require profile likelihood, simulation or block-bootstrap calibration. Equation (17) is exact only for the stated fixed common-covariance comparison.
+The data-processing inequalities above require no such example. They establish
+only that known marginalisation or folding cannot increase the stated
+first-order information. Whether a particular joint, two-locus or linked
+summary restores a particular demographic target remains an empirical and
+model-specific question requiring calibrated covariance and a declared
+decision rule.
 
 ---
 
@@ -691,22 +715,25 @@ The empirical covariance question is therefore answerable, but it requires data 
 
 ## 11. The 813–930 ka human bottleneck: what now follows
 
-Hu and colleagues reported a severe bottleneck to roughly 1,280 breeding individuals between about 930 and 813 ka. Deng, Nielsen and Song argued that a smooth history can induce a spurious FitCoal bottleneck. Cousins and Durvasula found that a bottleneck-free panmictic model fitted selected processed spectra better. PHLASH, using recombining sequence data and posterior uncertainty, found little support for the claimed severe reduction across 159 populations. Cousins, Scally and Durbin found that recombination-transition information supports deep ancestral structure and also inferred a bottleneck in the major ancestral branch. Zhou and colleagues’ 2026 response defended FitCoal’s numerical accuracy using ten billion simulations and reported fossil and palaeoclimate consistency.
+Hu and colleagues reported an effective breeding-population estimate under their fitted model of roughly 1,280 individuals between about 930 and 813 ka; this is not a census headcount. Deng, Nielsen and Song argued that a smooth history can induce a spurious FitCoal bottleneck. Cousins and Durvasula found that a bottleneck-free panmictic model fitted selected processed spectra better. PHLASH, using recombining sequence data and posterior uncertainty, found little support for the claimed severe reduction across 159 populations. Cousins, Scally and Durbin found that recombination-transition information supports deep ancestral structure and also inferred a bottleneck in the major ancestral branch. Zhou and colleagues’ 2026 response defended FitCoal’s numerical accuracy using ten billion simulations and reported fossil and palaeoclimate consistency.
 
 The literature therefore contains disagreements about numerical forward calculations, data processing, parametric classes, structure and external corroboration. The exact theorem here does not depend on resolving those disputes.
 
 ### What the theorem establishes
 
-A finite one-locus SFS does not identify an unrestricted sharp calendar-window narrative. The event’s:
+The formal result directly covers sharp calendar-window means and ratios over
+the declared broad class. It therefore blocks treating a uniquely fitted curve
+as an unrestricted estimate of those targets. A narrow confidence interval
+inside FitCoal, mushi or another selected family does not measure variation
+across all states in the SFS fibre.
 
-- calendar timing;
-- nadir;
-- duration;
-- panmictic interpretation;
-- population specificity; and
-- relationship to fossil or climatic events
-
-are separate targets. A narrow confidence interval inside FitCoal, mushi or another selected family does not measure variation across all states in the SFS fibre. Even a well-identified coalescence-rate history is not automatically a census or breeding-population history: population structure, reproductive variance and generation conventions require an explicit biological bridge.
+Calendar timing, nadir, duration, panmictic interpretation, population
+specificity and relationship to fossil or climatic events are **separate
+targets**. This candidate does not assert a separate non-identification theorem
+for each. Every one requires its own target-observation analysis. Even a
+well-identified coalescence-rate history is not automatically an effective
+breeding-population or census history: population structure, reproductive
+variance and generation conventions require an explicit biological bridge.
 
 ### What the theorem does not establish
 
@@ -714,7 +741,7 @@ The theorem does not show that every finite-dimensional bottleneck family is uni
 
 ### Correct evidence label
 
-Until the same processed data and empirical block covariance are used to compare severe, smooth and structured alternatives, and until target endpoints survive linked and external checks, the detailed event should be labelled:
+A necessary matched genomic comparison would use the same processed data and empirical block covariance to compare severe, smooth and structured alternatives. Linked sequence evidence, ancient DNA, fossils and other external observations may supply additional discrimination. Until the declared target survives those relevant checks, the detailed event should be labelled:
 
 > **model-conditional and actively disputed, with linked and external evidence supporting different mechanisms and severities.**
 
@@ -812,20 +839,18 @@ The strongest defensible conclusion is:
 
 - The explicit null direction has exact rational Laplace zeros at both \(n=3\) lineage rates.
 - Positivity bounds are exact: \(h_-\ge1/5\), \(h_+\ge29/45\).
-- Calendar means use analytic integrals of \(h^2\) and 90-digit inversion of cumulative ordinary time.
-- 119 deterministic tests pass in ordinary mode; optimised replay is checked through explicit exception-based receipt gates because Python removes bare test assertions under `-O`.
+- Calendar means use analytic integrals of \(h^2\) and 90-digit inversion of cumulative calendar time.
+- 120 deterministic tests pass in ordinary mode; optimised replay is checked through explicit exception-based receipt gates because Python removes bare test assertions under `-O`.
 - The projective Jacobian agrees with a centred finite difference.
 - Target information detects an invisible target-changing direction and matches a closed-form identified case.
 - Directional information decreases under compression in the numerical control.
 - Exact folded parity, rank and null-direction checks pass through sample size 30.
-- Twelve hostile mutation and negative controls fail closed, including corrupted Laplace values, calendar ratios and swapped history labels.
-- The retained joint marginals agree to machine precision.
-- Equal-prior error reverses the information ordering, as it must.
+- Eleven hostile mutation and negative controls fail closed, including corrupted Laplace values, calendar ratios and swapped history labels; one additional clean comparison makes 12 mutation-suite test cases.
 - Immutable scientific files and mutable replay logs are separated in the release manifest.
 
 ---
 
-## Sources
+## References
 
 ### SFS identification and inverse limits
 
