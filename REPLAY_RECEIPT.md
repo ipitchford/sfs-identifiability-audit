@@ -1,31 +1,36 @@
-# Producer replay receipt for version 0.2.1
+# Producer replay receipt for version 0.3.1-review-candidate
 
-Recorded: 12 August 2026
+**Date:** 20 August 2026
+**Environment:** macOS arm64; Python 3.14.6; dependencies pinned by
+`requirements.lock`.
 
-The version 0.2.0 public package at commit
-`fbccb08a37a3557a46222f4ac27e91466cba93fe` was first replayed in a fresh
-Python 3.14 environment. Its generated numerical outputs reproduced and its 23
-tests passed. Version 0.2.1 then changed assurance terminology, provenance,
-status records and the manuscript correction notice; it did not change the
-mathematical implementation or declared numerical inputs.
+## Passed gates
 
-The corrected candidate passed:
+1. `PYTHONPATH=src .venv/bin/python3 -m pytest -q` — **119 passed**.
+2. `PYTHONPATH=src .venv/bin/python3 examples/run_all.py` — regenerated the
+   primary verification receipt, calendar collision, folded rank audit, tables
+   and figures.
+3. `PYTHONPATH=src .venv/bin/python3 -O examples/run_all.py` — passed with
+   exception-based semantic gates active.
+4. `.venv/bin/python3 -O tools/check_receipt.py` — passed explicit status,
+   creator, assurance, collision, folded-rank and numeric-drift checks.
+5. Calendar receipt regeneration matched exactly; three hostile calendar
+   mutations were rejected.
+6. Folded parity and exact-rank audit passed for every sample size 2 through 30;
+   the exact five-haplotype folded null direction passed.
+7. The same-producer generator and Tavaré routes agreed within
+   (3.34\times10^{-16}) on the declared nonconstant checks.
+8. Exact analytic calendar collision retained Laplace zeros at rates 1 and 3,
+   positivity bounds (h_-\ge1/5), (h_+\ge29/45), and ratios
+   0.4411819836014268 and 1.7935760643621103.
+9. The Anonymous PDF was rebuilt from Markdown and visually inspected at the
+   title, theorem and references pages. PDF metadata reports
+   `Author: Anonymous` and contains no personal-channel video reference.
 
-```text
-python examples/run_all.py
-PYTHONPATH=src python -m pytest -q                 # 23 passed
-PYTHONPATH=src python -O examples/run_all.py
-python -O tools/check_receipt.py                  # explicit conditions passed
-python tools/package_manifest.py                  # complete inventory verified
-```
+## Assurance boundary
 
-The optimized route is not described as an optimized pytest run: ordinary
-pytest assertions are removed by `python -O`. Instead, the producer pipeline is
-rerun under optimization and its result is checked by explicit exception-based
-conditions. The mutation-control subprocess runs the ordinary test mode and
-reports nine passing controls.
-
-This receipt establishes producer-side replay and package integrity only. It
-does not establish independent reproduction, independent reimplementation,
-formal verification, specialist review, editorial peer review, novelty,
-priority, or biological truth.
+This is producer replay of supplied and integrated code, not unaffiliated
+reproduction, independent reimplementation, formal verification, specialist
+review or editorial peer review. The retained joint metrics depend on frozen
+predecessor separation values whose underlying model construction and covariance
+are not regenerated here.

@@ -12,6 +12,79 @@
       "sample_size_haplotypes": 12,
       "sign_changes": 11
     },
+    "calendar_collision": {
+      "bounded_conclusion": "Two strictly positive histories have the same exact finite-n expected unfolded SFS and therefore the same folded SFS, yet one implies calendar-time depression and the other calendar-time expansion for the same declared windows.",
+      "checks": {
+        "histories_strictly_positive": true,
+        "laplace_values_zero_exactly": true,
+        "opposite_directional_conclusions": true,
+        "same_exact_folded_sfs": true,
+        "same_exact_unfolded_sfs": true
+      },
+      "claim_window_scaled_ordinary_time": [
+        "0.3",
+        "0.6"
+      ],
+      "common_first_coalescence_moments": {
+        "c_2": "1",
+        "c_3": "1/3"
+      },
+      "epsilon": "4/5",
+      "exact_extrema_and_positivity": {
+        "maximum_g": "1",
+        "minimum_g": "-4/9",
+        "minimum_h_minus": "1/5",
+        "minimum_h_plus": "29/45"
+      },
+      "exact_laplace_values": {
+        "1": "0",
+        "3": "0"
+      },
+      "g_formula": "4 exp(-tau) - 15 exp(-2 tau) + 12 exp(-3 tau)",
+      "histories": [
+        {
+          "calendar_ratio": "0.44118198360142675129950953646054039410866475772042",
+          "claim_mean": "0.69783662856439253138201756803268786915497742603028",
+          "claim_tau_boundaries": [
+            "0.26982053450186324180961560786668051",
+            "0.70167677885599127599451716672912296"
+          ],
+          "formula": "1 + (4/5) g(tau)",
+          "history": "h_plus",
+          "reference_mean": "1.581743259023997409516417592884681363400107406226",
+          "reference_tau_boundaries": [
+            "2.1289799200040753599550268581236544e-109",
+            "0.063618036826666839413817121408826898"
+          ]
+        },
+        {
+          "calendar_ratio": "1.79357606436211025544636500092695753722136950316",
+          "claim_mean": "1.3422452730939636030381497595075694401470090889232",
+          "claim_tau_boundaries": [
+            "0.31609579943615604033471593594132967",
+            "0.53962072535683866713133947499591424"
+          ],
+          "formula": "1 - (4/5) g(tau)",
+          "history": "h_minus",
+          "reference_mean": "0.74836261464680977448742528376589205259290491792262",
+          "reference_tau_boundaries": [
+            "3.0681834158110791169746566719071759e-92",
+            "0.15023032689439492550746595474337515"
+          ]
+        }
+      ],
+      "laplace_transform": "(s-1)(s-3)/((s+1)(s+2)(s+3))",
+      "lineage_rates": [
+        1,
+        3
+      ],
+      "reference_window_scaled_ordinary_time": [
+        "0",
+        "0.1"
+      ],
+      "sample_haplotypes": 3,
+      "status": "exact analytic collision with high-precision calendar evaluation"
+    },
     "complexity_sensitivity": {
       "grid_cells": 60,
       "records": [
@@ -169,6 +242,16 @@
     "constant_history_sfs": {
       "maximum_absolute_error": 4.440892098500626e-16,
       "sample_size_haplotypes": 30
+    },
+    "folded_sfs": {
+      "all_even_blocks_nonsingular_exact": true,
+      "all_odd_columns_zero_exact": true,
+      "max_sample_size_checked": 30,
+      "n5_folded_null_exact": true,
+      "outputs": [
+        "folded_rank_audit.csv",
+        "folded_null_example_n5.json"
+      ]
     },
     "grid_ladder": {
       "records": [
@@ -335,7 +418,7 @@
       ]
     },
     "mutation_and_negative_controls": {
-      "command": "python -m pytest tests/test_mutation_controls.py",
+      "command": "python -m pytest tests/test_mutation_controls.py tests/test_calendar_mutation_controls.py",
       "controls": [
         "transposed generator detected",
         "altered coalescence rate detected",
@@ -344,9 +427,12 @@
         "omitted tail detected",
         "corrupted bound history detected",
         "zero-budget negative control collapses interval",
-        "corrupted null-pair residue detected"
+        "corrupted null-pair residue detected",
+        "corrupted exact Laplace receipt rejected",
+        "corrupted calendar ratio rejected",
+        "swapped history labels rejected"
       ],
-      "controls_passed": 9
+      "controls_passed": 12
     },
     "near_equivalent_bottleneck": {
       "alternative_maximum": 1.1636311059443158,
@@ -513,7 +599,7 @@
       "moment_to_sfs_transform_float_condition_n30": 29826859.56147547
     }
   },
-  "date": "2026-08-12",
+  "date": "2026-08-20",
   "package": "sfs-identifiability-audit",
   "scope": {
     "genealogy": "neutral Kingman coalescent",
@@ -539,9 +625,10 @@
       "formal verification",
       "empirical data audit"
     ],
-    "ai_contribution": "agent collective under human direction; provenance contribution, not external review or independent reproduction",
+    "ai_contribution": "AI-assisted producer workflow under human direction; provenance contribution, not external review or independent reproduction",
     "assurance_level": "unrefereed, producer-replayed candidate",
-    "creator": "Ian Pitchford"
+    "creator": "Anonymous",
+    "publisher_maintainer": "Ian Pitchford"
   },
-  "version": "0.2.1"
+  "version": "0.3.1-review-candidate"
 }

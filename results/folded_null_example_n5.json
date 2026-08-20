@@ -1,0 +1,36 @@
+{
+  "sample_size_n": 5,
+  "rational_laplace_transform": "((s-1)(s-6))/((s+1)(s+2)(s+3))",
+  "null_direction": "7 exp(-tau) - 24 exp(-2 tau) + 18 exp(-3 tau)",
+  "poles": [
+    "1",
+    "2",
+    "3"
+  ],
+  "residues": [
+    "7",
+    "-24",
+    "18"
+  ],
+  "moment_change_m_2_to_5": [
+    "0",
+    "-1/20",
+    "0",
+    "3/143"
+  ],
+  "unfolded_sfs_change": [
+    "-57/572",
+    "-29/572",
+    "29/572",
+    "57/572"
+  ],
+  "folded_sfs_change": [
+    "0",
+    "0"
+  ],
+  "positivity_example": {
+    "histories": "h_plus/minus(tau)=1 plus/minus 0.01 g(tau)",
+    "global_lower_bound": "0.51",
+    "bound_reason": "|g(tau)| <= 7+24+18 = 49"
+  }
+}

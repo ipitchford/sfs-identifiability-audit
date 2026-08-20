@@ -16,6 +16,22 @@ from .independent_forward import (
     IndependentForward,
     exact_invertibility_certificate,
 )
+from .folded import (
+    FoldedRankCertificate,
+    even_lineages,
+    fold_sfs,
+    folded_bin_count,
+    folded_even_weight_matrix_exact,
+    folded_kernel_rates,
+    folded_null_laplace,
+    folded_null_residues,
+    folded_null_value,
+    folded_piecewise_linear_sfs_operator,
+    folded_rank_certificate,
+    folded_sfs_grid_operator,
+    folded_weight_matrix_exact,
+    folding_matrix,
+)
 
 __all__ = [
     "branch_count_matrix",
@@ -30,4 +46,18 @@ __all__ = [
     "interval_bounds_with_tv",
     "IndependentForward",
     "exact_invertibility_certificate",
+    "FoldedRankCertificate",
+    "even_lineages",
+    "fold_sfs",
+    "folded_bin_count",
+    "folded_even_weight_matrix_exact",
+    "folded_kernel_rates",
+    "folded_null_laplace",
+    "folded_null_residues",
+    "folded_null_value",
+    "folded_piecewise_linear_sfs_operator",
+    "folded_rank_certificate",
+    "folded_sfs_grid_operator",
+    "folded_weight_matrix_exact",
+    "folding_matrix",
 ]

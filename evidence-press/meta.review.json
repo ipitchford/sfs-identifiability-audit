@@ -1,0 +1,43 @@
+{
+  "reviewOnly": true,
+  "deployable": false,
+  "slug": "sfs-identifiability-audit",
+  "title": "What a Finite Expected Spectrum Can Identify",
+  "shortTitle": "What a finite expected spectrum can identify",
+  "oneLine": "Exact target-space boundaries for unfolded and folded expected site-frequency spectra, with an explicit calendar-target collision and executable certificates.",
+  "datePrepared": "2026-08-20",
+  "version": "0.3.1-review-candidate",
+  "authors": [
+    "Anonymous"
+  ],
+  "status": "unrefereed-candidate",
+  "doi": null,
+  "conceptDoi": "10.5281/zenodo.21894011",
+  "zenodoUrl": null,
+  "pdfUrl": null,
+  "releaseUrl": null,
+  "repoUrl": "https://github.com/ipitchford/sfs-identifiability-audit",
+  "media": [],
+  "claimCeiling": "Exact identification and first-order information results for declared expected-SFS operators and observation models; not a complete-law theorem without a stated likelihood, not a verdict on a human bottleneck, not peer reviewed, and not a priority claim.",
+  "assurance": {
+    "producerReplay": "passed-local-review-target",
+    "mutationControls": "passed-local-review-target",
+    "independentRerun": "not-assessed",
+    "independentReimplementation": "not-assessed",
+    "specialistReview": "not-assessed",
+    "formalVerification": "not-assessed",
+    "noveltyAssessment": "not-assessed"
+  },
+  "productionBindingRequired": [
+    "new version DOI and archive URL",
+    "immutable GitHub tag and release URL",
+    "published PDF URL and byte hash",
+    "final publication and modification dates",
+    "post-deployment canonical readback"
+  ],
+  "provenance": {
+    "scholarlyCreator": "Anonymous",
+    "publisherMaintainer": "Ian Pitchford",
+    "disclosure": "AI-assisted research and publication workflow; all replay and review evidence in this candidate is producer-side unless explicitly labelled otherwise."
+  }
+}

@@ -1,22 +1,23 @@
 # Publication status
 
-Version 0.2.1 is an **unrefereed, producer-replayed candidate**. It is a
-terminology, provenance and communication correction to version 0.2.0; the
-theorem, numerical examples and certified endpoints are unchanged.
+Version `0.3.1-review-candidate` is prepared for final review. It has **not**
+been tagged, pushed, deposited, merged into Evidence Press or published.
 
-- Public availability: expected through the immutable `v0.2.1-candidate`
-  GitHub release and Zenodo version DOI `10.5281/zenodo.21907269`.
-- Producer-side replay: passed in a fresh environment, including 23 normal-mode
-  tests, mutation controls, an optimized (`python -O`) pipeline replay, an
-  explicit receipt checker and manifest verification.
-- Independent rerun: not assessed; no unaffiliated party has published a rerun.
-- Independent reimplementation: not assessed. The Tavaré-formula route is a
-  distinct implementation produced within the same coordinated workflow.
-- Formal verification: not assessed.
-- Specialist review: not assessed.
-- Editorial peer review: not assessed.
-- Environment reproducibility: partial; dependencies are pinned and CI covers
-  declared Python versions, while floating-point receipts may vary in final
-  units across platforms.
+- Scholarly creator: `Anonymous`.
+- Publisher and repository maintainer: Ian Pitchford.
+- Internal replay: passed in the pinned Python 3.14 environment: 119 ordinary
+  tests, exception-based optimised replay, 12 hostile mutation/negative
+  controls, exact calendar and folded receipts, and explicit receipt checks.
+- Independent rerun: not established.
+- Independent reimplementation: not established; the alternative Tavaré route
+  is same-producer implementation diversity.
+- Formal verification: not established.
+- Specialist review: not established. The supplied 19 August review is an
+  archived adversarial review with no verified domain-specialist identity.
+- Editorial peer review: not established.
+- Priority: provisional after a targeted, non-systematic literature search.
+- Human-demography verdict: not provided; block-level data and covariance are absent.
 
-See `ASSURANCE.md`, `PROVENANCE.md` and `CORRECTIONS.md` for the exact boundary.
+The public v0.2.0 and v0.2.1 tags and DOI records remain historical and must not
+be moved. A publication decision would require a new immutable version DOI and
+an additive Evidence Press correction.

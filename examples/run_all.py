@@ -4,10 +4,16 @@
 from __future__ import annotations
 
 import json
+import os
 import platform
 import subprocess
 import sys
 from pathlib import Path
+
+os.environ.setdefault(
+    "MPLCONFIGDIR",
+    str(Path(__file__).resolve().parents[1] / ".cache" / "matplotlib"),
+)
 
 import matplotlib
 matplotlib.use("Agg")
@@ -554,12 +560,13 @@ def mutation_controls_check() -> dict[str, object]:
             "-m",
             "pytest",
             str(ROOT / "tests" / "test_mutation_controls.py"),
+            str(ROOT / "tests" / "test_calendar_mutation_controls.py"),
             "-q",
             "--no-header",
         ],
         capture_output=True,
         text=True,
-        env={"PYTHONPATH": str(SRC), "PATH": "/usr/bin:/bin", "HOME": str(Path.home())},
+        env={**os.environ, "PYTHONPATH": str(SRC)},
         check=False,
     )
     summary = completed.stdout.strip().splitlines()[-1] if completed.stdout else ""
@@ -571,7 +578,7 @@ def mutation_controls_check() -> dict[str, object]:
     # the tracked receipt.
     passed_count = summary.split(" passed")[0].strip()
     return {
-        "command": "python -m pytest tests/test_mutation_controls.py",
+        "command": "python -m pytest tests/test_mutation_controls.py tests/test_calendar_mutation_controls.py",
         "controls_passed": int(passed_count),
         "controls": [
             "transposed generator detected",
@@ -582,15 +589,57 @@ def mutation_controls_check() -> dict[str, object]:
             "corrupted bound history detected",
             "zero-budget negative control collapses interval",
             "corrupted null-pair residue detected",
+            "corrupted exact Laplace receipt rejected",
+            "corrupted calendar ratio rejected",
+            "swapped history labels rejected",
         ],
     }
+
+
+def calendar_collision_check() -> dict[str, object]:
+    """Regenerate and validate the exact expected-SFS calendar collision."""
+    output = RESULTS / "exact_calendar_collision.json"
+    subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "verify_exact_calendar_collision.py"), "--output", str(output)],
+        cwd=ROOT,
+        check=True,
+        stdout=subprocess.DEVNULL,
+    )
+    subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "check_calendar_collision.py"), "--receipt", str(output)],
+        cwd=ROOT,
+        check=True,
+        stdout=subprocess.DEVNULL,
+    )
+    return json.loads(output.read_text(encoding="utf-8"))
+
+
+def folded_sfs_check() -> dict[str, object]:
+    """Regenerate the exact folded-SFS rank and null-direction receipts."""
+    subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "tools" / "run_folded_audit.py"),
+            "--max-n",
+            "30",
+            "--output",
+            str(RESULTS),
+        ],
+        cwd=ROOT,
+        check=True,
+        stdout=subprocess.DEVNULL,
+        env={**os.environ, "PYTHONPATH": str(SRC)},
+    )
+    return json.loads(
+        (RESULTS / "folded_verification_receipt.json").read_text(encoding="utf-8")
+    )
 
 
 def main() -> None:
     receipt = {
         "package": "sfs-identifiability-audit",
-        "version": "0.2.1",
-        "date": "2026-08-12",
+        "version": "0.3.1-review-candidate",
+        "date": "2026-08-20",
         "scope": {
             "population_model": "single panmictic population",
             "genealogy": "neutral Kingman coalescent",
@@ -600,8 +649,9 @@ def main() -> None:
         },
         "status": {
             "assurance_level": "unrefereed, producer-replayed candidate",
-            "creator": "Ian Pitchford",
-            "ai_contribution": "agent collective under human direction; provenance contribution, not external review or independent reproduction",
+            "creator": "Anonymous",
+            "publisher_maintainer": "Ian Pitchford",
+            "ai_contribution": "AI-assisted producer workflow under human direction; provenance contribution, not external review or independent reproduction",
             "absent": [
                 "independent reproduction by an unaffiliated group",
                 "specialist proof review",
@@ -628,6 +678,8 @@ def main() -> None:
     receipt["checks"]["resolution_kernels"] = resolution_demo()
     receipt["checks"]["complexity_sensitivity"] = complexity_sensitivity_demo()
     receipt["checks"]["grid_ladder"] = grid_ladder_demo()
+    receipt["checks"]["calendar_collision"] = calendar_collision_check()
+    receipt["checks"]["folded_sfs"] = folded_sfs_check()
     receipt["checks"]["mutation_and_negative_controls"] = mutation_controls_check()
 
     (RESULTS / "verification_receipt.json").write_text(

@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP_PARTS = {".git", ".venv", ".pytest_cache", "__pycache__", "build", "dist", "release"}
+SKIP_PARTS = {".git", ".venv", ".cache", ".pytest_cache", "__pycache__", "build", "dist", "release"}
 SKIP_SUFFIXES = {".aux", ".bbl", ".blg", ".fdb_latexmk", ".fls", ".log", ".out", ".pyc"}
 
 
@@ -50,7 +50,7 @@ def expected_manifest() -> dict[str, object]:
         "file_count": len(records),
         "files": records,
         "package": "sfs-identifiability-audit",
-        "version": "0.2.1",
+        "version": "0.3.1-review-candidate",
     }
 
 

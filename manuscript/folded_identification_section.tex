@@ -1,0 +1,192 @@
+\section{Extension to the folded site-frequency spectrum}
+\label{sec:folded}
+
+Many datasets do not reliably polarise ancestral and derived alleles and are
+therefore reported as a folded site-frequency spectrum (SFS). Folding is a
+linear operation, but it does not retain an arbitrary half of the unfolded
+information. It retains exactly the coalescence moments indexed by even lineage
+counts. This yields a direct folded analogue of \cref{thm:functional}.
+
+Let $r=\lfloor n/2\rfloor$ and let
+$\gamma=(\gamma_1,\ldots,\gamma_{n-1})^\top$ denote the expected unfolded
+branch-length spectrum. Define the total-preserving folding matrix
+$Z_n\in\R^{r\times(n-1)}$ by
+\begin{equation}
+ (Z_n\gamma)_d=
+ \begin{cases}
+  \gamma_d+\gamma_{n-d},&d<n-d,\\
+  \gamma_d,&d=n-d,
+ \end{cases}
+ \qquad d=1,\ldots,r.
+\end{equation}
+The middle class for even $n$ is retained once, rather than doubled. Write
+$c=(c_2,\ldots,c_n)^\top$ and $\gamma=W_nc$, where the matrix $W_n$ is the
+invertible coalescence-to-SFS transform used above. The expected folded spectrum
+is therefore
+\begin{equation}
+ f=Z_n\gamma=Y_nc,\qquad Y_n:=Z_nW_n.
+\end{equation}
+
+\begin{proposition}[Even-moment equivalence]\label{prop:folded-even}
+The matrix $Y_n$ has zero columns for every odd lineage count $m$. Its square
+submatrix on columns $m=2,4,\ldots,2r$ is invertible. Consequently, the exact
+unnormalised folded SFS is linearly equivalent to
+\begin{equation}
+ (c_2,c_4,\ldots,c_{2r}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Bhaskar and Song's coefficient-parity identity gives
+\begin{equation}\label{eq:weight-parity}
+ (W_n)_{n-b,m}=(-1)^m(W_n)_{b,m}.
+\end{equation}
+Thus paired rows cancel for odd $m$ and reinforce for even $m$. For the middle
+row when $n$ is even, \cref{eq:weight-parity} itself forces every odd-$m$
+coefficient to vanish. Hence all odd columns of $Y_n$ are zero.
+
+The matrix $Z_n$ has row rank $r$ and $W_n$ is invertible, so
+$\operatorname{rank}(Y_n)=\operatorname{rank}(Z_nW_n)=r$. There are exactly
+$r$ even columns. Since every other column is zero, those even columns must
+have rank $r$ and their square block is invertible.
+\end{proof}
+
+The parity and kernel calculation in \cref{prop:folded-even} is contained in the
+proof of the folded restricted-family theorem of Bhaskar and Song. The next
+theorem lifts that finite-coordinate result to an if-and-only-if
+characterisation of bounded linear historical estimands.
+
+Define the folded kernel space
+\begin{equation}
+ V_n^{\mathrm{fold}}
+ =\Span\{k_2,k_4,\ldots,k_{2r}\}
+ =\Span\left\{e^{-\binom{2j}{2}\tau}:j=1,\ldots,r\right\}
+ \subset L^2[0,T].
+\end{equation}
+
+\begin{theorem}[Finite folded-SFS functional identification]
+\label{thm:folded-functional}
+Assume absolute scale is fixed and the admissible class contains an
+$L^\infty$ neighbourhood, on $[0,T]$, of a history bounded away from zero,
+with a common known tail after $T$. Then the bounded linear functional
+\begin{equation}
+ F_w(h)=\int_0^T w(\tau)h(\tau)\,d\tau
+\end{equation}
+is point-identified by the exact finite-$n$ expected folded SFS for every
+history in that class if and only if
+\begin{equation}
+ w\in V_n^{\mathrm{fold}}
+ \quad\text{almost everywhere}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If $w=\sum_{j=1}^{r}q_jk_{2j}$, then
+\cref{prop:folded-even} recovers $c_2,c_4,\ldots,c_{2r}$ from the exact folded
+spectrum. After subtracting the common tail, $F_w(h)$ is the corresponding
+known linear combination of those even Laplace values.
+
+Conversely, suppose $w\notin V_n^{\mathrm{fold}}$. Let
+$g=w-P_{V_n^{\mathrm{fold}}}w$ on $[0,T]$ and extend $g$ by zero afterwards.
+The residual is bounded and is orthogonal to every retained even kernel. Choose
+a positive baseline $h_0$ and sufficiently small $\varepsilon>0$ so that
+$h_\pm=h_0\pm\varepsilon g$ remain positive and admissible. The two histories
+have equal $c_{2j}$ for $j=1,\ldots,r$ and hence, by
+\cref{prop:folded-even}, the same exact folded SFS. However,
+\begin{equation}
+ F_w(h_+)-F_w(h_-)
+ =2\varepsilon\langle w,g\rangle
+ =2\varepsilon\lVert g\rVert_2^2>0.
+\end{equation}
+Thus $F_w$ is not point-identified.
+\end{proof}
+
+\begin{corollary}[Dimension and sample-size plateau]
+The folded identified space has dimension $\lfloor n/2\rfloor$. Within the
+unfolded finite-kernel space, folding removes exactly
+$\lfloor(n-1)/2\rfloor$ directions, corresponding to the odd moments
+$c_3,c_5,\ldots$. Moreover,
+\begin{equation}
+ V_{2r}^{\mathrm{fold}}=V_{2r+1}^{\mathrm{fold}}
+ \qquad(r\geq1).
+\end{equation}
+Thus an odd one-haplotype increment adds no exact folded kernel; the next new
+kernel arrives at the following even sample size.
+\end{corollary}
+
+\begin{remark}[Normalised spectra]
+A normalised folded SFS determines $(c_2,c_4,\ldots,c_{2r})$ only up to a
+common scale. Absolute linear functionals therefore require mutation-rate or
+other scale information. Ratios of nonzero identified linear functionals may
+remain identifiable.
+\end{remark}
+
+\begin{remark}[Other linear processing]
+More generally, if a known linear summary satisfies $y=LW_nc$, its
+point-identified weights are precisely
+\begin{equation}
+ \left\{\sum_{m=2}^{n}q_mk_m:q\in\operatorname{row}(LW_n)\right\}.
+\end{equation}
+Folding is the special case in which this coefficient row space is the span of
+the even coordinate vectors. Dropping or merging folded bins requires the
+composed operator and may retain fewer directions.
+\end{remark}
+
+\begin{proposition}[Folded-only rational-Laplace null family]
+\label{prop:folded-null}
+Let $\lambda_j=\binom{2j}{2}$ for $j=1,\ldots,r$, choose distinct
+$\beta_1,\ldots,\beta_{r+1}>0$, and set
+\begin{equation}
+ G_n^{\mathrm{fold}}(s)
+ =\frac{\prod_{j=1}^{r}(s-\lambda_j)}
+        {\prod_{\ell=1}^{r+1}(s+\beta_\ell)}
+ =\sum_{\ell=1}^{r+1}\frac{\rho_\ell}{s+\beta_\ell},
+\end{equation}
+where
+\begin{equation}
+ \rho_\ell=
+ \frac{\prod_{j=1}^{r}(-\beta_\ell-\lambda_j)}
+      {\prod_{q\ne\ell}(\beta_q-\beta_\ell)}.
+\end{equation}
+Then
+\begin{equation}
+ g_n^{\mathrm{fold}}(\tau)
+ =\sum_{\ell=1}^{r+1}\rho_\ell e^{-\beta_\ell\tau}
+\end{equation}
+annihilates every even coalescence moment retained by the folded spectrum and
+annihilates no odd-lineage moment. Sufficiently small positive perturbations in
+this direction therefore share an exact folded spectrum while having different
+unfolded spectra.
+\end{proposition}
+
+\begin{proof}
+The Laplace transform of $g_n^{\mathrm{fold}}$ is
+$G_n^{\mathrm{fold}}$. Its numerator vanishes at each retained rate
+$\lambda_j$. Every odd-lineage rate is distinct from those roots and is
+positive, so neither the numerator nor denominator vanishes there.
+\end{proof}
+
+\begin{remark}[Exact five-haplotype control]
+For $n=5$ and poles $(1,2,3)$,
+\begin{equation}
+ G(s)=\frac{(s-1)(s-6)}{(s+1)(s+2)(s+3)}
+ =\frac7{s+1}-\frac{24}{s+2}+\frac{18}{s+3}.
+\end{equation}
+At lineage rates $(1,3,6,10)$ the transform is
+$(0,-1/20,0,3/143)$. The corresponding exact unfolded-SFS change is
+$(-57,-29,29,57)/572$, which is nonzero but folds to $(0,0)$. Since the null
+direction has absolute value at most $49$, the pair
+$h_\pm=1\pm0.01g$ is globally bounded below by $0.51$.
+\end{remark}
+
+For the certified machinery, replace every direct unfolded operator $G$ and
+tail vector $\nu$ by
+\begin{equation}
+ G_{\mathrm{fold}}=Z_nG,\qquad
+ \nu_{\mathrm{fold}}=Z_n\nu.
+\end{equation}
+The existing rank reduction, linear programmes, dual certificates and
+resolution-kernel calculations then apply without conceptual change. A
+covariance model must be transformed consistently as
+$\Sigma_{\mathrm{fold}}=Z_n\Sigma Z_n^\top$; data supplied only in folded form
+require their actual folded-bin observation model.

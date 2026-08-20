@@ -26,10 +26,11 @@ def main() -> None:
     args = parser.parse_args()
     receipt = json.loads(args.receipt.read_text(encoding="utf-8"))
     require(receipt.get("package") == "sfs-identifiability-audit", "wrong package")
-    require(receipt.get("version") == "0.2.1", "wrong package version")
+    require(receipt.get("version") == "0.3.1-review-candidate", "wrong package version")
     status = receipt.get("status", {})
     require(status.get("assurance_level") == "unrefereed, producer-replayed candidate", "unsafe assurance level")
-    require(status.get("creator") == "Ian Pitchford", "creator mismatch")
+    require(status.get("creator") == "Anonymous", "creator mismatch")
+    require(status.get("publisher_maintainer") == "Ian Pitchford", "publisher/maintainer mismatch")
     absent = set(status.get("absent", []))
     require("independent reproduction by an unaffiliated group" in absent, "independent reproduction must remain absent")
 
@@ -43,7 +44,9 @@ def main() -> None:
     require(bridge["moment_to_sfs_transform_exactly_invertible_n30"] is True, "n=30 transform not certified invertible")
 
     controls = checks["mutation_and_negative_controls"]
-    require(controls["controls_passed"] == 9, "mutation-control count mismatch")
+    require(controls["controls_passed"] == 12, "mutation-control count mismatch")
+    require(checks["calendar_collision"]["checks"]["opposite_directional_conclusions"] is True, "calendar collision failed")
+    require(checks["folded_sfs"]["all_even_blocks_nonsingular_exact"] is True, "folded rank audit failed")
     null_pair = checks["analytic_null_pair"]
     require(null_pair["global_positivity_certified"] is True, "global positivity not certified")
     require(float(null_pair["max_high_precision_moment_residual"]) < 1e-80, "null-pair residual too large")

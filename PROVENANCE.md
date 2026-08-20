@@ -2,25 +2,27 @@
 
 ## Scholarly creator
 
-Ian Pitchford is the named scholarly creator and the person responsible for
-research direction, release authorization and public accountability. This
-matches the Zenodo creator record and the version 0.2.1 citation metadata.
+The scholarly creator for this Evidence Press candidate is **Anonymous**.
+
+## Human direction, maintenance and publication
+
+Ian Pitchford selected and directed the research programme, mediated the
+AI-assisted workflow, authorised release preparation, and maintains the public
+repositories. Those are research-direction, maintainer and publisher roles,
+not inferred scholarly authorship.
 
 ## AI-assisted production
 
-An agent collective contributed drafting, coding, analysis execution,
-documentation and production checks under human direction. That contribution
-is recorded as provenance, not as a second scholarly author and not as
-independent review or reproduction. The phrase “agent collective” in the
-version 0.2.0 Evidence Press page was therefore an authorship-category error.
+OpenAI Codex and Claude-family workflows contributed drafting, coding,
+calculation, review and packaging under human direction. These systems are
+producer tools and provenance contributors; they are not unaffiliated reviewers
+or independent reproducers.
 
 ## Review provenance
 
-The version 0.2.0 materials reported that two external model reviews prompted
-repairs. No public review texts, stable identifiers, reviewer identities or
-conflict statements accompanied the package. Version 0.2.1 therefore describes
-those inputs as unarchived model critiques and does not count them as external
-specialist review, editorial peer review or independent reproduction.
-
-The shipped `results/producer_self_review.md` is a producer-side review. Its
-conclusions are not external assurance.
+`reviews/REVIEW_2026-08-19.md` was supplied with the v0.3.0 intake materials.
+It independently recalculated the explicit collision and identified major
+scope, theorem and assurance defects. No verified human identity, disciplinary
+credential or editorial process accompanies it, so the candidate does not
+count it as specialist or editorial peer review. The review remains
+`NOASSERTION` for third-party rights; see `LICENSES.md`.

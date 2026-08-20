@@ -1,20 +1,15 @@
 # Release notes
 
-## 0.2.1-candidate — assurance and provenance correction
+## 0.3.1-review-candidate — expected-spectrum and calendar-target synthesis
 
-- Preserves the theorem, code, numerical examples and certified endpoints from
-  version 0.2.0.
-- Reclassifies the separately written Tavaré-formula route as same-producer
-  implementation diversity, not independent reimplementation.
-- Names Ian Pitchford as scholarly creator and records agent contributions in
-  provenance.
-- Treats the two unarchived model critiques reported by version 0.2.0 as
-  non-auditable production inputs rather than external review.
-- States precisely that the linked stage-two error-model ladder was informed by
-  stage-one diagnostics on the same spectra, while no real-data certified
-  interval endpoint existed before the A2 freeze.
-- Adds explicit status, assurance, provenance, correction, claim-index, replay,
-  manifest and CI records.
-
-Supersedes version 0.2.0 for terminology and provenance only. The historical
-tag and DOI remain immutable.
+- Integrates the calendar-coordinate theorem, exact opposite-target collision,
+  folded-SFS functional theorem, first-order target-information framework and
+  the stronger v0.2.1 executable operator package.
+- Resolves all seven must-fix findings in the 19 August adversarial review and
+  records the dispositions in `RESPONSE_TO_REVIEW.md`.
+- Uses `Anonymous` consistently as scholarly creator.
+- Retains Ian Pitchford only as research director, repository maintainer and
+  publisher in provenance.
+- Stages no YouTube video as current release media.
+- Remains a local prepare-only candidate: no tag, DOI, push, site merge or
+  deployment has been made.

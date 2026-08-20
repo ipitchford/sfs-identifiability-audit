@@ -1,0 +1,10 @@
+{
+  "max_sample_size_checked": 30,
+  "all_odd_columns_zero_exact": true,
+  "all_even_blocks_nonsingular_exact": true,
+  "n5_folded_null_exact": true,
+  "outputs": [
+    "folded_rank_audit.csv",
+    "folded_null_example_n5.json"
+  ]
+}

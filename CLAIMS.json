@@ -1,30 +1,45 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.1",
   "package": "sfs-identifiability-audit",
-  "version": "0.2.1",
+  "version": "0.3.1-review-candidate",
   "status": "unrefereed-candidate",
-  "creator": "Ian Pitchford",
+  "creator": "Anonymous",
+  "publisherMaintainer": "Ian Pitchford",
   "claims": [
     {
-      "id": "finite-sfs-functional-characterisation",
-      "statement": "Under the manuscript's stated single-population neutral Kingman assumptions, fixed absolute scale and common-tail conditions, a bounded linear historical functional is point-identified by an exact finite expected unfolded SFS exactly when its weight lies in the span of the observed exponential kernels.",
-      "evidence": ["manuscript/sfs_identifiability_audit.tex"],
-      "assurance": "candidate-written-proof",
-      "limits": ["not formally verified", "not specialist-reviewed", "priority not established"]
+      "id": "expected-sfs-calendar-nonidentification",
+      "statement": "Under the stated single-population neutral Kingman, infinite-sites, fixed-scale and common-tail assumptions, no finite exact expected SFS identifies a sharp calendar-window mean or ratio over an admissible class containing an L-infinity neighbourhood of a positive constant history.",
+      "evidence": ["manuscript/what_finite_expected_spectrum_can_identify.md#6-bounded-theorem-a-finite-expected-sfs-cannot-identify-a-sharp-calendar-window"],
+      "assurance": "candidate-written-proof-plus-producer-controls",
+      "limits": ["expected summary only", "not a linked-sequence-law theorem", "not formally verified", "not specialist-reviewed", "priority provisional"]
     },
     {
-      "id": "same-producer-semantic-bridge",
-      "statement": "A separately implemented Tavaré-formula route agrees numerically with the primary generator route on declared tests.",
-      "evidence": ["src/sfs_identifiability/independent_forward.py", "tests/test_independent_forward.py", "tests/test_mutation_controls.py", "results/verification_receipt.json"],
-      "assurance": "producer-side-implementation-diversity",
-      "limits": ["same coordinated producer workflow", "not an independent rerun", "not an independent reimplementation"]
+      "id": "exact-calendar-collision",
+      "statement": "Two explicit positive histories have the same exact n=3 expected unfolded and folded SFS and calendar ratios 0.4411819836 and 1.7935760644 for the same dimensionless illustrative windows.",
+      "evidence": ["results/exact_calendar_collision.json", "tools/verify_exact_calendar_collision.py", "tools/check_calendar_collision.py"],
+      "assurance": "exact-algebra-plus-high-precision-producer-replay",
+      "limits": ["illustrative windows", "not the 813-930 ka human interval"]
     },
     {
-      "id": "stage-two-audit-boundary",
-      "statement": "The associated stage-two audit reports setting-conditional certified intervals under a data-informed error-model ladder frozen before any real-data interval endpoint was computed.",
-      "evidence": ["https://doi.org/10.5281/zenodo.21893667", "https://doi.org/10.5281/zenodo.21893989"],
-      "assurance": "producer-side-preregistered-after-model-selection",
-      "limits": ["model family selected using stage-one diagnostics on the same spectra", "not a model-free biological adjudication"]
+      "id": "folded-functional-characterisation",
+      "statement": "The unnormalised exact folded expected SFS is equivalent to the even coalescence moments; its point-identified bounded linear weights are exactly the corresponding even-kernel span.",
+      "evidence": ["src/sfs_identifiability/folded.py", "tests/test_folded.py", "results/folded_verification_receipt.json"],
+      "assurance": "candidate-written-proof-plus-exact-tests",
+      "limits": ["same population-genetic assumptions", "normalised data retain only projective scale", "priority provisional"]
+    },
+    {
+      "id": "first-order-target-information",
+      "statement": "The stated quadratic programme measures first-order regular target information in a fixed-covariance Gaussian tangent experiment and cannot increase under known linear compression.",
+      "evidence": ["src/sfs_identifiability/identification.py", "tests/test_identification_framework.py"],
+      "assurance": "analytic-derivation-plus-producer-tests",
+      "limits": ["not an exact nonlinear identification equivalence"]
+    },
+    {
+      "id": "human-application-boundary",
+      "statement": "The proposed ancient human bottleneck remains model-conditional and actively disputed; this package does not adjudicate it.",
+      "evidence": ["manuscript/what_finite_expected_spectrum_can_identify.md#11-the-813930-ka-human-bottleneck-what-now-follows"],
+      "assurance": "bounded-literature-synthesis",
+      "limits": ["no common processed data", "no empirical genomic-block covariance", "targeted not systematic literature search"]
     }
   ]
 }

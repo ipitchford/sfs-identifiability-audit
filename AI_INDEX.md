@@ -1,11 +1,12 @@
 # Claim-to-evidence index
 
-| Claim or status statement | Primary evidence | Boundary |
+| Claim or status | Primary evidence | Boundary |
 |---|---|---|
-| Finite-SFS linear-functional characterisation | `manuscript/sfs_identifiability_audit.tex`, theorem and proof | Written candidate proof; not formally verified or specialist-reviewed. |
-| Explicit positive null family | Manuscript construction; `src/sfs_identifiability/null_pairs.py`; mutation controls | Exact construction plus producer checks; semantic correctness remains separately reviewable. |
-| Certified complexity-indexed bounds | `src/sfs_identifiability/bounds.py`; `results/complexity_sensitivity.csv`; verification receipt | Sharp only for each declared finite grid/class; certificates check encoded programs. |
-| Same-producer bridge cross-validation | `src/sfs_identifiability/independent_forward.py`; bridge and mutation tests | Distinct formulation and code path, but not unaffiliated reproduction or reimplementation. |
-| Stage-two audit findings | Zenodo records `10.5281/zenodo.21893667` and `10.5281/zenodo.21893989` | Conditional on data-informed error-model settings and deposited spectra. |
-| Review status | `PROVENANCE.md`; `results/producer_self_review.md` | Producer review only; unarchived model critiques are not counted as external review. |
-| Correction history | `CORRECTIONS.md` | Version 0.2.0 remains public; version 0.2.1 supersedes its terminology and provenance metadata. |
+| Expected-SFS operator bridge | Manuscript Proposition 1; `independent_forward.py`; operator tests | Neutral panmictic Kingman, infinite sites, finite haploid sample, fixed scale and common tail. |
+| Sharp calendar target is not identified | Manuscript Lemma 2 and Theorem 4 | Exact expected vector over the stated positive `L-infinity` neighbourhood; not a full linked-data law. |
+| Explicit opposite-target collision | `exact_calendar_collision.json`; generator and checker | Exact Laplace zeros and positivity; calendar values numerically evaluated at 90 digits. |
+| Folded estimand space | Manuscript Proposition 2 and Theorem 5; `folded.py`; folded tests | Unnormalised exact expected folded SFS; normalisation loses common scale. |
+| First-order target information | Manuscript Theorem 3; `identification.py` | Gaussian tangent experiment; zero first-order information is not exact nonlinear non-identification. |
+| Same-producer bridge diversity | Tavaré and generator routes; mutation controls | Different code/formulation in one producer workflow; not independent reproduction. |
+| Retained joint decision metrics | `joint_decision_metrics.json` | Recalculated from frozen predecessor separation values; underlying models/covariance not regenerated. |
+| Review status | `reviews/REVIEW_2026-08-19.md`; `RESPONSE_TO_REVIEW.md` | Archived adversarial review; no verified specialist identity or editorial process. |
