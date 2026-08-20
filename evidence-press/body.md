@@ -85,8 +85,8 @@ bounded formula-first audit whose direct collisions are disclosed above.
 
 ## Relationship to earlier work
 
-Version 0.3.3 is an additive proposed successor to the historical v0.2.1
-release and frozen unpublished v0.3.2 candidate. It supersedes the unpublished
+Version 0.3.3 is an additive successor to the historical v0.2.1 release and
+frozen unpublished v0.3.2 candidate. It supersedes the unpublished
 v0.3.1 review bytes by completing
 the calendar-composition proof, bounding the folded-theorem weight, correcting
 the population-genetic source bridge, removing unsupported predecessor claims
@@ -127,9 +127,9 @@ added only with complete model, covariance and search lineage.
 
 ## What is in the public package
 
-The proposed package contains the final candidate manuscript and PDF, current
+The public package contains the final candidate manuscript and PDF, current
 claim ledger, exact calendar and folded receipts, source and tests, both review
 records and responses, component-level licensing, provenance, environment lock
-and complete SHA-256 inventory. It contains no personal-channel media. A new
-immutable GitHub tag, version DOI and production URLs must be bound only after
-final publication approval.
+and complete SHA-256 inventory. It contains no personal-channel media. The
+immutable tag `v0.3.3-candidate` and version DOI `10.5281/zenodo.22029532` bind
+the additive correction without rewriting the historical release.

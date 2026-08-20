@@ -1,7 +1,8 @@
 # Publication status
 
-Version `0.3.3-candidate` is prepared as the publication candidate. It has **not**
-been tagged, pushed, deposited, merged into Evidence Press or published.
+Version `0.3.3-candidate` is the additive public correction, archived as
+[10.5281/zenodo.22029532](https://doi.org/10.5281/zenodo.22029532) and tagged as
+[`v0.3.3-candidate`](https://github.com/ipitchford/sfs-identifiability-audit/releases/tag/v0.3.3-candidate).
 
 - Scholarly creator: `Anonymous`.
 - Publisher and repository maintainer: Ian Pitchford.
@@ -23,6 +24,5 @@ been tagged, pushed, deposited, merged into Evidence Press or published.
   coordinates. No claim of first discovery or global novelty is made.
 - Human-demography verdict: not provided; block-level data and covariance are absent.
 
-The public v0.2.0 and v0.2.1 tags and DOI records remain historical and must not
-be moved. A publication decision would require a new immutable version DOI and
-an additive Evidence Press correction.
+The public v0.2.0 and v0.2.1 tags and DOI records remain historical and have not
+been moved. Evidence Press carries this version as an additive correction.

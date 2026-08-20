@@ -12,9 +12,9 @@
       "sha256": "60344314895b2098641d1aee1b00044413c837239b6c23fa79ef9e14c8d447ca"
     },
     {
-      "bytes": 1028,
+      "bytes": 1551,
       "path": ".zenodo.json",
-      "sha256": "4dc58ca4a0f3a2a93b4043c67a1bda197082be340e6f08bba29681eed60e6c92"
+      "sha256": "3b7066dde68c5c100711bab3b3d78eed3e2b5edd2b8d8a19a400ea247349b1a3"
     },
     {
       "bytes": 1551,
@@ -22,14 +22,14 @@
       "sha256": "341d1a3178e0d2941c7817a7069510e79264bdab46571570ef02b6cb46fdd042"
     },
     {
-      "bytes": 2190,
+      "bytes": 2267,
       "path": "ASSURANCE.md",
-      "sha256": "b3ed23e7e2bfea8e48120ef7365a4d41a624496d72d380b50fcfad849f9ffecd"
+      "sha256": "971d6557b5289eea3c1ec279858dd9d260976560e0ef3ef785f21787f4a21e08"
     },
     {
-      "bytes": 544,
+      "bytes": 608,
       "path": "CITATION.cff",
-      "sha256": "b7fb3fa1ff93fad988721de0b19e595c15eb8aa24278aa59e313fbe10e102ada"
+      "sha256": "42febd731c240eef8eb7e760fa93f73bad884ce157dcd8e8c59ebc57520ff021"
     },
     {
       "bytes": 6033,
@@ -82,9 +82,9 @@
       "sha256": "1867733ee3125906261c5b7acdacda11b4e3e8d31c32fb036664287be6ced719"
     },
     {
-      "bytes": 2971,
+      "bytes": 3199,
       "path": "README.md",
-      "sha256": "d34a63b1e6aef9670de3ae8e777dae39c3065b8a86d67e9e14f743b83d75c218"
+      "sha256": "5df0f71ae752bb9e57c4f21ce8e4644442cfc342f83ce9d59cd95a8b487cf746"
     },
     {
       "bytes": 2864,
@@ -94,7 +94,7 @@
     {
       "bytes": 2569,
       "path": "REPLAY_RECEIPT.md",
-      "sha256": "dd66689244f0f7b115ca9682366304240f367b11282f72f1eb61ea1bb21c63dd"
+      "sha256": "1988f92668c04504cca2985fba53e2fda627c08e7e374121b566798cdd8efb1e"
     },
     {
       "bytes": 1623,
@@ -107,9 +107,9 @@
       "sha256": "67fd2176f4012befd9b1f3496f85fa6c29a4ca74101f2fdef1bcbeaf618f3ce6"
     },
     {
-      "bytes": 1589,
+      "bytes": 1653,
       "path": "STATUS.md",
-      "sha256": "79cb63ab455fb5dc75670a6ed852de8db5a169da9a2bfaef9fd68e8355c77431"
+      "sha256": "9b2715cf9b44efea1a618f6988b599bd54d30e9cb612b5409954e87509ee07c7"
     },
     {
       "bytes": 4117,
@@ -137,14 +137,14 @@
       "sha256": "7656595b5394ffca16a4abe1c23fbde2c5241dfc64bb91268c652d871648ed9c"
     },
     {
-      "bytes": 7081,
+      "bytes": 7107,
       "path": "evidence-press/body.md",
-      "sha256": "0c31e890e590e495d44bda1568fd985626ab97293b7c8535566e49d7e8585927"
+      "sha256": "25cd0e1ca724476e4c181ad896ae0c4a111669e6c75a7d62f2489f397e731e2c"
     },
     {
-      "bytes": 1908,
+      "bytes": 1956,
       "path": "evidence-press/meta.review.json",
-      "sha256": "93ddf12b4a4e06dfbe95cfa8f1ce5fe7c1b442829176e5254be58068843b21bc"
+      "sha256": "708c128a1ae5d08a81303c92116575c17700e7c6cf3cd1c9c5120e097c4e68a8"
     },
     {
       "bytes": 32867,
@@ -187,14 +187,14 @@
       "sha256": "1e72b8c9c2895f22cad2a2feb376d462cf9dc2965b4b22e4d90c64960f5f1005"
     },
     {
-      "bytes": 47485,
+      "bytes": 47570,
       "path": "manuscript/what_finite_expected_spectrum_can_identify.md",
-      "sha256": "d0ac1292cf474e841753c661153409f0de8ee22563cca069a1f05d51a22a6e15"
+      "sha256": "1c9669b6654a83802140b9851a9438f59fc1c4f9564e9034f01ccabc57eaba60"
     },
     {
-      "bytes": 688379,
+      "bytes": 688790,
       "path": "manuscript/what_finite_expected_spectrum_can_identify.pdf",
-      "sha256": "e4f2f5c257c6de72410b36185bfcee24672ef65971340d78bdb81f1a9e74f300"
+      "sha256": "b53b67dd94a48580c7c2b26a8df404d82b6f7b43542e919cca7358548fd00263"
     },
     {
       "bytes": 458,

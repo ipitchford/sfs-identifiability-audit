@@ -1,6 +1,6 @@
 {
   "title": "What a Finite Expected Spectrum Can Identify (unrefereed candidate)",
-  "description": "A bounded theorem and replayable package for exact expected-SFS identification, sharp calendar targets and folded-SFS estimands. The result does not identify complete linked genomic laws or adjudicate the ancient human bottleneck. No unaffiliated reproduction, formal verification, specialist review or editorial peer review has been established.",
+  "description": "A bounded theorem and replayable package for exact expected-SFS identification, sharp calendar targets and folded-SFS estimands. This additive version repairs the PDF presentation and records a formula-first priority correction: earlier work already establishes broad demographic ambiguity, calendar/genetic-time separation, exponential projection structure and finite Laplace coordinates. The target-specific sharp-window synthesis is not presented as a first discovery. The result does not identify complete linked genomic laws or adjudicate the ancient human bottleneck. No unaffiliated reproduction, formal verification, specialist review or editorial peer review has been established.",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
@@ -21,6 +21,11 @@
     "unrefereed candidate"
   ],
   "related_identifiers": [
+    {
+      "identifier": "https://github.com/ipitchford/sfs-identifiability-audit/releases/tag/v0.3.3-candidate",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
     {
       "identifier": "10.5281/zenodo.21907269",
       "relation": "isNewVersionOf",

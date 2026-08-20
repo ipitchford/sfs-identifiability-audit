@@ -4,6 +4,10 @@
 **Anonymous**. Ian Pitchford is recorded only as research director, repository
 maintainer and publisher in `PROVENANCE.md`.
 
+Version DOI: [10.5281/zenodo.22029532](https://doi.org/10.5281/zenodo.22029532).
+The immutable source release is
+[`v0.3.3-candidate`](https://github.com/ipitchford/sfs-identifiability-audit/releases/tag/v0.3.3-candidate).
+
 This unrefereed candidate gives a bounded identification result for the exact
 expected site-frequency spectrum (SFS). Under the stated neutral,
 single-population Kingman and infinite-sites assumptions, a finite unfolded
@@ -24,7 +28,7 @@ and it does not adjudicate the proposed 813–930 ka human bottleneck.
 
 ## Read first
 
-- `manuscript/what_finite_expected_spectrum_can_identify.pdf` — review PDF.
+- `manuscript/what_finite_expected_spectrum_can_identify.pdf` — publication PDF.
 - `manuscript/what_finite_expected_spectrum_can_identify.md` — accessible source.
 - `CLAIMS.json` — claim boundaries and evidence links.
 - `CITATION_AUDIT.md`, `PRIORITY_TARGET.yaml` and `PRIORITY_SEARCH.md` —

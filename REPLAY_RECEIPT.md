@@ -29,7 +29,7 @@
 9. The Anonymous 22-page PDF was rebuilt from Markdown and every rendered page
    was visually inspected, with focused checks on both tables and all three
    reader-facing figures. Two consecutive builds produced the same SHA-256,
-   `e4f2f5c257c6de72410b36185bfcee24672ef65971340d78bdb81f1a9e74f300`,
+   `b53b67dd94a48580c7c2b26a8df404d82b6f7b43542e919cca7358548fd00263`,
    and `qpdf --check` found no syntax or stream-encoding errors. PDF metadata reports
    `Author: Anonymous` and contains no personal-channel video reference.
 10. The formula-first priority audit records direct prior-art collisions and

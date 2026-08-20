@@ -9,6 +9,8 @@ keywords: [site-frequency spectrum, identifiability, coalescent, folded SFS]
 
 **Unrefereed candidate, version 0.3.3**
 
+**Version DOI:** [10.5281/zenodo.22029532](https://doi.org/10.5281/zenodo.22029532)
+
 **Status:** unrefereed, producer-replayed candidate; no unaffiliated reproduction, formal verification, editorial peer review or claim of global bibliographic priority
 
 ## Abstract

@@ -1,6 +1,6 @@
 {
-  "reviewOnly": true,
-  "deployable": false,
+  "reviewOnly": false,
+  "deployable": true,
   "slug": "sfs-identifiability-audit",
   "title": "What a Finite Expected Spectrum Can Identify",
   "shortTitle": "What a finite expected spectrum can identify",
@@ -11,11 +11,11 @@
     "Anonymous"
   ],
   "status": "unrefereed-candidate",
-  "doi": null,
+  "doi": "10.5281/zenodo.22029532",
   "conceptDoi": "10.5281/zenodo.21894011",
-  "zenodoUrl": null,
-  "pdfUrl": null,
-  "releaseUrl": null,
+  "zenodoUrl": "https://zenodo.org/records/22029532",
+  "pdfUrl": "https://github.com/ipitchford/sfs-identifiability-audit/releases/download/v0.3.3-candidate/sfs-identifiability-audit-v0.3.3.pdf",
+  "releaseUrl": "https://github.com/ipitchford/sfs-identifiability-audit/releases/tag/v0.3.3-candidate",
   "repoUrl": "https://github.com/ipitchford/sfs-identifiability-audit",
   "media": [],
   "claimCeiling": "Exact identification and first-order information results for declared expected-SFS operators and observation models; not a complete-law theorem without a stated likelihood, not a verdict on a human bottleneck, not peer reviewed, and not a priority claim.",
@@ -28,13 +28,7 @@
     "formalVerification": "not-assessed",
     "noveltyAssessment": "bounded-formula-first-audit"
   },
-  "productionBindingRequired": [
-    "new version DOI and archive URL",
-    "immutable GitHub tag and release URL",
-    "published PDF URL and byte hash",
-    "final publication and modification dates",
-    "post-deployment canonical readback"
-  ],
+  "productionBindingRequired": [],
   "provenance": {
     "scholarlyCreator": "Anonymous",
     "publisherMaintainer": "Ian Pitchford",

@@ -2,7 +2,7 @@
 
 | Dimension | State for v0.3.3 publication candidate | Evidence and limit |
 |---|---|---|
-| Availability | Local candidate only | No new tag, release or DOI exists yet. |
+| Availability | Public additive version | Immutable tag `v0.3.3-candidate` and version DOI `10.5281/zenodo.22029532`; historical records remain unchanged. |
 | Internal replay | Passed | 120 ordinary tests, exception-based optimised replay, 11 hostile controls plus one clean comparison, exact calendar/folded receipts and explicit receipt checks pass in the pinned Python 3.14 environment. Pytest colour and external plugin autoload are disabled in the subprocess gate, whose count comes from JUnit XML. |
 | Independent rerun | Not established | No unaffiliated public receipt. |
 | Independent reimplementation | Not established | Two producer-side forward routes share the publication workflow. |

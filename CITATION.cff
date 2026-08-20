@@ -7,5 +7,8 @@ type: software
 license: CC0-1.0
 authors:
   - family-names: "Anonymous"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.22029532"
 repository-code: "https://github.com/ipitchford/sfs-identifiability-audit"
 abstract: "A bounded expected-SFS identification theorem, exact calendar-target collision, folded-SFS estimand characterisation, first-order information calculus and replayable assurance package."
